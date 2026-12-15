@@ -1,0 +1,1128 @@
+<!doctype html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101024"><title>GradeMind AI — Aurora Orbit</title><style>
+*{box-sizing:border-box} :root{--bg:#101024;--panel:#211d37;--text:#fff;--muted:#b9b1d3;--line:#ffffff19;--mint:#8be8cb;--rose:#f3b9d9;--lilac:#c3a6ff;--violet:#5741bb}body.light{--bg:#edf4ff;--panel:#ffffffd9;--text:#211b40;--muted:#655d80;--line:#5741bb20;--mint:#087f69;--rose:#a83c79;--lilac:#6944b4}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#5741bb45,transparent 45%),var(--bg);color:var(--text);font:15px/1.5 system-ui,sans-serif;min-height:100vh}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}[hidden]{display:none!important}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--mint);outline-offset:3px}header{display:flex;align-items:center;gap:12px;padding:22px 28px;border-bottom:1px solid var(--line)}.brand{font-size:22px;font-weight:750;letter-spacing:-.6px}.eyebrow{font-size:10px;letter-spacing:3px;color:var(--lilac)}.spacer{flex:1}button{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:10px 14px}button.primary{background:#c3a6ff;color:#211b40;border:0;font-weight:700}button.active{color:var(--mint);border-color:var(--mint)}.layout{display:grid;grid-template-columns:205px minmax(0,1fr);max-width:1450px;margin:auto}aside{padding:22px 14px;border-right:1px solid var(--line)}nav{display:grid;gap:8px}nav button{text-align:left;background:transparent;border:0;color:var(--muted)}nav button.active{background:#a78bfa20;color:var(--mint)}main{padding:26px;min-width:0}h1{font-size:clamp(25px,3vw,38px);letter-spacing:-1px;line-height:1.2;margin:8px 0}h2{font-size:19px;margin:0 0 12px}h3{margin:0 0 8px}.muted,small{color:var(--muted)}.top{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}.filters{display:flex;gap:8px;flex-wrap:wrap}label{display:block;color:var(--muted);font-size:12px}input,select,textarea{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;max-width:100%;color:var(--text)}option{background:var(--bg)}.panel{background:linear-gradient(145deg,#a78bfa0b,transparent),var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 12px 45px #00000012;min-width:0}.dash{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr);gap:16px}.stack{display:grid;gap:16px;align-content:start}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.num{font-size:clamp(24px,3vw,34px);font-weight:750;letter-spacing:-1px;color:var(--mint)}.rose{color:var(--rose)}.seg{display:flex;gap:6px;padding:5px;background:#00000015;border-radius:13px}.seg button{flex:1;font-size:13px;border:0;background:transparent}.seg button.active{background:#a78bfa28;color:var(--lilac)}#orbit{width:100%;max-height:440px;display:block;overflow:visible}.legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:12px;color:var(--muted)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.core{display:flex;align-items:center;gap:12px}.sphere{width:65px;height:65px;flex:none;border-radius:50%;background:radial-gradient(circle at 30% 25%,white 0%,#c3a6ff 15%,#f3b9d9 35%,#8be8cb 65%,#5741bb 90%);box-shadow:0 0 30px #c3a6ff55;position:relative}.sphere:after{content:'';position:absolute;inset:17px -9px;border:1px solid white;border-radius:50%;transform:rotate(-35deg)}.bar{height:9px;background:#a78bfa22;border-radius:10px;overflow:hidden}.bar span{height:100%;display:block;background:linear-gradient(90deg,#c3a6ff,#8be8cb);border-radius:10px}.view{display:none}.view.show{display:block}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line)}th{font-size:12px;color:var(--muted)}textarea{width:100%;min-height:160px} .actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.error{color:var(--rose)}.mobile{display:none}.node{cursor:pointer}.node:focus{outline:none;stroke:white;stroke-width:3}.tag{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:12px;color:var(--lilac)}.row{display:flex;align-items:center;gap:12px;justify-content:space-between}.price{font-size:34px;font-weight:800;color:var(--mint)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.notice{border-left:3px solid var(--lilac);padding-left:12px;color:var(--muted);font-size:13px}.skillrow{display:grid;grid-template-columns:1fr 60px;gap:8px;margin:12px 0}.skillrow .bar{grid-column:1/-1}dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:22px;max-width:90vw;width:380px;padding:24px}dialog::backdrop{background:#0008}.icon{width:40px;height:40px;flex:none}.matrix td{text-align:center}.matrix td:first-child{text-align:left}.matrix td.good{background:#8be8cb30}.matrix td.mid{background:#c3a6ff30}.matrix td.low{background:#f3b9d930}.list{display:grid;gap:8px;margin-top:12px}.li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:#00000012;text-align:left;width:100%}.li.sel{border-color:var(--mint);box-shadow:0 0 0 1px var(--mint) inset}.pills{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}.pills button{padding:6px 9px;font-size:12px;border-radius:10px}.pills button.on{color:#211b40;border-color:transparent;font-weight:700}.cell{width:52px;padding:6px;text-align:center}.mod{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:16px}.mod b{font-size:24px;color:var(--lilac);line-height:1}.mod span{display:block}details summary{cursor:pointer;color:var(--lilac);margin:8px 0}@media(max-width:850px){.li{flex-wrap:wrap}.pills{justify-content:flex-start}.layout{display:block}aside{display:none}main{padding:18px 15px 100px}.dash{grid-template-columns:1fr}header{padding:15px}.mobile{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:var(--bg);border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}.mobile button{background:none;border:0;padding:5px;font-size:10px;color:var(--muted);min-width:50px}.mobile b{display:block;font-size:21px;font-weight:400}.mobile button.active{color:var(--mint)}.panel{padding:16px}.top{align-items:start}.filters{width:100%}.filters label{flex:1;min-width:100px}.filters input,.filters select{width:100%}}@media print{body{background:white;color:black}header,aside,.mobile,.top button,.actions,.seg,.notice{display:none!important}.layout,.dash{display:block}main{padding:0}.panel{background:white;color:black;box-shadow:none;border:1px solid #ddd;break-inside:avoid;margin-bottom:10px}.num,.muted,small,.rose{color:#222}.view:not(.show){display:none} }@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><header><svg class="icon" viewBox="0 0 48 48"><ellipse cx="24" cy="24" rx="20" ry="10" transform="rotate(-45 24 24)" fill="none" stroke="#c3a6ff" stroke-width="1.8"/><ellipse cx="24" cy="24" rx="20" ry="10" transform="rotate(45 24 24)" fill="none" stroke="#8be8cb" stroke-width="1.8"/><circle cx="24" cy="24" r="6" fill="#f3b9d9"/><circle cx="39" cy="9" r="3" fill="#8be8cb"/></svg><div><div class="brand">GradeMind AI</div><div class="eyebrow">AURORA ORBIT</div></div><div class="spacer"></div><button id="theme" aria-label="Өнгөний горим солих">☀</button></header><div class="layout"><aside><nav id="desktop"></nav><p class="notice">Туршилтын хувилбар<br>Дүн бүрийн цаана хөгжлийн түүх бий.</p></aside><main><div class="top"><div><div class="muted" id="context">2026–2027 · II улирал</div><h1 id="pageTitle">Сайн байна уу, багш аа!</h1><div class="muted" id="subtitle">Таны ангийн хөгжлийн ертөнц</div></div><div class="filters"><label>Анги<input id="className" value="9А анги"></label><label>Хичээл<input id="subject" value="Математик"></label><label>Үнэлгээ<select id="assessment"><option>Улирлын үнэлгээ</option><option>Гарааны үнэлгээ</option><option>Явцын үнэлгээ</option><option>Нэгж хичээлийн үнэлгээ</option></select></label></div></div><div id="trialBanner" class="panel" hidden style="margin-bottom:16px"><div class="row"><div><strong id="bannerTitle"></strong><div class="muted" id="bannerText"></div></div><button class="primary" data-go="profile">Эрх сунгах</button></div></div><div id="home" class="view show"><div class="dash"><section class="panel"><div class="row"><h2>Ангийн хөгжлийн ертөнц</h2><span class="tag" id="dataTag">Жишээ өгөгдөл</span></div><div class="seg"><button class="active" id="classTab">Class Orbit</button><button id="skillTab">Skill Bloom</button></div><svg id="orbit" viewBox="0 0 340 320" role="img" aria-label="Ангийн үнэлгээний зураглал"></svg><div id="legend" class="legend"></div><p class="muted" id="orbitHint" style="text-align:center;font-size:12px">Сурагчийн цэг дээр дарж үнэлгээг үзнэ.</p></section><div class="stack"><div id="metrics" class="metrics"></div><section class="panel"><div class="core"><div class="sphere"></div><div><h3>Mind Core AI</h3><small>Дүн шинжилгээний туслах</small></div></div><p id="summary"></p><button class="primary" data-go="ai">Дэлгэрэнгүй зөвлөмж</button></section><section class="panel"><h2>Aurora Flow</h2><small>Харьцуулж болох өмнөх үнэлгээ оруулснаар ахицын график гарна.</small><svg id="trend" viewBox="0 0 300 100" width="100%"></svg></section></div></div><section class="panel" style="margin-top:16px"><div class="row"><h2>Модулиуд</h2><small id="hubStats"></small></div><p class="muted" id="schoolBadge" style="margin-top:-6px"></p><div class="grid"><button class="mod" data-go="surveys"><b>◌</b><span><strong>Судалгаа</strong></span></button><button class="mod" data-go="shield"><b>◌</b><span><strong>Care Shield</strong></span></button><button class="mod" data-go="timeline"><b>◌</b><span><strong>Care Timeline</strong></span></button><button class="mod" data-go="parents"><b>◌</b><span><strong>Parent Connect</strong></span></button><button class="mod" data-go="school"><b>⌂</b><span><strong>Сургууль ба эрх</strong></span></button><button class="mod" data-go="s360"><b>◍</b><span><strong>Student 360</strong></span></button><button class="mod" data-go="exam"><b>✎</b><span><strong>Smart Exam</strong></span></button><button class="mod" data-go="pulse"><b>◷</b><span><strong>Daily Pulse</strong></span></button><button class="mod" data-go="term"><b>▤</b><span><strong>Term Report</strong></span></button></div></section></div><div id="students" class="view"><section class="panel"><div class="row"><h2>Сурагчийн гүйцэтгэл</h2><div class="actions" style="margin:0"><button data-go="s360">Student 360</button><button data-go="entry">Дүн оруулах</button></div></div><input id="search" placeholder="Сурагчийн код хайх" style="width:100%;margin-bottom:12px"><div class="scroll"><table><thead><tr><th>Код</th><th>Оноо</th><th>Гүйцэтгэл</th><th>Дэлгэрэнгүй</th></tr></thead><tbody id="studentRows"></tbody></table></div></section></div><div id="analytics" class="view"><div class="grid"><section class="panel"><h2>Онооны тархалт</h2><div id="distribution"></div></section><section class="panel"><h2>Ерөнхий статистик</h2><div id="stats"></div></section></div><section class="panel" style="margin-top:16px"><h2>Skill Bloom — Чадварын эзэмшилт</h2><div id="skills"></div></section><section class="panel" style="margin-top:16px"><h2>Nebula Matrix — Даалгаврын анализ</h2><div class="scroll" id="matrix"></div></section><div class="actions"><button onclick="window.print()">PDF / Хэвлэх</button><button id="export">CSV татах</button></div></div><div id="entry" class="view"><section class="panel"><h2>Дүн оруулах</h2><p id="entryLock" class="notice" hidden></p><p class="notice">Бодит хүүхдийн нэр, хувийн мэдээлэл оруулахгүй. Зөвхөн нэргүй код ашиглана. Нэвтэрсэн үед өгөгдөл таны бүртгэлд хадгалагдана; эрхийн хугацаа дууссан ч устгагдахгүй.</p><p>Excel-ээс код, авсан оноо, нийт оноо гэсэн 3 баганыг хуулна. Эсвэл CSV файл сонгоно.</p><input type="file" id="file" accept=".csv,.tsv,.txt"><textarea id="raw" aria-label="Дүнгийн өгөгдөл"></textarea><div class="filters"><label>Амжилтын босго %<input type="number" id="pass" value="60" min="0" max="100"></label><label>Чанарын босго %<input type="number" id="quality" value="80" min="0" max="100"></label></div><p class="muted">Босго нь тохируулдаг жишээ; албан ёсны стандарт гэж баталгаажаагүй.</p><div class="actions"><button class="primary" id="apply">Анализ гаргах</button><button id="demo">Жишээ өгөгдөл сэргээх</button></div><p id="error" class="error" role="alert"></p></section><section class="panel" style="margin-top:16px"><h2>Даалгаврын оноо (сонголттой)</h2><p class="muted">Код, чадварын нэр, авсан оноо, нийт оноо гэсэн 4 багана. Нэг код ба чадварын хос нэг удаа орно.</p><textarea id="itemRaw" placeholder="С001,Тэгшитгэл,8,10"></textarea><button id="applyItems">Чадварын анализ гаргах</button><p id="itemError" class="error" role="alert"></p></section></div><div id="ai" class="view"><section class="panel"><div class="core"><div class="sphere"></div><div><h2>Mind Core</h2><small>Дүрэмд суурилсан зөвлөмж · AI API холбогдоогүй</small></div></div><div id="advice"></div><button data-go="analytics">Дүн шинжилгээ харах</button></section></div><div id="profile" class="view"><section class="panel"><div class="row"><h2>Миний эрх</h2><span class="tag" id="accStatus">—</span></div><p class="muted" id="accEmail"></p><div id="accDetail"></div><div class="actions"><button class="primary" id="accAuth" data-go="auth">Нэвтрэх / Бүртгүүлэх</button><button id="adminBtn" data-go="admin" hidden>Админ самбар</button><button id="signOut" hidden>Гарах</button></div></section><section class="panel" style="margin-top:16px"><h2>Эрхийн багц</h2><p class="notice">Нэг хэрэглэгч 3 хоногийн (72 цаг) үнэгүй туршилтыг зөвхөн нэг удаа авна. Хугацаа дууссаны дараа таны өгөгдөл устгагдахгүй, хадгалагдана.</p><div class="grid" id="plans"></div><p id="planMsg" class="muted" role="status"></p></section><section class="panel" style="margin-top:16px"><div class="row"><h2>Мэдэгдэл</h2><button id="notifPermit">Браузерын мэдэгдэл</button></div><div id="notifList"><p class="muted">Мэдэгдэл алга.</p></div></section></div><div id="auth" class="view"><section class="panel" style="max-width:440px;margin:auto"><div class="core"><div class="sphere"></div><div><h2>GradeMind AI</h2><small>GradeMind-д анх нэвтэрмэгц 3 хоногийн (72 цаг) үнэгүй туршилт эхэлнэ</small></div></div><form id="authForm" style="margin-top:18px"><label style="margin-bottom:12px">И-мэйл<input type="email" id="authEmail" required autocomplete="email" style="width:100%;margin-top:4px"></label><label>Нууц үг<input type="password" id="authPass" required minlength="8" autocomplete="current-password" style="width:100%;margin-top:4px"></label><div class="actions"><button class="primary" type="submit">Нэвтрэх</button><button type="button" id="signUp">Бүртгүүлэх</button><button type="button" id="resetPass">Нууц үг мартсан</button></div></form><p id="authMsg" class="error" role="alert"></p><p class="notice">Нэг хэрэглэгч үнэгүй туршилтыг зөвхөн нэг удаа авна. Хугацаа дуусахаас 24 цагийн өмнө сануулга ирнэ.</p></section></div><div id="admin" class="view"><div id="adminMetrics" class="metrics" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"></div><section class="panel" style="margin-top:16px"><div class="row"><h2>Хэрэглэгч ба эрх</h2><button id="adminRefresh">Шинэчлэх</button></div><input id="adminSearch" placeholder="И-мэйл хайх" style="width:100%;margin-bottom:12px"><div class="scroll"><table><thead><tr><th>И-мэйл</th><th>Төлөв</th><th>Дуусах хугацаа</th><th>Үнэгүй туршилт</th><th>Төлбөрийн хүсэлт</th><th>Үйлдэл</th></tr></thead><tbody id="adminRows"></tbody></table></div><p id="adminMsg" class="error" role="alert"></p><p class="notice">Үнэгүй туршилт: 3 хоног (72 цаг), нэг хэрэглэгчид нэг удаа. Туршилтыг дахин олгох боломжгүй; зөвхөн төлбөртэй багц идэвхжүүлнэ.</p></section></div><div id="modules" class="view"><button class="panel mod" data-go="surveys"><b>◌</b><span>Судалгаа</span></button><p id="modulesMsg" class="error" role="alert"></p><div class="grid"><button class="panel mod" data-go="school"><b>⌂</b><span><strong>Сургууль ба эрх</strong><small style="display:block">Багш урих, анги даасан багш, хичээлийн багш оноох, эрхийн түвшин.</small></span></button><button class="panel mod" data-go="s360"><b>◍</b><span><strong>Student 360</strong><small style="display:block">Сурагчийн хувийн хавтас: мэдээлэл, сурлага, ирц, авьяас, асран хамгаалагч, тэмдэглэл, түүх.</small></span></button><button class="panel mod" data-go="exam"><b>✎</b><span><strong>Smart Exam</strong><small style="display:block">Шалгалтын материал, хариултын түлхүүр, автомат шалгалт, даалгаврын анализ.</small></span></button><button class="panel mod" data-go="pulse"><b>◷</b><span><strong>Daily Pulse</strong><small style="display:block">Өдрийн болон хичээлийн ирц, «Бүгд ирсэн», сар, улирал, жилийн нэгтгэл.</small></span></button><button class="panel mod" data-go="term"><b>▤</b><span><strong>Term Report</strong><small style="display:block">Үнэлгээний жин, улирлын дүн, ахиц, хичээл тус бүрийн нэгтгэл.</small></span></button><button class="panel mod" data-go="shield"><b>◌</b><span><strong>Care Shield</strong></span></button><button class="panel mod" data-go="timeline"><b>◌</b><span><strong>Care Timeline</strong></span></button><button class="panel mod" data-go="parents"><b>◌</b><span><strong>Parent Connect</strong></span></button><div class="panel mod" style="opacity:.6"><b>◌</b><span><strong>Teacher Galaxy</strong> <span class="tag" style="display:inline-block">3-р шат</span><small style="display:block">Сургалт, сертификат, цахим портфолио.</small></span></div></div><p class="notice" style="margin-top:16px">Бүх модуль нэг сурагчийн нэгдсэн ID ашиглана: сурагчаа Student 360-д нэг удаа бүртгэхэд шалгалт, ирц, улирлын дүн автоматаар холбогдоно. Хувийн мэдээлэл AI үйлчилгээ рүү дамжихгүй.</p></div>
+<div id="school" class="view"><div id="schoolBody"></div></div><div id="s360" class="view"><div class="dash"><section class="panel"><div class="row"><h2>Ангийн бүртгэл</h2><small id="rosterCount"></small></div><label>Анги<select class="mClassSel" style="width:100%"></select></label><p id="rosterRoleNote" class="muted"></p><div id="classAddBox" hidden><div class="filters" style="margin-top:10px"><label>Шинэ анги<input id="newClassName" placeholder="9А"></label><label>Хичээлийн жил<input id="newClassYear" value="2026-2027"></label></div><div class="actions"><button id="addClass">Анги нэмэх</button></div></div><input id="s360Search" placeholder="Нэр, код хайх" style="width:100%"><div id="rosterList" class="list"></div><div id="rosterManage" hidden><h3 style="margin-top:18px">Сурагч нэмэх</h3><form id="addStudentForm"><div class="filters"><label>Код<input name="code" placeholder="автомат"></label><label>Овог<input name="last"></label><label>Нэр<input name="first"></label><label>Хүйс<select name="gender"><option value="">—</option><option>эр</option><option>эм</option></select></label><label>Төрсөн огноо<input type="date" name="birth"></label></div><div class="actions"><button class="primary">Нэмэх</button></div></form><details><summary>Excel-ээс олноор нэмэх</summary><p class="muted">Мөр бүр: код, овог, нэр, хүйс (эр/эм). Код хоосон бол автоматаар өгнө.</p><textarea id="bulkStudents" placeholder="С001&#9;Бат&#9;Сараа&#9;эм"></textarea><div class="actions"><button id="bulkAdd">Олноор нэмэх</button></div></details></div><p id="rosterMsg" class="error" role="alert"></p></section><section class="panel" id="s360Detail"></section></div></div>
+<div id="exam" class="view"><div class="dash" style="grid-template-columns:minmax(260px,1fr) minmax(0,2fr)"><section class="panel"><h2>Шалгалтууд</h2><label>Анги<select class="mClassSel" style="width:100%"></select></label><div id="examList" class="list"></div><p id="examRoleNote" class="muted"></p><h3 style="margin-top:18px">Шинэ шалгалт</h3><form id="newExamForm"><div class="filters"><label>Хичээл<input name="subject" list="examSubjects" required></label><label>Нэр<input name="title" required placeholder="Явцын шалгалт 1"></label><label>Огноо<input type="date" name="date"></label><label>Улирал<select name="term"><option value="1">I</option><option value="2" selected>II</option><option value="3">III</option><option value="4">IV</option></select></label><label>Төрөл<select name="kind"><option>Гарааны</option><option selected>Явцын</option><option>Нэгж хичээлийн</option><option>Улирлын</option><option>Бусад</option></select></label><label>Амжилт %<input type="number" name="pass" value="60" min="0" max="100"></label><label>Чанар %<input type="number" name="quality" value="80" min="0" max="100"></label></div><datalist id="examSubjects"></datalist><div class="actions"><button class="primary">Үүсгэх</button></div></form><p id="examMsg" class="error" role="alert"></p><p class="notice">Зураг таних болон AI үнэлгээ дараагийн шатанд нэмэгдэнэ.</p></section><section class="panel" id="examEditor"></section></div></div>
+<div id="pulse" class="view"><div class="dash"><section class="panel"><div class="row"><h2>Өдрийн ирц</h2><button class="primary" id="pulseAll">Бүгд ирсэн</button></div><div class="filters"><label>Анги<select class="mClassSel"></select></label><label>Огноо<input type="date" id="pulseDate"></label><label>Ирцийн төрөл<select id="pulseSubject"></select></label></div><datalist id="pulseSubjects"></datalist><p id="pulseRoleNote" class="muted"></p><div id="pulseCounts" class="legend" style="justify-content:flex-start;margin-top:12px"></div><div id="pulseList" class="list"></div><div class="actions"><button class="primary" id="pulseSave">Хадгалах</button></div><p id="pulseMsg" class="error" role="alert"></p></section><section class="panel"><h2>Ирцийн нэгтгэл</h2><div class="seg" style="margin-bottom:12px"><button data-pmode="month" class="active">Сар</button><button data-pmode="term">Улирал</button><button data-pmode="year">Жил</button></div><div class="filters"><label id="pulseMonthBox">Сар<input type="month" id="pulseMonth"></label><span id="pulseTermBox" hidden style="display:contents"><label>Эхлэх<input type="date" id="pulseFrom"></label><label>Дуусах<input type="date" id="pulseTo"></label></span><label id="pulseYearBox" hidden>Хичээлийн жил (эхлэх он)<input type="number" id="pulseYear" min="2020" max="2100"></label></div><div id="pulseSummary" style="margin-top:12px"></div></section></div></div>
+<div id="term" class="view"><section class="panel"><div class="filters"><label>Анги<select class="mClassSel"></select></label><label>Хичээл<select id="termSubject"></select></label><label>Улирал<select id="termTerm"><option value="1">I</option><option value="2" selected>II</option><option value="3">III</option><option value="4">IV</option></select></label></div><h3 style="margin-top:14px">Үнэлгээний жин ба шалгуур</h3><div id="termWeights"></div><p id="termMsg" class="error" role="alert"></p></section><section class="panel" style="margin-top:16px"><div id="termBody"></div></section></div><div id="surveys" class="view"><section class="panel"><label>Анги<select class="mClassSel"></select></label></section><div id="careBody_surveys" class="stack"></div></div><div id="shield" class="view"><section class="panel"><label>Анги<select class="mClassSel"></select></label></section><div id="careBody_shield" class="stack"></div></div><div id="timeline" class="view"><section class="panel"><label>Анги<select class="mClassSel"></select></label></section><div id="careBody_timeline" class="stack"></div></div><div id="parents" class="view"><section class="panel"><label>Анги<select class="mClassSel"></select></label></section><div id="careBody_parents" class="stack"></div></div></main></div><nav class="mobile" id="mobile"></nav><dialog id="studentDialog"><div class="row"><h2 id="studentTitle"></h2><button id="closeDialog" aria-label="Хаах">×</button></div><div id="studentDetail"></div></dialog><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+// Supabase төсөл: "Future AI studio" (GradeMind-ын бүх хүснэгт gm_ угтвартай).
+// Publishable түлхүүр нь клиентэд нээлттэй байх зориулалттай; хамгаалалтыг RLS хийнэ.
+window.GRADEMIND_CONFIG = {
+  supabaseUrl: 'https://xqhbzkfsgyekxnzgeuds.supabase.co',
+  supabaseAnonKey: 'sb_publishable_hk4vWSee-1A_v4nKbK_8Vw_jRnxYpyo'
+};
+
+</script><script>
+'use strict';
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';let records=[],items=[],mode='class',isDemo=true,pass=60,quality=80;const demoScores=Array.from({length:32},(_,i)=>45+(i*17%55));const demoSkills=['Тоон илэрхийлэл','Тэгшитгэл','Геометр','Функц','Өгүүлбэртэй бодлого','Хэрэглээ'];const demoValues=[92,84,68,90,56,76];const nav=[['home','◎','Нүүр'],['students','♙','Сурагчид'],['analytics','▥','Анализ'],['entry','＋','Дүн оруулах'],['ai','✧','Mind Core'],['modules','✦','Модулиуд'],['school','⌂','Сургууль ба эрх'],['s360','◍','Student 360'],['exam','✎','Smart Exam'],['pulse','◷','Daily Pulse'],['term','▤','Term Report'],['surveys','◌','Судалгаа'],['shield','◇','Care Shield'],['timeline','◷','Care Timeline'],['parents','♡','Parent Connect'],['profile','◉','Профайл']];const mobileNav=['home','students','analytics','ai','profile'];const fmt=x=>Number.isFinite(x)?x.toFixed(1)+'%':'—';const avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:NaN;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const color=p=>p>=quality?'#8be8cb':p>=pass?'#c3a6ff':'#f3b9d9';const titles={surveys:['Судалгаа','Сурагчийн судалгаа ба нэгтгэл'],shield:['Care Shield','Хүүхэд хамгаалал'],timeline:['Care Timeline','Хүүхэдтэй ажилласан түүх'],parents:['Parent Connect','Эцэг эхтэй харилцах'],home:['Сайн байна уу, багш аа!','Таны ангийн хөгжлийн ертөнц'],students:['Сурагчид','Сурагч бүрийн үнэлгээ'],analytics:['Дэлгэрэнгүй анализ','Тооны цаадах хөгжлийг хар'],entry:['Дүн оруулах','Excel хүснэгтээс шууд хуулна'],ai:['Mind Core','Сургалтын зөвлөмж'],profile:['Профайл','Эрхийн багц ба мэдэгдэл'],auth:['Нэвтрэх','3 хоногийн үнэгүй туршилт'],modules:['Модулиуд','Нэг бүртгэл, олон ажил'],school:['Сургууль ба эрх','Анги даасан ба хичээлийн багш'],s360:['Student 360','Сурагчийн хувийн хавтас'],exam:['Smart Exam','Шалгалт, түлхүүр, автомат анализ'],pulse:['Daily Pulse','Өдөр тутмын ирц'],term:['Term Report','Улирлын дүн ба ахиц'],admin:['Админ самбар','Хэрэглэгч, туршилт, эрхийн удирдлага']};
+function go(v){document.querySelectorAll('.view').forEach(e=>e.classList.toggle('show',e.id===v));document.querySelectorAll('nav button').forEach(e=>e.classList.toggle('active',e.dataset.go===v));$('pageTitle').textContent=titles[v][0];$('subtitle').textContent=titles[v][1];window.scrollTo(0,0)}
+$('desktop').innerHTML=nav.map(([v,i,n])=>`<button data-go="${v}">${i}　${n}</button>`).join('');$('mobile').innerHTML=nav.filter(x=>mobileNav.includes(x[0])).map(([v,i,n])=>`<button data-go="${v}"><b>${i}</b>${n}</button>`).join('');document.addEventListener('click',e=>{let b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});$('theme').onclick=()=>{document.body.classList.toggle('light');$('theme').textContent=document.body.classList.contains('light')?'☾':'☀';draw()};$('classTab').onclick=()=>{mode='class';draw()};$('skillTab').onclick=()=>{mode='skill';draw()};$('search').oninput=renderStudents;$('closeDialog').onclick=()=>$('studentDialog').close();
+function seed(){isDemo=true;pass=60;quality=80;$('pass').value=pass;$('quality').value=quality;records=demoScores.map((v,i)=>({id:'С'+String(i+1).padStart(3,'0'),v,max:100,p:v}));items=records.flatMap((r,i)=>demoSkills.map((name,j)=>({id:r.id,name,v:Math.max(0,Math.min(100,demoValues[j]+(i%5-2)*4)),max:100})));$('raw').value=records.map(r=>[r.id,r.v,r.max].join('\t')).join('\n');$('itemRaw').value=items.map(r=>[r.id,r.name,r.v,r.max].join('\t')).join('\n');render()}
+function parse(raw,n){let lines=raw.replace(/^﻿/,'').trim().split(/\r?\n/).filter(l=>l.trim());if(!raw.trim())throw Error('Өгөгдөл оруулна уу.');return lines.map((l,i)=>{let a=l.split(l.includes('\t')?'\t':',').map(x=>x.trim());if(a.length!==n||a.some(x=>!x))throw Error(`${i+1}-р мөрийн баганыг шалгана уу.`);return a})}
+function score(s,m,i){let v=Number(s),max=Number(m);if(!Number.isFinite(v)||!Number.isFinite(max)||max<=0||v<0||v>max)throw Error(`${i+1}-р мөрийн оноо алдаатай.`);return {v,max,p:v/max*100}}
+$('apply').onclick=()=>{try{let p=Number($('pass').value),q=Number($('quality').value);if(!$('pass').value||!$('quality').value||!Number.isFinite(p)||!Number.isFinite(q)||p<0||q>100||p>q)throw Error('Үнэлгээний босгоо шалгана уу.');let seen=new Set(),next=parse($('raw').value,3).map(([id,s,m],i)=>{if(seen.has(id))throw Error(`${i+1}-р мөр: код давхардсан.`);seen.add(id);return {id,...score(s,m,i)}});records=next;items=[];$('itemRaw').value='';pass=p;quality=q;isDemo=false;$('error').textContent='';render();go('home')}catch(e){$('error').textContent=e.message}};$('demo').onclick=()=>{seed();$('error').textContent='';$('itemError').textContent='';go('home')};$('file').onchange=async e=>{try{let f=e.target.files[0];if(f){if(f.size>2e6)throw Error('2 MB-аас бага файл сонгоно уу.');$('raw').value=await f.text()}}catch(e){$('error').textContent=e.message}};
+$('applyItems').onclick=()=>{try{let seen=new Set(),ids=new Set(records.map(r=>r.id));let next=parse($('itemRaw').value,4).map(([id,name,s,m],i)=>{let key=JSON.stringify([id,name]);if(!ids.has(id)||seen.has(key))throw Error(`${i+1}-р мөр: код олдохгүй эсвэл чадвар давхардсан.`);seen.add(key);return{id,name,...score(s,m,i)}});items=next;$('itemError').textContent='';render();go('analytics')}catch(e){$('itemError').textContent=e.message}};
+function skillStats(){let map=new Map();items.forEach(x=>{let t=map.get(x.name)||{v:0,max:0,n:0};t.v+=x.v;t.max+=x.max;t.n++;map.set(x.name,t)});return [...map].map(([name,t])=>({name,p:t.v/t.max*100,n:t.n}))}
+function stat(){let a=records.map(r=>r.p).sort((a,b)=>a-b),n=a.length,mean=avg(a);return{n,mean,median:(a[Math.floor((n-1)/2)]+a[Math.floor(n/2)])/2,min:a[0],max:a[n-1],sd:Math.sqrt(avg(a.map(x=>(x-mean)**2))),pass:a.filter(x=>x>=pass).length,quality:a.filter(x=>x>=quality).length,low:a.filter(x=>x<pass).length}}
+function svgEl(tag,attrs={},text){let e=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(text!==undefined)e.textContent=text;return e}
+function draw(){let svg=$('orbit');svg.replaceChildren();$('classTab').classList.toggle('active',mode==='class');$('skillTab').classList.toggle('active',mode==='skill');let defs=svgEl('defs');defs.innerHTML='<radialGradient id="glow"><stop stop-color="#ab81fe" stop-opacity=".55"/><stop offset=".55" stop-color="#5741bb" stop-opacity=".22"/><stop offset="1" stop-color="#5741bb" stop-opacity="0"/></radialGradient><linearGradient id="petal"><stop stop-color="#c3a6ff"/><stop offset=".5" stop-color="#f3b9d9"/><stop offset="1" stop-color="#8be8cb"/></linearGradient>';svg.append(defs,svgEl('circle',{cx:170,cy:155,r:155,fill:'url(#glow)'}));[45,76,108,140].forEach(r=>svg.append(svgEl('circle',{cx:170,cy:155,r,fill:'none',stroke:'#b9a3fa','stroke-opacity':.4,'stroke-width':.8})));let skills=skillStats();if(mode==='class'){records.forEach((s,i)=>{let a=i*137.508*Math.PI/180,r=50+(100-s.p)*.9,x=170+r*Math.cos(a),y=155+r*Math.sin(a);svg.append(svgEl('circle',{cx:x,cy:y,r:8,fill:color(s.p),opacity:.15}));let node=svgEl('circle',{cx:x,cy:y,r:4.5,fill:color(s.p),class:'node',tabindex:0,role:'button','aria-label':s.id+' '+fmt(s.p)});node.append(svgEl('title',{},s.id+' · '+fmt(s.p)));node.onclick=()=>openStudent(s);node.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openStudent(s)}};svg.append(node)})}else{skills.slice(0,12).forEach((s,i,a)=>{let len=s.p*.63,petal=svgEl('ellipse',{cx:170,cy:155-len,rx:Math.min(23,100/a.length),ry:len,transform:`rotate(${i*360/a.length} 170 155)`,fill:'url(#petal)','fill-opacity':.58,stroke:'#e6d4ff'});petal.append(svgEl('title',{},s.name+' · '+fmt(s.p)));svg.append(petal)})}svg.append(svgEl('circle',{cx:170,cy:155,r:43,fill:'#211a3d',stroke:'#d9c6ff','stroke-width':1.8}),svgEl('text',{x:170,y:151,'text-anchor':'middle','font-size':25,'font-weight':700,fill:'#fff'},mode==='class'?records.length:fmt(avg(skills.map(s=>s.p)))),svgEl('text',{x:170,y:170,'text-anchor':'middle','font-size':10,fill:'#c3a6ff'},mode==='class'?'СУРАГЧ':'ЧАДВАР'),svgEl('text',{x:170,y:313,'text-anchor':'middle','font-size':10,'letter-spacing':3,fill:'var(--lilac)'},mode==='class'?'CLASS ORBIT':'SKILL BLOOM'));$('legend').innerHTML=mode==='class'?[[ '#8be8cb',quality+'–100%'],['#c3a6ff',pass+'–'+quality+'%-аас доош'],['#f3b9d9',pass+'%-аас доош']].map(([c,t])=>`<span><i class="dot" style="background:${c}"></i>${esc(t)}</span>`).join(''):skills.slice(0,12).map(s=>`<span>${esc(s.name)} · ${fmt(s.p)}</span>`).join('');$('orbitHint').textContent=mode==='class'?'Сурагчийн цэг дээр дарж үнэлгээг үзнэ.':skills.length?'Дэлбээний урт нь чадварын гүйцэтгэл. 12 хүртэл чадварыг энд харуулна.':'Чадварын оноо оруулсны дараа дэлбээ үүснэ.'}
+function openStudent(s){$('studentTitle').textContent=s.id;$('studentDetail').innerHTML=`<div class="num">${fmt(s.p)}</div><p>${s.v} / ${s.max} оноо</p><p>${s.p<pass?'Нэмэлт дэмжлэгийн хэрэгцээг тодруулах':s.p>=quality?'Чанарын босго хангасан':'Амжилтын босго хангасан'}</p>`+items.filter(x=>x.id===s.id).map(x=>`<div class="skillrow"><span>${esc(x.name)}</span><span>${fmt(x.v/x.max*100)}</span><div class="bar"><span style="width:${x.v/x.max*100}%"></span></div></div>`).join('');$('studentDialog').showModal()}
+function renderStudents(){let q=$('search').value.toLowerCase();$('studentRows').replaceChildren();records.filter(r=>r.id.toLowerCase().includes(q)).forEach(r=>{let tr=document.createElement('tr');tr.innerHTML=`<td>${esc(r.id)}</td><td>${r.v} / ${r.max}</td><td>${fmt(r.p)}</td><td></td>`;let b=document.createElement('button');b.textContent='Үзэх';b.onclick=()=>openStudent(r);tr.lastChild.append(b);$('studentRows').append(tr)})}
+function render(){let s=stat(),skills=skillStats(),weak=[...skills].sort((a,b)=>a.p-b.p)[0];$('dataTag').textContent=isDemo?'Жишээ өгөгдөл':'Оруулсан өгөгдөл';$('metrics').innerHTML=[['Дундаж гүйцэтгэл',fmt(s.mean)],['Чанарын хувь',fmt(s.quality/s.n*100)],['Амжилтын хувь',fmt(s.pass/s.n*100)],['Дэмжлэг шаардлагатай',s.low+' сурагч']].map(([k,v],i)=>`<div class="panel"><small>${k}</small><div class="num ${i%2?'rose':''}">${v}</div></div>`).join('');let message=`Ангийн дундаж ${fmt(s.mean)}. ${s.low} сурагч амжилтын босгоос доогуур байна.`+(weak?` Оруулсан чадваруудаас ${weak.name} хамгийн бага гүйцэтгэлтэй (${fmt(weak.p)}; ${weak.n} сурагч үнэлэгдсэн).`:' Чадварын оноо оруулж шалтгааныг тодруулна уу.');$('summary').textContent=message;$('advice').innerHTML=`<p>${esc(message)}</p><h3>Санал болгох ажил</h3><p>1. Босгоос доогуур үнэлгээний даалгаврыг дахин нягтлах.</p><p>2. ${weak?esc(weak.name)+' чадварт чиглэсэн':'Дутуу эзэмшсэн агуулгад чиглэсэн'} нэмэлт дасгал төлөвлөх.</p><p>3. Ижил шалгууртай давтан үнэлгээгээр ахицыг хэмжих.</p><p class="notice">Энэ нь автоматаар үүсгэсэн дүрэмд суурилсан зөвлөмж. Багш баталгаажуулна.</p>`;$('stats').innerHTML=[['Нийт сурагч',s.n],['Дундаж',fmt(s.mean)],['Медиан',fmt(s.median)],['Хамгийн өндөр',fmt(s.max)],['Хамгийн бага',fmt(s.min)],['Стандарт хазайлт',s.sd.toFixed(2)+' нэгж']].map(([k,v])=>`<p class="row"><span>${k}</span><strong>${v}</strong></p>`).join('');$('distribution').innerHTML=[['0–<60',records.filter(r=>r.p<60).length],['60–<80',records.filter(r=>r.p>=60&&r.p<80).length],['80–100',records.filter(r=>r.p>=80).length]].map(([k,v])=>`<div class="skillrow"><span>${esc(k)}</span><strong>${v}</strong><div class="bar"><span style="width:${v/s.n*100}%"></span></div></div>`).join('');$('skills').innerHTML=skills.length?skills.map(x=>`<div class="skillrow"><span>${esc(x.name)} (${x.n}/${s.n})</span><strong>${fmt(x.p)}</strong><div class="bar"><span style="width:${x.p}%"></span></div></div>`).join(''):'<p class="muted">Чадварын оноо оруулаагүй.</p>';$('matrix').innerHTML=skills.length?`<table class="matrix"><thead><tr><th>Код</th>${skills.map(x=>`<th>${esc(x.name)}</th>`).join('')}</tr></thead><tbody>${records.map(r=>`<tr><td>${esc(r.id)}</td>${skills.map(x=>{let t=items.find(i=>i.id===r.id&&i.name===x.name);if(!t)return '<td>—</td>';let p=t.v/t.max*100;return `<td class="${p>=quality?'good':p>=pass?'mid':'low'}">${fmt(p)}</td>`}).join('')}</tr>`).join('')}</tbody></table>`:'<p class="muted">Даалгаврын өгөгдөл байхгүй.</p>';$('trend').innerHTML='<path d="M10 85 H290 M10 45 H290 M10 5 H290" stroke="currentColor" stroke-opacity=".12" fill="none"/><text x="150" y="54" text-anchor="middle" font-size="12" fill="currentColor" opacity=".6">Өмнөх үнэлгээ байхгүй</text>';draw();renderStudents()}
+$('export').onclick=()=>{let safe=s=>'"'+(/^[=+\-@\t\r]/.test(s)?"'"+s:s).replaceAll('"','""')+'"';let blob=new Blob(['﻿Код,Авсан оноо,Нийт оноо,Гүйцэтгэл\n'+records.map(r=>[safe(r.id),r.v,r.max,r.p.toFixed(2)].join(',')).join('\n')],{type:'text/csv;charset=utf-8'});let u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='grademind-analysis.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};seed();go('home');
+
+</script><script>
+'use strict';
+// GradeMind AI — нэвтрэлт, үнэгүй туршилт (3 хоног = 72 цаг), эрхийн багц, мэдэгдэл, админ.
+// Эрхийн шийдвэрийг үргэлж сервер (Supabase get_entitlement / RLS) гаргана. Клиент зөвхөн харуулна.
+(() => {
+  const TRIAL_HOURS = 72;
+  const DEFAULT_PLANS = [
+    { id: 'trial',   name: 'Үнэгүй туршилт',      price_mnt: 0,      list_price_mnt: null,   badge: '3 хоног · 72 цаг' },
+    { id: 'monthly', name: 'Сарын эрх',           price_mnt: 12900,  list_price_mnt: null,   badge: null },
+    { id: 'annual',  name: 'Жилийн эрх',          price_mnt: 129000, list_price_mnt: null,   badge: null },
+    { id: 'newyear', name: 'Шинэ жилийн хямдрал', price_mnt: 90300,  list_price_mnt: 129000, badge: 'NEW YEAR 2027 · 30%' }
+  ];
+  const PERIOD = { monthly: 'сар бүр', annual: 'жилд', newyear: '1 жил' };
+  const cfg = window.GRADEMIND_CONFIG || {};
+  const configured = !!(cfg.supabaseUrl && cfg.supabaseAnonKey && window.supabase);
+  const sb = configured ? window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey) : null;
+
+  const state = { session: null, ent: null, endMs: 0, plans: DEFAULT_PLANS, notifs: [], pending: null, admin: [] };
+  const money = n => Number(n).toLocaleString('en-US') + '₮';
+  const ub = d => {
+    if (!d) return '—';
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ulaanbaatar', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date(d)).map(x => [x.type, x.value]));
+    return `${p.year}.${p.month}.${p.day} ${p.hour === '24' ? '00' : p.hour}:${p.minute}`;
+  };
+  const left = ms => {
+    if (ms <= 0) return 'Хугацаа дууссан';
+    const h = Math.floor(ms / 36e5), m = Math.floor(ms % 36e5 / 6e4);
+    const d = Math.floor(h / 24);
+    return (d ? `${d} хоног ${h % 24} цаг` : h ? `${h} цаг ${m} минут` : `${m} минут`) + ' үлдсэн';
+  };
+  const STATUS = { trialing: 'Үнэгүй туршилт', active: 'Идэвхтэй', expired: 'Хугацаа дууссан', canceled: 'Цуцлагдсан' };
+
+  const hasSession = () => !!state.session;
+  const hasAccess = () => !configured || !!(state.ent && state.ent.has_access && state.endMs > Date.now());
+  const isAdmin = () => !!(state.ent && state.ent.is_admin);
+
+  $('desktop').insertAdjacentHTML('beforeend', '<button data-go="admin" class="navAdmin" hidden>⚙　Админ</button>');
+
+  // ── Навигацийн хамгаалалт ──
+  const baseGo = window.go;
+  window.go = v => {
+    if (configured && !hasSession() && v !== 'auth' && v !== 'profile') v = 'auth';
+    if (v === 'admin' && !isAdmin()) v = 'profile';
+    if (v === 'auth' && hasSession()) v = 'profile';
+    baseGo(v);
+    if (v === 'admin') loadAdmin();
+  };
+
+  // ── Үнийн багцууд ──
+  function renderPlans() {
+    const cur = state.ent && state.ent.has_access && state.ent.plan;
+    $('plans').innerHTML = state.plans.map(p => {
+      if (p.id === 'trial') {
+        const used = state.ent ? state.ent.trial_used : false;
+        return `<div class="panel"><small>${esc(p.name)}</small><div class="price">3 хоног</div><small>${TRIAL_HOURS} цаг · нэг хэрэглэгчид нэг удаа</small>` +
+          `<p class="muted" style="margin:10px 0 0">${state.ent ? (state.ent.status === 'trialing' && hasAccess() ? 'Одоо идэвхтэй' : used ? 'Ашиглагдсан' : '') : 'Анх нэвтэрмэгц автоматаар эхэлнэ'}</p></div>`;
+      }
+      const save = p.list_price_mnt ? p.list_price_mnt - p.price_mnt : 0;
+      const pending = state.pending && state.pending.plan === p.id;
+      return `<div class="panel">` +
+        (p.badge ? `<span class="tag">${esc(p.badge)}</span>` : `<small>${esc(p.name)}</small>`) +
+        (p.list_price_mnt ? `<p><s>${money(p.list_price_mnt)}</s></p>` : '') +
+        `<div class="price">${money(p.price_mnt)}</div>` +
+        `<small>${save ? money(save) + ' хэмнэнэ · ' : ''}${PERIOD[p.id] || ''}</small>` +
+        `<div class="actions" style="margin-bottom:0"><button class="${cur === p.id ? '' : 'primary'}" data-plan="${esc(p.id)}" ${pending || cur === p.id ? 'disabled' : ''}>${cur === p.id ? 'Идэвхтэй багц' : pending ? 'Хүсэлт илгээсэн' : 'Сонгох'}</button></div></div>`;
+    }).join('');
+  }
+  $('plans').addEventListener('click', async e => {
+    const b = e.target.closest('[data-plan]'); if (!b) return;
+    const msg = $('planMsg');
+    if (!configured) { msg.textContent = 'Жишээ горим: Supabase тохиргоо хийгдээгүй тул төлбөрийн хүсэлт илгээгдэхгүй.'; return; }
+    if (!hasSession()) { go('auth'); return; }
+    b.disabled = true;
+    const { error } = await sb.rpc('gm_request_plan', { p_plan: b.dataset.plan });
+    msg.textContent = error ? error.message : 'Хүсэлт илгээгдлээ. Төлбөр баталгаажмагц админ эрхийг идэвхжүүлнэ.';
+    msg.className = error ? 'error' : 'muted';
+    await loadAccount();
+  });
+
+  // ── Эрхийн төлөв, сануулга ──
+  function renderAccount() {
+    const e = state.ent, now = Date.now();
+    $('signOut').hidden = !hasSession();
+    $('accAuth').hidden = !configured || hasSession();
+    $('adminBtn').hidden = !isAdmin();
+    document.querySelectorAll('[data-go="admin"].navAdmin').forEach(b => b.hidden = !isAdmin());
+    if (!configured) {
+      $('accStatus').textContent = 'Жишээ горим';
+      $('accEmail').textContent = '';
+      $('accDetail').innerHTML = `<p class="notice">Supabase холбогдоогүй. config.js-д төслийн URL, anon түлхүүрээ оруулбал нэвтрэлт, 3 хоногийн (${TRIAL_HOURS} цаг) үнэгүй туршилт, өгөгдөл хадгалалт идэвхжинэ.</p>`;
+    } else if (!hasSession()) {
+      $('accStatus').textContent = 'Нэвтрээгүй';
+      $('accEmail').textContent = '';
+      $('accDetail').innerHTML = `<p class="muted">GradeMind-д анх нэвтэрмэгц 3 хоногийн (${TRIAL_HOURS} цаг) үнэгүй туршилт эхэлнэ.</p>`;
+    } else if (e) {
+      const ms = state.endMs - now, total = TRIAL_HOURS * 36e5;
+      const st = hasAccess() ? e.status : 'expired';
+      $('accStatus').textContent = STATUS[st] || st;
+      $('accEmail').textContent = state.session.user.email || '';
+      let html = '';
+      if (st === 'trialing') {
+        const pct = Math.max(0, Math.min(100, ms / total * 100));
+        html = `<div class="num">${left(ms)}</div><p class="muted">Туршилт ${ub(e.trial_ends_at)}-д дуусна (Улаанбаатарын цаг)</p><div class="bar"><span style="width:${pct}%"></span></div>`;
+      } else if (st === 'active') {
+        html = `<div class="num">${esc((state.plans.find(p => p.id === e.plan) || {}).name || e.plan)}</div><p class="muted">${ub(e.current_period_end)} хүртэл · ${left(ms)}</p>`;
+      } else {
+        html = `<div class="num rose">Хугацаа дууссан</div><p class="muted">${e.trial_used ? 'Үнэгүй туршилт ашиглагдсан. ' : ''}Таны оруулсан өгөгдөл хадгалагдсан хэвээр, харах боломжтой. Шинэ дүн оруулахын тулд багц сонгоно уу.</p>`;
+      }
+      if (state.pending) html += `<p class="notice">Хүлээгдэж буй хүсэлт: ${esc((state.plans.find(p => p.id === state.pending.plan) || {}).name || state.pending.plan)} · ${money(state.pending.amount_mnt)}</p>`;
+      $('accDetail').innerHTML = html;
+    }
+    renderBanner(); renderLock(); renderPlans(); renderNotifs();
+  }
+
+  function renderBanner() {
+    const e = state.ent, banner = $('trialBanner');
+    if (!configured || !hasSession() || !e) { banner.hidden = true; return; }
+    const ms = state.endMs - Date.now();
+    let t = '', d = '';
+    if (!hasAccess()) { t = 'Эрхийн хугацаа дууссан'; d = 'Таны өгөгдөл хадгалагдсан. Шинэ дүн оруулахын тулд эрхээ сунгана уу.'; }
+    else if (e.status === 'trialing' && ms <= 864e5) { t = 'Үнэгүй туршилт 24 цагийн дотор дуусна'; d = `${left(ms)} · ${ub(e.trial_ends_at)}-д дуусна. Өгөгдөл тань хадгалагдана.`; }
+    else if (e.status === 'trialing') { t = `Үнэгүй туршилт · ${left(ms)}`; d = `3 хоногийн (${TRIAL_HOURS} цаг) туршилт ${ub(e.trial_ends_at)}-д дуусна.`; }
+    banner.hidden = !t;
+    $('bannerTitle').textContent = t; $('bannerText').textContent = d;
+  }
+
+  function renderLock() {
+    const locked = configured && (!hasSession() || !hasAccess());
+    $('entryLock').hidden = !locked;
+    $('entryLock').textContent = !hasSession() ? 'Дүн оруулахын тулд нэвтэрнэ үү.' : 'Эрхийн хугацаа дууссан тул шинэ дүн оруулах боломжгүй. Өмнөх өгөгдөл тань хадгалагдсан, харах боломжтой.';
+    ['apply', 'applyItems', 'demo'].forEach(id => { $(id).disabled = locked; });
+  }
+
+  function renderNotifs() {
+    const list = $('notifList');
+    if (!state.notifs.length) { list.innerHTML = '<p class="muted">Мэдэгдэл алга.</p>'; return; }
+    list.innerHTML = state.notifs.map(n => `<div class="row" style="padding:10px 0;border-bottom:1px solid var(--line)"><div><strong>${esc(n.title)}</strong><div class="muted">${esc(n.body)}</div><small>${ub(n.created_at)}</small></div>${n.read_at ? '' : `<button data-read="${n.id}">Уншсан</button>`}</div>`).join('');
+  }
+  $('notifList').addEventListener('click', async e => {
+    const b = e.target.closest('[data-read]'); if (!b || !sb) return;
+    await sb.from('gm_notifications').update({ read_at: new Date().toISOString() }).eq('id', b.dataset.read);
+    await loadNotifs(); renderNotifs();
+  });
+  $('notifPermit').onclick = async () => {
+    if (!('Notification' in window)) { $('notifPermit').textContent = 'Энэ браузер дэмжихгүй'; return; }
+    const r = await Notification.requestPermission();
+    $('notifPermit').textContent = r === 'granted' ? 'Браузерын мэдэгдэл идэвхтэй' : 'Зөвшөөрөл олгогдоогүй';
+    pushBrowserNotifs();
+  };
+  function pushBrowserNotifs() {
+    if (!('Notification' in window) || Notification.permission !== 'granted') return;
+    let seen = [];
+    try { seen = JSON.parse(localStorage.getItem('gm-notified') || '[]'); } catch (_) {}
+    state.notifs.filter(n => !n.read_at && !seen.includes(n.id)).forEach(n => {
+      try { new Notification(n.title, { body: n.body, icon: 'icon.svg' }); } catch (_) {}
+      seen.push(n.id);
+    });
+    try { localStorage.setItem('gm-notified', JSON.stringify(seen.slice(-50))); } catch (_) {}
+  }
+
+  // ── Серверээс ачаалах ──
+  async function loadNotifs() {
+    const { data } = await sb.from('gm_notifications').select('*').order('created_at', { ascending: false }).limit(20);
+    state.notifs = data || [];
+  }
+  async function loadAccount() {
+    if (!configured || !hasSession()) { state.ent = null; state.notifs = []; state.pending = null; renderAccount(); return; }
+    await sb.rpc('gm_start_trial'); // GradeMind-д анх нэвтрэхэд 72 цагийн туршилт эхэлнэ (нэг удаа, давтан дуудахад өөрчлөгдөхгүй)
+    const [ent, plans, pend] = await Promise.all([
+      sb.rpc('gm_get_entitlement'),
+      sb.from('gm_plans').select('*').order('sort'),
+      sb.from('gm_payment_requests').select('*').eq('status', 'pending').order('created_at', { ascending: false }).limit(1),
+      loadNotifs()
+    ]);
+    state.ent = ent.data && ent.data[0] || null;
+    state.endMs = state.ent ? Date.now() + state.ent.seconds_left * 1000 : 0; // серверийн үлдсэн хугацаа → клиент цагийн зөрөө нөлөөлөхгүй
+    if (plans.data && plans.data.length) state.plans = plans.data;
+    state.pending = pend.data && pend.data[0] || null;
+    renderAccount(); pushBrowserNotifs();
+    window.dispatchEvent(new CustomEvent('gm:account'));
+  }
+  async function loadData() {
+    const { data } = await sb.from('gm_assessments').select('payload').maybeSingle();
+    const p = data && data.payload;
+    if (!p || !Array.isArray(p.records) || !p.records.length) return;
+    records = p.records; items = Array.isArray(p.items) ? p.items : [];
+    pass = Number(p.pass) || 60; quality = Number(p.quality) || 80; isDemo = false;
+    $('pass').value = pass; $('quality').value = quality;
+    if (p.className) $('className').value = p.className;
+    if (p.subject) $('subject').value = p.subject;
+    if (p.assessment) $('assessment').value = p.assessment;
+    $('raw').value = records.map(r => [r.id, r.v, r.max].join('\t')).join('\n');
+    $('itemRaw').value = items.map(r => [r.id, r.name, r.v, r.max].join('\t')).join('\n');
+    render();
+  }
+  async function saveData(errEl) {
+    if (!configured || !hasSession()) return;
+    const payload = { records, items, pass, quality, className: $('className').value, subject: $('subject').value, assessment: $('assessment').value };
+    const { error } = await sb.from('gm_assessments').upsert({ user_id: state.session.user.id, payload, updated_at: new Date().toISOString() });
+    if (error) { errEl.textContent = 'Сервер хадгалахаас татгалзлаа: эрхийн хугацаа дууссан байж магадгүй. Өмнөх өгөгдөл тань хадгалагдсан.'; await loadAccount(); }
+  }
+  // Дүн оруулалтыг хадгалалттай холбох (анализ өмнөх шигээ ажиллана)
+  [['apply', 'error'], ['applyItems', 'itemError']].forEach(([id, err]) => {
+    const orig = $(id).onclick;
+    $(id).onclick = async ev => {
+      if (configured && !hasAccess()) { $(err).textContent = $('entryLock').textContent; return; }
+      orig(ev);
+      if (!$(err).textContent) await saveData($(err));
+    };
+  });
+
+  // ── Нэвтрэлт ──
+  const authMsg = (t, ok) => { $('authMsg').textContent = t; $('authMsg').className = ok ? 'muted' : 'error'; };
+  $('authForm').onsubmit = async ev => {
+    ev.preventDefault();
+    if (!configured) { authMsg('Supabase тохиргоо хийгдээгүй (config.js).'); return; }
+    const { error } = await sb.auth.signInWithPassword({ email: $('authEmail').value.trim(), password: $('authPass').value });
+    authMsg(error ? 'И-мэйл эсвэл нууц үг буруу байна.' : 'Нэвтэрлээ.', !error);
+  };
+  $('signUp').onclick = async () => {
+    if (!configured) { authMsg('Supabase тохиргоо хийгдээгүй (config.js).'); return; }
+    if (!$('authForm').reportValidity()) return;
+    const { data, error } = await sb.auth.signUp({ email: $('authEmail').value.trim(), password: $('authPass').value, options: { emailRedirectTo: location.origin + location.pathname } });
+    if (error) return authMsg(error.message);
+    authMsg(data.session ? 'Бүртгэл үүслээ. 3 хоногийн (72 цаг) үнэгүй туршилт эхэллээ.' : 'Бүртгэл үүслээ. И-мэйлээ баталгаажуулаад нэвтэрмэгц 3 хоногийн (72 цаг) туршилт эхэлнэ.', true);
+  };
+  $('resetPass').onclick = async () => {
+    if (!configured) return authMsg('Supabase тохиргоо хийгдээгүй (config.js).');
+    const email = $('authEmail').value.trim();
+    if (!email) return authMsg('И-мэйлээ оруулна уу.');
+    const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+    authMsg(error ? error.message : 'Нууц үг сэргээх холбоос илгээгдлээ.', !error);
+  };
+  $('signOut').onclick = async () => { await sb.auth.signOut(); };
+
+  // ── Админ ──
+  async function loadAdmin() {
+    if (!isAdmin()) return;
+    const { data, error } = await sb.rpc('gm_admin_overview');
+    $('adminMsg').textContent = error ? error.message : '';
+    state.admin = data || []; renderAdmin();
+  }
+  function renderAdmin() {
+    const a = state.admin, now = Date.now();
+    const c = s => a.filter(u => u.status === s).length;
+    $('adminMetrics').innerHTML = [['Нийт хэрэглэгч', a.length], ['Туршилтад', c('trialing')], ['Идэвхтэй', c('active')], ['Хугацаа дууссан', c('expired')], ['Хүлээгдэж буй', a.filter(u => u.pending_id).length],
+      ['24 цагт дуусах', a.filter(u => u.status === 'trialing' && new Date(u.trial_ends_at) - now <= 864e5 && new Date(u.trial_ends_at) > now).length]]
+      .map(([k, v], i) => `<div class="panel"><small>${k}</small><div class="num ${i % 2 ? 'rose' : ''}">${v}</div></div>`).join('');
+    const q = $('adminSearch').value.toLowerCase();
+    const opts = state.plans.filter(p => p.id !== 'trial').map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');
+    $('adminRows').innerHTML = a.filter(u => (u.email || '').toLowerCase().includes(q)).map(u => {
+      const end = u.status === 'active' ? u.current_period_end : u.trial_ends_at;
+      const pend = u.pending_id ? `${esc((state.plans.find(p => p.id === u.pending_plan) || {}).name || u.pending_plan)} · ${money(u.pending_amount)}` : '—';
+      const act = u.pending_id
+        ? `<button class="primary" data-act="approve" data-u="${u.user_id}" data-p="${esc(u.pending_plan)}" data-r="${u.pending_id}">Идэвхжүүлэх</button> <button data-act="reject" data-r="${u.pending_id}">Татгалзах</button>`
+        : `<select data-sel="${u.user_id}">${opts}</select> <button data-act="grant" data-u="${u.user_id}">Эрх олгох</button>`;
+      return `<tr><td>${esc(u.email || '—')}${u.role === 'admin' ? ' <span class="tag">admin</span>' : ''}</td><td>${esc(STATUS[u.status] || u.status || '—')}</td><td>${ub(end)}</td><td>${u.trial_used ? 'Ашигласан' : 'Үгүй'}</td><td>${pend}</td><td>${act}</td></tr>`;
+    }).join('') || '<tr><td colspan="6" class="muted">Хэрэглэгч олдсонгүй.</td></tr>';
+  }
+  $('adminSearch').oninput = renderAdmin;
+  $('adminRefresh').onclick = loadAdmin;
+  $('adminRows').addEventListener('click', async e => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    b.disabled = true;
+    let r;
+    if (b.dataset.act === 'reject') r = await sb.rpc('gm_admin_reject', { p_request: Number(b.dataset.r) });
+    else {
+      const plan = b.dataset.act === 'approve' ? b.dataset.p : document.querySelector(`[data-sel="${b.dataset.u}"]`).value;
+      r = await sb.rpc('gm_admin_activate', { p_user: b.dataset.u, p_plan: plan, p_request: b.dataset.r ? Number(b.dataset.r) : null });
+    }
+    $('adminMsg').textContent = r.error ? r.error.message : '';
+    await loadAdmin();
+  });
+
+  // Модулиудад зориулсан нийтлэг холболт
+  window.GMCore = { configured, sb, session: () => state.session, hasAccess, isAdmin, saveData: () => saveData($('error')) };
+
+  // ── Эхлүүлэх ──
+  setInterval(() => {
+    if (!state.ent) return;
+    if (state.ent.has_access && state.endMs <= Date.now()) loadAccount(); // дуусах мөчид серверээс дахин шалгана
+    else renderAccount();
+  }, 30000);
+  setInterval(() => { if (hasSession()) loadAccount(); }, 300000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && hasSession()) loadAccount(); });
+
+  if (!configured) { renderAccount(); return; }
+  sb.auth.onAuthStateChange((ev, session) => {
+    const was = hasSession();
+    state.session = session;
+    if (session && !was) setTimeout(async () => { await loadAccount(); await loadData(); go('home'); }, 0);
+    if (!session && was) { state.ent = null; seed(); renderAccount(); window.dispatchEvent(new CustomEvent('gm:signout')); go('auth'); }
+  });
+  sb.auth.getSession().then(({ data }) => { if (!data.session) { renderAccount(); go('auth'); } });
+})();
+
+</script><script>
+'use strict';
+// GradeMind AI — 1-р шатын модулиуд: STUDENT 360, SMART EXAM, DAILY PULSE, TERM REPORT.
+// Бүх өгөгдөл Supabase-д (RLS: зөвхөн тухайн багш). Сурагчийн нэгдсэн ID бүх модульд дамжина.
+// AI үйлчилгээ рүү хувийн мэдээлэл илгээхгүй; бүх тооцоо хөтөч дээр бодит өгөгдлөөр хийгдэнэ.
+(() => {
+  const C = () => window.GMCore || {};
+  const db = () => C().sb;
+  const M = { schools: [], schoolId: '', members: [], subjects: [], invites: [], classes: [], students: [], exams: [], classId: '', sel: null, s360Tab: 'general', exam: null, items: [], scores: [], examTab: 'items', removed: [], pulse: {}, ready: false };
+  try { M.classId = localStorage.getItem('gm-class') || ''; M.schoolId = localStorage.getItem('gm-school') || ''; } catch (_) {}
+
+  const KINDS = ['Гарааны', 'Явцын', 'Нэгж хичээлийн', 'Улирлын', 'Бусад'];
+  const ATT = { present: ['Ирсэн', '#8be8cb'], late: ['Хоцорсон', '#c3a6ff'], sick: ['Өвчтэй', '#f3b9d9'], excused: ['Чөлөөтэй', '#b9b1d3'], absent: ['Тасалсан', '#f08fb8'] };
+  const NOTE_KINDS = ['ажиглалт', 'хүмүүжил', 'төлөвшил', 'дэмжлэг'];
+  const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ulaanbaatar' }).format(new Date());
+  const nm = s => s ? [s.last_name ? s.last_name.trim().charAt(0) + '.' : '', s.first_name || ''].join(' ').trim() || s.code : '—';
+  const full = s => s ? [s.last_name, s.first_name].filter(Boolean).join(' ') || s.code : '—';
+  const classStudents = () => M.students.filter(s => s.class_id === M.classId && s.active);
+  const className = id => (M.classes.find(c => c.id === id) || {}).name || '—';
+  const pct1 = x => Number.isFinite(x) ? x.toFixed(1) + '%' : '—';
+
+  async function run(p) { const { data, error } = await p; if (error) throw new Error(error.message); return data; }
+  async function all(build) { let out = [], f = 0; for (;;) { const d = await run(build().range(f, f + 999)); out = out.concat(d); if (d.length < 1000) break; f += 1000; } return out; }
+  function say(id, t, ok) { const e = $(id); if (!e) return; e.textContent = t || ''; e.className = ok ? 'muted' : 'error'; }
+  function canWrite(id) {
+    const c = C();
+    if (!c.configured) { say(id, 'Supabase холбогдоогүй.'); return false; }
+    if (!c.session || !c.session()) { say(id, 'Нэвтэрнэ үү.'); return false; }
+    if (!c.hasAccess()) { say(id, 'Эрхийн хугацаа дууссан. Өгөгдөл тань хадгалагдсан, харах боломжтой; өөрчлөхийн тулд эрхээ сунгана уу.'); return false; }
+    return true;
+  }
+  const signedIn = () => C().configured && C().session && C().session();
+  // ───────── Эрх: сургуулийн админ / анги даасан багш / хичээлийн багш ─────────
+  const me = () => (C().session && C().session() ? C().session().user.id : '');
+  const myRole = () => (M.schools.find(x => x.school_id === M.schoolId) || {}).role || '';
+  const isSchoolAdmin = () => myRole() === 'admin';
+  const cls = id => M.classes.find(c => c.id === id);
+  const isManager = id => isSchoolAdmin() || (cls(id) && cls(id).homeroom_teacher === me());
+  const classSubjects = id => M.subjects.filter(x => x.class_id === id);
+  const mySubjects = id => isSchoolAdmin() ? classSubjects(id).map(x => x.subject) : classSubjects(id).filter(x => x.teacher_id === me()).map(x => x.subject);
+  const canWriteSubject = (id, subj) => isSchoolAdmin() || classSubjects(id).some(x => x.subject === subj && x.teacher_id === me());
+  const memberName = uid => { const m = M.members.find(x => x.user_id === uid); return m ? (m.full_name || m.email || 'Багш') : '—'; };
+  const roleLabel = id => isSchoolAdmin() ? 'админ' : isManager(id) ? 'анги даасан' : mySubjects(id).join(', ') || '—';
+  const schoolOf = id => (cls(id) || {}).school_id || M.schoolId;
+
+  // ───────── Экспорт: Excel, Word, PDF ─────────
+  let xlsxP = null;
+  function loadXLSX() {
+    if (window.XLSX) return Promise.resolve();
+    return xlsxP || (xlsxP = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'; s.onload = ok; s.onerror = () => no(new Error('Excel сан ачаалагдсангүй')); document.head.append(s); }));
+  }
+  async function toExcel(name, sheets) {
+    await loadXLSX();
+    const wb = XLSX.utils.book_new();
+    sheets.forEach(([title, rows]) => XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rows), title.slice(0, 30)));
+    XLSX.writeFile(wb, name + '.xlsx');
+  }
+  const docCss = 'body{font-family:Arial,sans-serif;font-size:12pt;color:#111}h1{font-size:18pt;margin:0 0 4px}h2{font-size:14pt;margin:18px 0 6px}table{border-collapse:collapse;width:100%;margin:6px 0}th,td{border:1px solid #999;padding:4px 6px;text-align:left;font-size:10.5pt}th{background:#eee}.q{margin:10px 0}.opt{margin-left:18px}.muted{color:#555}.line{border-bottom:1px solid #333;display:inline-block;min-width:180px}';
+  function docHtml(title, body) { return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>${docCss}</style></head><body>${body}</body></html>`; }
+  function toWord(name, title, body) {
+    const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>${esc(title)}</title><style>${docCss}</style></head><body>${body}</body></html>`;
+    const u = URL.createObjectURL(new Blob(['﻿', html], { type: 'application/msword' }));
+    const a = document.createElement('a'); a.href = u; a.download = name + '.doc'; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1500);
+  }
+  function toPdf(title, body) {
+    const f = document.createElement('iframe'); f.style.cssText = 'position:fixed;width:0;height:0;border:0;right:0;bottom:0'; document.body.append(f);
+    f.contentDocument.open(); f.contentDocument.write(docHtml(title, body)); f.contentDocument.close();
+    setTimeout(() => { f.contentWindow.focus(); f.contentWindow.print(); setTimeout(() => f.remove(), 2000); }, 300);
+  }
+  const tbl = (head, rows) => `<table><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${esc(c ?? '')}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+
+  // ───────── Үндсэн өгөгдөл ─────────
+  async function loadBase() {
+    if (!signedIn()) return;
+    try {
+      M.schools = await run(db().rpc('gm_bootstrap'));
+      if (!M.schools.some(x => x.school_id === M.schoolId)) setSchool(M.schools[0] ? M.schools[0].school_id : '');
+      await loadSchoolData();
+    } catch (e) { say('modulesMsg', 'Өгөгдөл ачаалахад алдаа: ' + e.message); }
+  }
+  async function loadSchoolData() {
+    const sid = M.schoolId;
+    [M.members, M.classes, M.subjects, M.students, M.exams] = await Promise.all([
+      all(() => db().from('gm_school_members').select('*').eq('school_id', sid).order('created_at')),
+      all(() => db().from('gm_classes').select('*').eq('school_id', sid).order('name')),
+      all(() => db().from('gm_class_subjects').select('*').eq('school_id', sid).order('subject')),
+      all(() => db().from('gm_students').select('*').eq('school_id', sid).order('code')),
+      all(() => db().from('gm_exams').select('*').eq('school_id', sid).order('exam_date', { ascending: false }))
+    ]);
+    M.invites = isSchoolAdmin() ? await all(() => db().from('gm_school_invites').select('*').eq('school_id', sid).is('accepted_at', null).order('created_at')) : [];
+    if (!M.classes.some(c => c.id === M.classId)) setClass(M.classes[0] ? M.classes[0].id : '');
+    M.ready = true; syncClassSelects(); refreshCurrent();
+  }
+  function setSchool(id) { M.schoolId = id; try { localStorage.setItem('gm-school', id); } catch (_) {} }
+  function setClass(id) { M.classId = id; try { localStorage.setItem('gm-class', id); } catch (_) {} }
+  function syncClassSelects() {
+    const opts = M.classes.length ? M.classes.map(c => `<option value="${c.id}">${esc(c.name)} · ${esc(roleLabel(c.id))}</option>`).join('') : '<option value="">Танд оноогдсон анги алга</option>';
+    document.querySelectorAll('.mClassSel').forEach(s => { s.innerHTML = opts; s.value = M.classId; });
+    const hub = $('hubStats');
+    if (hub) hub.textContent = signedIn() ? `${M.classes.length} анги · ${M.students.filter(s => s.active).length} сурагч · ${M.exams.length} шалгалт` : 'Модулиудыг ашиглахын тулд нэвтэрнэ үү.';
+    const sn = $('schoolBadge'); if (sn) sn.textContent = M.schools.length ? `${(M.schools.find(x => x.school_id === M.schoolId) || {}).school_name || ''} · ${({ admin: 'Админ', teacher: 'Багш', specialist: 'Мэргэжилтэн' })[myRole()] || ''}` : '';
+  }
+  document.addEventListener('change', e => {
+    if (e.target.classList && e.target.classList.contains('mClassSel')) { setClass(e.target.value); M.sel = null; M.exam = null; syncClassSelects(); refreshCurrent(); }
+  });
+  function current() { const v = document.querySelector('.view.show'); return v ? v.id : ''; }
+  function refreshCurrent() { const v = current(); if (VIEWS[v]) VIEWS[v](); }
+
+  // Бүх шалгалтын дүнг нэг дор тооцох: exam → student → {got,max,scored,items}
+  async function examResults(exams) {
+    const ids = exams.map(e => e.id); const res = {};
+    if (!ids.length) return { res, items: [], scores: [] };
+    const items = [], scores = [];
+    for (let i = 0; i < ids.length; i += 40) {
+      const part = ids.slice(i, i + 40);
+      items.push(...await all(() => db().from('gm_exam_items').select('id,exam_id,no,kind,max_points,skill,correct_key').in('exam_id', part)));
+      scores.push(...await all(() => db().from('gm_exam_scores').select('exam_id,item_id,student_id,answer,points').in('exam_id', part)));
+    }
+    const maxBy = {}, cntBy = {}, itemMax = {};
+    items.forEach(it => { maxBy[it.exam_id] = (maxBy[it.exam_id] || 0) + Number(it.max_points); cntBy[it.exam_id] = (cntBy[it.exam_id] || 0) + 1; itemMax[it.id] = Number(it.max_points); });
+    scores.forEach(s => {
+      const r = ((res[s.exam_id] ||= {})[s.student_id] ||= { got: 0, max: maxBy[s.exam_id] || 0, scored: 0, items: cntBy[s.exam_id] || 0 });
+      if (s.points !== null && s.points !== undefined) { r.got += Number(s.points); r.scored++; }
+    });
+    Object.values(res).forEach(m => Object.values(m).forEach(r => { r.pct = r.scored && r.max ? r.got / r.max * 100 : null; r.complete = r.scored === r.items; }));
+    return { res, items, scores };
+  }
+  function stats(vals, pass, quality) {
+    const a = vals.filter(Number.isFinite).sort((x, y) => x - y), n = a.length;
+    if (!n) return { n: 0 };
+    const mean = a.reduce((s, x) => s + x, 0) / n;
+    return { n, mean, median: (a[Math.floor((n - 1) / 2)] + a[Math.floor(n / 2)]) / 2, min: a[0], max: a[n - 1],
+      sd: Math.sqrt(a.reduce((s, x) => s + (x - mean) ** 2, 0) / n), pass: a.filter(x => x >= pass).length / n * 100, quality: a.filter(x => x >= quality).length / n * 100 };
+  }
+  const metricCards = list => list.map(([k, v], i) => `<div class="panel"><small>${esc(k)}</small><div class="num ${i % 2 ? 'rose' : ''}">${esc(v)}</div></div>`).join('');
+  const barRow = (label, val, pctW, color) => `<div class="skillrow"><span>${esc(label)}</span><strong>${esc(val)}</strong><div class="bar"><span style="width:${Math.max(0, Math.min(100, pctW))}%${color ? ';background:' + color : ''}"></span></div></div>`;
+  const needLogin = '<p class="notice">Энэ модулийг ашиглахын тулд нэвтэрнэ үү.</p>';
+  const needClass = '<p class="notice">Танд оноогдсон анги алга. Сургуулийн админ «Сургууль ба эрх» хэсэгт анги үүсгэж, таныг анги даасан эсвэл хичээлийн багшаар онооно. Ганцаараа ашиглаж байгаа бол та өөрөө админ тул тэндээс анги нэмнэ үү.</p>';
+
+  // ═════════ STUDENT 360 ═════════
+  function renderS360() {
+    if (!signedIn()) { $('rosterList').innerHTML = needLogin; $('s360Detail').innerHTML = ''; return; }
+    const q = ($('s360Search').value || '').toLowerCase();
+    const list = classStudents().filter(s => [s.code, s.last_name, s.first_name].join(' ').toLowerCase().includes(q));
+    $('rosterCount').textContent = `${classStudents().length} сурагч`;
+    const mgr = M.classId && isManager(M.classId);
+    $('rosterManage').hidden = !mgr; $('classAddBox').hidden = !isSchoolAdmin();
+    $('rosterRoleNote').textContent = !M.classId ? '' : mgr ? 'Та энэ ангийн сурагчдыг бүртгэж, засах эрхтэй.' : `Та энэ ангид ${mySubjects(M.classId).join(', ')} хичээл заадаг. Сурагчийн жагсаалтыг анги даасан багш бүртгэнэ; та ажиглалтын тэмдэглэл бичиж болно.`;
+    $('rosterList').innerHTML = !M.classId ? needClass : list.length ? list.map(s => `<button class="li${M.sel === s.id ? ' sel' : ''}" data-stu="${s.id}"><span><strong>${esc(full(s))}</strong><br><small>${esc(s.code)}${s.gender ? ' · ' + esc(s.gender) : ''}</small></span><span class="tag">360</span></button>`).join('') : '<p class="muted">Сурагч алга. Доорх хэсгээс нэмнэ үү.</p>';
+    if (M.sel) loadStudent(M.sel); else $('s360Detail').innerHTML = '<h2>Сурагчийн хавтас</h2><p class="muted">Жагсаалтаас сурагч сонгоно уу.</p>';
+  }
+  $('rosterList').addEventListener('click', e => { const b = e.target.closest('[data-stu]'); if (!b) return; M.sel = b.dataset.stu; M.s360Tab = 'general'; renderS360(); });
+  $('s360Search').oninput = renderS360;
+  $('addClass').onclick = async () => {
+    if (!canWrite('rosterMsg')) return;
+    const name = $('newClassName').value.trim(), year = $('newClassYear').value.trim() || '2026-2027';
+    if (!name) return say('rosterMsg', 'Ангийн нэр оруулна уу.');
+    if (!isSchoolAdmin()) return say('rosterMsg', 'Анги зөвхөн сургуулийн админ нэмнэ.');
+    try { const [c] = await run(db().from('gm_classes').insert({ school_id: M.schoolId, name, school_year: year, homeroom_teacher: me() }).select()); M.classes.push(c); setClass(c.id); $('newClassName').value = ''; say('rosterMsg', 'Анги нэмэгдлээ.', true); syncClassSelects(); renderS360(); }
+    catch (e) { say('rosterMsg', /duplicate/.test(e.message) ? 'Ийм нэртэй анги аль хэдийн байна.' : e.message); }
+  };
+  $('addStudentForm').onsubmit = async ev => {
+    ev.preventDefault();
+    if (!canWrite('rosterMsg')) return;
+    if (!M.classId) return say('rosterMsg', 'Эхлээд анги нэмнэ үү.');
+    const f = ev.target, code = f.code.value.trim() || nextCode();
+    const row = { school_id: schoolOf(M.classId), class_id: M.classId, code, last_name: f.last.value.trim() || null, first_name: f.first.value.trim() || null, gender: f.gender.value || null };
+    const birth = f.birth.value || null;
+    try { const [s] = await run(db().from('gm_students').insert(row).select()); M.students.push(s); if (birth) await run(db().from('gm_student_details').upsert({ student_id: s.id, school_id: s.school_id, birth_date: birth })); f.reset(); M.sel = s.id; say('rosterMsg', 'Сурагч нэмэгдлээ.', true); syncClassSelects(); renderS360(); }
+    catch (e) { say('rosterMsg', /duplicate/.test(e.message) ? `«${code}» код давхардсан байна.` : e.message); }
+  };
+  function nextCode() { let n = M.students.length + 1, c; do { c = 'С' + String(n++).padStart(3, '0'); } while (M.students.some(s => s.code === c)); return c; }
+  $('bulkAdd').onclick = async () => {
+    if (!canWrite('rosterMsg')) return;
+    if (!M.classId) return say('rosterMsg', 'Эхлээд анги нэмнэ үү.');
+    const lines = $('bulkStudents').value.trim().split(/\r?\n/).filter(l => l.trim());
+    if (!lines.length) return say('rosterMsg', 'Мөр оруулна уу.');
+    const seen = new Set(M.students.map(s => s.code)); const rows = [];
+    for (let i = 0; i < lines.length; i++) {
+      const a = lines[i].split(lines[i].includes('\t') ? '\t' : ',').map(x => x.trim());
+      const code = a[0] || nextCode();
+      if (seen.has(code)) return say('rosterMsg', `${i + 1}-р мөр: «${code}» код давхардсан.`);
+      const g = (a[3] || '').toLowerCase();
+      if (g && !['эр', 'эм'].includes(g)) return say('rosterMsg', `${i + 1}-р мөр: хүйсийг «эр» эсвэл «эм» гэж бичнэ.`);
+      seen.add(code); rows.push({ school_id: schoolOf(M.classId), class_id: M.classId, code, last_name: a[1] || null, first_name: a[2] || null, gender: g || null });
+    }
+    try { const d = await run(db().from('gm_students').insert(rows).select()); M.students.push(...d); $('bulkStudents').value = ''; say('rosterMsg', `${d.length} сурагч нэмэгдлээ.`, true); syncClassSelects(); renderS360(); }
+    catch (e) { say('rosterMsg', e.message); }
+  };
+
+  const S360_TABS = [['general', 'Ерөнхий'], ['academic', 'Сурлага'], ['attendance', 'Ирц'], ['talent', 'Авьяас'], ['guardian', 'Асран хамгаалагч'], ['notes', 'Тэмдэглэл'], ['history', 'Түүх'], ['survey', 'Судалгаа']];
+  async function loadStudent(id) {
+    const s = M.students.find(x => x.id === id); if (!s) return;
+    const mgr = isManager(s.class_id), tabs = S360_TABS.filter(([k]) => mgr || ['general', 'academic', 'attendance', 'notes'].includes(k));
+    if (!tabs.some(([k]) => k === M.s360Tab)) M.s360Tab = 'general';
+    const box = $('s360Detail');
+    box.innerHTML = `<div class="row"><div><h2 style="margin:0">${esc(full(s))}</h2><small>${esc(s.code)} · ${esc(className(s.class_id))}</small></div>${mgr ? '<div class="actions" style="margin:0"><button id="s360Word">Word</button><button id="s360Pdf">PDF</button></div>' : '<span class="tag">хичээлийн багш</span>'}</div>
+      <div class="seg" style="margin:14px 0;flex-wrap:wrap">${tabs.map(([k, t]) => `<button data-s360tab="${k}" class="${M.s360Tab === k ? 'active' : ''}">${t}</button>`).join('')}</div><div id="s360Body"><p class="muted">Ачаалж байна…</p></div><p id="s360Msg" class="error" role="alert"></p>`;
+    try {
+      const [details, guards, notes, att, audit] = await Promise.all([
+        mgr ? run(db().from('gm_student_details').select('*').eq('student_id', id).maybeSingle()) : Promise.resolve(null),
+        mgr ? run(db().from('gm_student_guardians').select('*').eq('student_id', id).order('created_at')) : Promise.resolve([]),
+        run(db().from('gm_student_notes').select('*').eq('student_id', id).order('note_date', { ascending: false })),
+        all(() => db().from('gm_attendance').select('att_date,subject,status,note').eq('student_id', id).order('att_date', { ascending: false })),
+        mgr ? run(db().from('gm_audit_log').select('table_name,action,at,actor').eq('student_id', id).order('at', { ascending: false }).limit(60)) : Promise.resolve([])
+      ]);
+      const exams = M.exams.filter(e => e.class_id === s.class_id);
+      const { res } = await examResults(exams);
+      const acad = exams.map(e => ({ e, r: (res[e.id] || {})[id] })).filter(x => x.r).sort((a, b) => a.e.exam_date.localeCompare(b.e.exam_date));
+      M.stu = { s, d: details || {}, mgr, guards, notes, att, audit, acad };
+      drawStudentTab();
+    } catch (e) { say('s360Msg', e.message); }
+  }
+  $('s360Detail').addEventListener('click', async e => {
+    const t = e.target.closest('[data-s360tab]'); if (t) { M.s360Tab = t.dataset.s360tab; document.querySelectorAll('[data-s360tab]').forEach(b => b.classList.toggle('active', b === t)); drawStudentTab(); return; }
+    if (e.target.id === 's360Word' || e.target.id === 's360Pdf') { const [title, body] = studentDoc(); (e.target.id === 's360Word' ? toWord : (n, ti, b) => toPdf(ti, b))('student-' + M.stu.s.code, title, body); return; }
+    const del = e.target.closest('[data-del]'); if (del) {
+      if (!canWrite('s360Msg')) return;
+      const [tbl, id] = del.dataset.del.split(':');
+      try { await run(db().from(tbl).delete().eq('id', id)); loadStudent(M.sel); } catch (er) { say('s360Msg', er.message); }
+    }
+    if (e.target.id === 'stuArchive') {
+      if (!canWrite('s360Msg')) return;
+      try { await run(db().from('gm_students').update({ active: false }).eq('id', M.sel)); M.students.find(x => x.id === M.sel).active = false; M.sel = null; syncClassSelects(); renderS360(); } catch (er) { say('s360Msg', er.message); }
+    }
+  });
+  $('s360Detail').addEventListener('submit', async ev => {
+    ev.preventDefault(); if (!canWrite('s360Msg')) return;
+    const f = ev.target, s = M.stu.s;
+    try {
+      if (f.id === 'stuGeneral' || f.id === 'stuTalent') {
+        let u = s;
+        if (f.id === 'stuGeneral') {
+          [u] = await run(db().from('gm_students').update({ code: f.code.value.trim(), last_name: f.last.value.trim() || null, first_name: f.first.value.trim() || null, gender: f.gender.value || null, class_id: f.cls.value || null }).eq('id', s.id).select());
+          Object.assign(M.students.find(x => x.id === s.id), u);
+          await run(db().from('gm_student_details').upsert({ student_id: s.id, school_id: s.school_id, birth_date: f.birth.value || null, general_notes: f.gnotes.value.trim() || null }));
+        } else await run(db().from('gm_student_details').upsert({ student_id: s.id, school_id: s.school_id, talents: f.talents.value.trim() || null, interests: f.interests.value.trim() || null }));
+        syncClassSelects(); say('s360Msg', 'Хадгалагдлаа.', true);
+        if (u.class_id !== M.classId) { M.sel = null; renderS360(); } else loadStudent(s.id);
+      } else if (f.id === 'stuGuardian') {
+        await run(db().from('gm_student_guardians').insert({ school_id: s.school_id, student_id: s.id, full_name: f.gname.value.trim(), relation: f.rel.value.trim() || null, phone: f.phone.value.trim() || null, email: f.email.value.trim() || null, address: f.addr.value.trim() || null }));
+        loadStudent(s.id);
+      } else if (f.id === 'stuNote') {
+        await run(db().from('gm_student_notes').insert({ school_id: s.school_id, student_id: s.id, kind: f.kind.value, note_date: f.date.value || today(), title: f.title.value.trim(), body: f.body.value.trim() || null }));
+        M.s360Tab = 'notes'; loadStudent(s.id);
+      }
+    } catch (er) { say('s360Msg', /duplicate/.test(er.message) ? 'Код давхардсан байна.' : er.message); }
+  });
+  function attCounts(list) { const c = { present: 0, late: 0, sick: 0, excused: 0, absent: 0 }; list.forEach(a => c[a.status]++); const n = list.length; return { c, n, rate: n ? (c.present + c.late) / n * 100 : NaN }; }
+  function drawStudentTab() {
+    const { s, d, mgr, guards, notes, att, audit, acad } = M.stu, b = $('s360Body'); if (!b) return;
+    const tab = M.s360Tab;
+    if(tab==='survey'){renderCare('surveys',s.id);return;}
+    if (tab === 'general' && !mgr) {
+      b.innerHTML = `${tbl(['Код', 'Овог нэр', 'Анги', 'Хүйс'], [[s.code, full(s), className(s.class_id), s.gender || '—']]).replace('<table>', '<table class="scroll">')}<p class="notice">Хувийн дэлгэрэнгүй, асран хамгаалагчийн мэдээлэл зөвхөн анги даасан багшид харагдана. Та сурагчийн талаар ажигласнаа «Тэмдэглэл» хэсэгт бичвэл анги даасан багшид очно.</p>
+        <div class="metrics" style="margin-top:6px">${metricCards([['Таны хичээлийн үнэлгээ', acad.length + ' шалгалт'], ['Дундаж гүйцэтгэл', pct1(avg(acad.map(x => x.r.pct).filter(Number.isFinite)))]])}</div>`;
+    } else if (tab === 'general') {
+      b.innerHTML = `<form id="stuGeneral"><div class="filters"><label>Код<input name="code" value="${esc(s.code)}" required></label><label>Овог<input name="last" value="${esc(s.last_name || '')}"></label><label>Нэр<input name="first" value="${esc(s.first_name || '')}"></label><label>Хүйс<select name="gender"><option value="">—</option><option${s.gender === 'эр' ? ' selected' : ''}>эр</option><option${s.gender === 'эм' ? ' selected' : ''}>эм</option></select></label><label>Төрсөн огноо<input type="date" name="birth" value="${esc(d.birth_date || '')}"></label><label>Анги<select name="cls">${M.classes.map(c => `<option value="${c.id}"${c.id === s.class_id ? ' selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label></div>
+        <label style="margin-top:10px">Ерөнхий тэмдэглэл<textarea name="gnotes" style="min-height:90px">${esc(d.general_notes || '')}</textarea></label><div class="actions"><button class="primary">Хадгалах</button><button type="button" id="stuArchive">Жагсаалтаас хасах</button></div></form>
+        <div class="metrics" style="margin-top:6px">${metricCards([['Үнэлгээ', acad.length + ' шалгалт'], ['Дундаж гүйцэтгэл', pct1(avg(acad.map(x => x.r.pct).filter(Number.isFinite)))], ['Ирцийн хувь', pct1(attCounts(att).rate)], ['Тэмдэглэл', notes.length + ' бичлэг']])}</div>`;
+    } else if (tab === 'academic') {
+      b.innerHTML = acad.length ? `${trendSvg(acad.map(x => [x.e.exam_date.slice(5), x.r.pct]))}<div class="scroll"><table><thead><tr><th>Огноо</th><th>Хичээл</th><th>Шалгалт</th><th>Төрөл</th><th>Оноо</th><th>Гүйцэтгэл</th></tr></thead><tbody>${acad.slice().reverse().map(({ e, r }) => `<tr><td>${esc(e.exam_date)}</td><td>${esc(e.subject)}</td><td>${esc(e.title)}</td><td>${esc(e.kind)} · ${e.term}-р улирал</td><td>${+r.got.toFixed(2)} / ${r.max}${r.complete ? '' : ' <span class="tag">дутуу</span>'}</td><td>${pct1(r.pct)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">SMART EXAM-д бүртгэгдсэн үнэлгээ алга. Үнэлэгдээгүй шалгалт 0 гэж тооцогдохгүй.</p>';
+    } else if (tab === 'attendance') {
+      const a = attCounts(att);
+      b.innerHTML = `<div class="metrics">${metricCards([['Ирцийн хувь', pct1(a.rate)], ['Бүртгэсэн өдөр', a.n]])}</div><div style="margin-top:12px">${Object.entries(ATT).map(([k, [t, c]]) => barRow(t, a.c[k], a.n ? a.c[k] / a.n * 100 : 0, c)).join('')}</div>
+        <h3 style="margin-top:16px">Ирээгүй, хоцорсон өдрүүд</h3>${att.filter(x => x.status !== 'present').length ? `<div class="scroll"><table><thead><tr><th>Огноо</th><th>Хичээл</th><th>Төлөв</th><th>Тайлбар</th></tr></thead><tbody>${att.filter(x => x.status !== 'present').map(x => `<tr><td>${esc(x.att_date)}</td><td>${esc(x.subject || 'Өдрийн ирц')}</td><td>${esc(ATT[x.status][0])}</td><td>${esc(x.note || '')}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">Алга.</p>'}`;
+    } else if (tab === 'talent') {
+      b.innerHTML = `<form id="stuTalent"><label>Авьяас<textarea name="talents" style="min-height:90px" placeholder="Жишээ: зураг, шатар, дуу">${esc(d.talents || '')}</textarea></label><label style="margin-top:10px">Сонирхол<textarea name="interests" style="min-height:90px">${esc(d.interests || '')}</textarea></label><div class="actions"><button class="primary">Хадгалах</button></div></form>`;
+    } else if (tab === 'guardian') {
+      b.innerHTML = `<p class="notice">Асран хамгаалагчийн мэдээлэл зөвхөн танд харагдана. AI үйлчилгээ рүү дамжуулахгүй.</p>${guards.map(g => `<div class="li"><span><strong>${esc(g.full_name)}</strong>${g.relation ? ' · ' + esc(g.relation) : ''}<br><small>${[g.phone, g.email, g.address].filter(Boolean).map(esc).join(' · ') || '—'}</small></span><button data-del="gm_student_guardians:${g.id}" aria-label="Устгах">×</button></div>`).join('') || '<p class="muted">Бүртгэл алга.</p>'}
+        <form id="stuGuardian" style="margin-top:14px"><div class="filters"><label>Овог нэр<input name="gname" required></label><label>Хамаарал<input name="rel" placeholder="ээж, аав, эмээ"></label><label>Утас<input name="phone" inputmode="tel"></label><label>И-мэйл<input name="email" type="email"></label><label>Хаяг<input name="addr"></label></div><div class="actions"><button class="primary">Нэмэх</button></div></form>`;
+    } else if (tab === 'notes') {
+      b.innerHTML = `<form id="stuNote"><div class="filters"><label>Төрөл<select name="kind">${NOTE_KINDS.map(k => `<option>${k}</option>`).join('')}</select></label><label>Огноо<input type="date" name="date" value="${today()}"></label><label style="flex:2">Гарчиг<input name="title" required></label></div><label style="margin-top:10px">Бодит тэмдэглэл<textarea name="body" style="min-height:90px" placeholder="Юу ажигласан, юу хийсэн, ямар үр дүн гарсныг бичнэ."></textarea></label><div class="actions"><button class="primary">Нэмэх</button></div></form>
+        ${notes.map(n => `<div class="li" style="align-items:flex-start"><span><span class="tag">${esc(n.kind)}</span> <small>${esc(n.note_date)}</small><br><strong>${esc(n.title)}</strong><br><span class="muted">${esc(n.body || '')}</span><br><small>${esc(memberName(n.author))}</small></span>${mgr || n.author === me() ? `<button data-del="gm_student_notes:${n.id}" aria-label="Устгах">×</button>` : ''}</div>`).join('') || '<p class="muted">Тэмдэглэл алга.</p>'}`;
+    } else {
+      const T = { gm_students: 'Ерөнхий мэдээлэл', gm_student_details: 'Дэлгэрэнгүй', gm_student_guardians: 'Асран хамгаалагч', gm_student_notes: 'Тэмдэглэл', gm_exam_scores: 'Шалгалтын дүн', gm_attendance: 'Ирц' };
+      const A = { INSERT: 'Нэмсэн', UPDATE: 'Зассан', DELETE: 'Устгасан' };
+      b.innerHTML = `<p class="muted">Сүүлийн 60 өөрчлөлт. Түүхийг сервер автоматаар хадгалдаг, засах боломжгүй.</p><div class="scroll"><table><thead><tr><th>Хугацаа</th><th>Хэсэг</th><th>Үйлдэл · хэн</th></tr></thead><tbody>${audit.map(a => `<tr><td>${esc(new Date(a.at).toLocaleString('mn-MN', { timeZone: 'Asia/Ulaanbaatar' }))}</td><td>${esc(T[a.table_name] || a.table_name)}</td><td>${esc(A[a.action])} · ${esc(memberName(a.actor))}</td></tr>`).join('') || '<tr><td colspan="3" class="muted">Алга.</td></tr>'}</tbody></table></div>`;
+    }
+  }
+  function trendSvg(points) {
+    const p = points.filter(x => Number.isFinite(x[1])); if (p.length < 2) return '';
+    const W = 300, H = 110, x = i => 14 + i * (W - 28) / (p.length - 1), y = v => 96 - v * .86;
+    const d = p.map((q, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(q[1]).toFixed(1)}`).join(' ');
+    return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-height:170px"><defs><linearGradient id="aurLine" x1="0" x2="1"><stop stop-color="#c3a6ff"/><stop offset=".5" stop-color="#f3b9d9"/><stop offset="1" stop-color="#8be8cb"/></linearGradient></defs><path d="M14 10 H${W - 14} M14 53 H${W - 14} M14 96 H${W - 14}" stroke="currentColor" stroke-opacity=".12"/><path d="${d}" fill="none" stroke="url(#aurLine)" stroke-width="2.5" stroke-linecap="round"/>${p.map((q, i) => `<circle cx="${x(i)}" cy="${y(q[1])}" r="3.5" fill="#8be8cb"><title>${esc(q[0])} · ${pct1(q[1])}</title></circle>`).join('')}</svg>`;
+  }
+  function studentDoc() {
+    const { s, guards, notes, att, acad } = M.stu, a = attCounts(att);
+    const body = `<h1>Сурагчийн хувийн хавтас</h1><p class="muted">GradeMind AI · ${esc(today())}</p>
+      ${tbl(['Код', 'Овог нэр', 'Анги', 'Хүйс', 'Төрсөн огноо', 'Анги даасан багш'], [[s.code, full(s), className(s.class_id), s.gender || '', M.stu.d.birth_date || '', memberName((cls(s.class_id) || {}).homeroom_teacher)]])}
+      <h2>Сурлагын түүх</h2>${acad.length ? tbl(['Огноо', 'Хичээл', 'Шалгалт', 'Төрөл', 'Гүйцэтгэл'], acad.map(({ e, r }) => [e.exam_date, e.subject, e.title, e.kind, pct1(r.pct) + (r.complete ? '' : ' (дутуу)')])) : '<p>Үнэлгээ алга.</p>'}
+      <h2>Ирц</h2>${tbl(['Ирсэн', 'Хоцорсон', 'Өвчтэй', 'Чөлөөтэй', 'Тасалсан', 'Ирцийн хувь'], [[a.c.present, a.c.late, a.c.sick, a.c.excused, a.c.absent, pct1(a.rate)]])}
+      <h2>Авьяас, сонирхол</h2><p>${esc(M.stu.d.talents || '—')}</p><p>${esc(M.stu.d.interests || '—')}</p>
+      <h2>Асран хамгаалагч</h2>${guards.length ? tbl(['Овог нэр', 'Хамаарал', 'Утас', 'И-мэйл'], guards.map(g => [g.full_name, g.relation, g.phone, g.email])) : '<p>—</p>'}
+      <h2>Тэмдэглэл</h2>${notes.length ? tbl(['Огноо', 'Төрөл', 'Гарчиг', 'Тэмдэглэл'], notes.map(n => [n.note_date, n.kind, n.title, n.body])) : '<p>—</p>'}`;
+    return ['Сурагчийн хавтас — ' + full(s), body];
+  }
+
+  // ═════════ SMART EXAM ═════════
+  function renderExamList() {
+    if (!signedIn()) { $('examList').innerHTML = needLogin; $('examEditor').innerHTML = ''; return; }
+    if (!M.classId) { $('examList').innerHTML = needClass; $('examEditor').innerHTML = ''; return; }
+    const ex = M.exams.filter(e => e.class_id === M.classId);
+    $('examList').innerHTML = ex.length ? ex.map(e => `<button class="li${M.exam && M.exam.id === e.id ? ' sel' : ''}" data-exam="${e.id}"><span><strong>${esc(e.title)}</strong><br><small>${esc(e.subject)} · ${esc(e.kind)} · ${e.term}-р улирал · ${esc(e.exam_date)}</small></span><span class="tag">${canWriteSubject(e.class_id, e.subject) ? '✎' : 'харах'}</span></button>`).join('') : '<p class="muted">Шалгалт алга. Доороос шинээр үүсгэнэ үү.</p>';
+    const subs = mySubjects(M.classId);
+    $('examSubjects').innerHTML = subs.map(s => `<option value="${esc(s)}">`).join('');
+    $('newExamForm').hidden = !subs.length && !isSchoolAdmin();
+    $('examRoleNote').textContent = isSchoolAdmin() ? 'Админ аль ч хичээлийн шалгалт үүсгэнэ.' : subs.length ? `Та ${subs.join(', ')} хичээлийн шалгалт үүсгэж, засна.` : 'Та энэ ангид хичээл заадаггүй тул шалгалтуудыг зөвхөн харна.';
+    if (M.exam && M.exam.class_id === M.classId) drawExam(); else $('examEditor').innerHTML = '<h2>Шалгалт</h2><p class="muted">Жагсаалтаас шалгалт сонгох эсвэл шинээр үүсгэнэ үү.</p>';
+  }
+  $('examList').addEventListener('click', async e => { const b = e.target.closest('[data-exam]'); if (!b) return; await openExam(b.dataset.exam); });
+  async function openExam(id) {
+    M.exam = M.exams.find(x => x.id === id); M.removed = []; if (!M.exam) return;
+    try {
+      [M.items, M.scores] = await Promise.all([
+        run(db().from('gm_exam_items').select('*').eq('exam_id', id).order('no')),
+        all(() => db().from('gm_exam_scores').select('*').eq('exam_id', id))
+      ]);
+      M.items.forEach(it => it.optText = (it.options || []).join(' | '));
+      renderExamList();
+    } catch (er) { say('examMsg', er.message); }
+  }
+  $('newExamForm').onsubmit = async ev => {
+    ev.preventDefault(); if (!canWrite('examMsg')) return;
+    if (!M.classId) return say('examMsg', 'Эхлээд анги сонгоно уу.');
+    const f = ev.target, pass = Number(f.pass.value), quality = Number(f.quality.value);
+    if (!(pass >= 0 && quality <= 100 && pass <= quality)) return say('examMsg', 'Босгоо шалгана уу.');
+    if (!canWriteSubject(M.classId, f.subject.value.trim())) return say('examMsg', 'Та энэ ангид энэ хичээлийг заадаггүй. Админ «Сургууль ба эрх» хэсэгт хичээлийн багшаар оноох хэрэгтэй.');
+    try {
+      const [e] = await run(db().from('gm_exams').insert({ school_id: schoolOf(M.classId), class_id: M.classId, subject: f.subject.value.trim(), title: f.title.value.trim(), exam_date: f.date.value || today(), term: Number(f.term.value), kind: f.kind.value, pass_pct: pass, quality_pct: quality }).select());
+      M.exams.unshift(e); f.title.value = ''; say('examMsg', 'Шалгалт үүслээ. Даалгавраа нэмнэ үү.', true); M.examTab = 'items'; syncClassSelects(); await openExam(e.id);
+    } catch (er) { say('examMsg', er.message); }
+  };
+  const EX_TABS = [['items', 'Даалгавар'], ['answers', 'Хариулт'], ['analysis', 'Анализ'], ['paper', 'Материал']];
+  function drawExam() {
+    const e = M.exam;
+    $('examEditor').innerHTML = `<div class="row"><div><h2 style="margin:0">${esc(e.title)}</h2><small>${esc(className(e.class_id))} · ${esc(e.subject)} · ${esc(e.kind)} · ${e.term}-р улирал · ${esc(e.exam_date)}</small></div><button id="examDelete">Устгах</button></div>
+      <div class="seg" style="margin:14px 0">${EX_TABS.map(([k, t]) => `<button data-extab="${k}" class="${M.examTab === k ? 'active' : ''}">${t}</button>`).join('')}</div><div id="examBody"></div><p id="examEdMsg" class="error" role="alert"></p>`;
+    ({ items: drawItems, answers: drawAnswers, analysis: drawAnalysis, paper: drawPaper })[M.examTab]();
+    applyExamRO();
+  }
+  function applyExamRO() {
+    const ro = !canWriteSubject(M.exam.class_id, M.exam.subject); if (!ro) return;
+    const b = $('examBody'); if (!b) return;
+    b.querySelectorAll('input,select,textarea').forEach(x => { x.disabled = true; });
+    ['addChoice', 'addOpen', 'addTen', 'applyKeys', 'saveItems', 'fillPaste', 'saveAnswers', 'examDelete'].forEach(id => { const x = $(id); if (x) x.hidden = true; });
+    b.querySelectorAll('[data-rmitem]').forEach(x => x.hidden = true);
+    b.querySelectorAll('details').forEach(x => x.hidden = true);
+    if (!$('examRO')) b.insertAdjacentHTML('afterbegin', `<p class="notice" id="examRO">Энэ шалгалтыг ${esc(memberName((classSubjects(M.exam.class_id).find(x => x.subject === M.exam.subject) || {}).teacher_id))} багш засна. Та зөвхөн харах эрхтэй.</p>`);
+  }
+  $('examEditor').addEventListener('click', async ev => {
+    const t = ev.target.closest('[data-extab]'); if (t) { if (canWriteSubject(M.exam.class_id, M.exam.subject)) syncItemsFromDom(); M.examTab = t.dataset.extab; drawExam(); return; }
+    const id = ev.target.id;
+    if (id === 'examDelete') {
+      if (!canWrite('examEdMsg')) return;
+      if (!confirm('Шалгалт болон бүх дүнг устгах уу? Өөрчлөлтийн түүхэнд бичигдэнэ.')) return;
+      try { await run(db().from('gm_exams').delete().eq('id', M.exam.id)); M.exams = M.exams.filter(x => x.id !== M.exam.id); M.exam = null; syncClassSelects(); renderExamList(); } catch (er) { say('examEdMsg', er.message); }
+    }
+    if (id === 'addChoice' || id === 'addOpen' || id === 'addTen') {
+      syncItemsFromDom();
+      const n = id === 'addTen' ? 10 : 1;
+      for (let i = 0; i < n; i++) M.items.push({ no: (M.items.reduce((m, x) => Math.max(m, x.no), 0) || 0) + 1, kind: id === 'addOpen' ? 'open' : 'choice', prompt: '', optText: id === 'addOpen' ? '' : 'A | B | C | D', correct_key: '', max_points: id === 'addOpen' ? 5 : 1, skill: '' });
+      drawItems();
+    }
+    if (id === 'applyKeys') {
+      syncItemsFromDom();
+      const keys = $('quickKeys').value.toUpperCase().replace(/[^A-ZА-ЯӨҮЁ]/g, '').split('');
+      let k = 0; M.items.filter(x => x.kind === 'choice').forEach(x => { if (k < keys.length) x.correct_key = keys[k++]; });
+      drawItems();
+    }
+    const rm = ev.target.closest('[data-rmitem]'); if (rm) { syncItemsFromDom(); const it = M.items[Number(rm.dataset.rmitem)]; if (it.id) M.removed.push(it.id); M.items.splice(Number(rm.dataset.rmitem), 1); drawItems(); }
+    if (id === 'saveItems') saveItems();
+    if (id === 'fillPaste') fillFromPaste();
+    if (id === 'saveAnswers') saveAnswers();
+    if (id === 'toOrbit') toOrbit();
+    if (id === 'examXlsx') examExcel();
+    if (id === 'paperPdf' || id === 'keyPdf') toPdf(M.exam.title, paperHtml(id === 'keyPdf'));
+    if (id === 'paperWord') toWord('exam-' + M.exam.exam_date, M.exam.title, paperHtml(false));
+  });
+  function drawItems() {
+    $('examBody').innerHTML = `<p class="muted">Сонгох даалгаврын хувилбаруудыг «|» тэмдгээр тусгаарлана. Түлхүүр тохируулсан даалгаврыг сервер автоматаар шалгана.</p>
+      <div class="scroll"><table><thead><tr><th>№</th><th>Төрөл</th><th>Асуулт</th><th>Хувилбар</th><th>Түлхүүр</th><th>Оноо</th><th>Чадвар</th><th></th></tr></thead><tbody>${M.items.map((it, i) => `<tr data-row="${i}"><td><input class="cell" data-f="no" type="number" min="1" value="${it.no}"></td><td><select data-f="kind"><option value="choice"${it.kind === 'choice' ? ' selected' : ''}>Сонгох</option><option value="open"${it.kind === 'open' ? ' selected' : ''}>Нээлттэй</option></select></td><td><input data-f="prompt" value="${esc(it.prompt || '')}" style="min-width:200px"></td><td><input data-f="optText" value="${esc(it.optText || '')}" style="min-width:140px"${it.kind === 'open' ? ' disabled' : ''}></td><td><input class="cell" data-f="correct_key" value="${esc(it.correct_key || '')}" maxlength="2"${it.kind === 'open' ? ' disabled' : ''}></td><td><input class="cell" data-f="max_points" type="number" min="0.5" step="0.5" value="${it.max_points}"></td><td><input data-f="skill" value="${esc(it.skill || '')}" list="skillList" style="min-width:120px"></td><td><button data-rmitem="${i}" aria-label="Хасах">×</button></td></tr>`).join('') || '<tr><td colspan="8" class="muted">Даалгавар алга.</td></tr>'}</tbody></table></div>
+      <datalist id="skillList">${[...new Set(M.items.map(x => x.skill).filter(Boolean))].map(s => `<option value="${esc(s)}">`).join('')}</datalist>
+      <div class="actions"><button id="addChoice">+ Сонгох</button><button id="addOpen">+ Нээлттэй</button><button id="addTen">+ 10 сонгох</button></div>
+      <div class="filters"><label style="flex:1">Түлхүүр хурдан оруулах<input id="quickKeys" placeholder="BCADBA…"></label></div><div class="actions"><button id="applyKeys">Түлхүүр тавих</button><button class="primary" id="saveItems">Хадгалах</button></div>`;
+  }
+  function syncItemsFromDom() {
+    document.querySelectorAll('#examBody tr[data-row]').forEach(tr => {
+      const it = M.items[Number(tr.dataset.row)]; if (!it) return;
+      tr.querySelectorAll('[data-f]').forEach(inp => { it[inp.dataset.f] = inp.value; });
+      it.no = Number(it.no); it.max_points = Number(it.max_points);
+    });
+  }
+  async function saveItems() {
+    syncItemsFromDom(); if (!canWrite('examEdMsg')) return;
+    const nos = M.items.map(x => x.no);
+    if (nos.some(n => !(n > 0)) || new Set(nos).size !== nos.length) return say('examEdMsg', 'Дугаар давхардсан эсвэл буруу байна.');
+    if (M.items.some(x => !(x.max_points > 0))) return say('examEdMsg', 'Оноо 0-ээс их байна.');
+    try {
+      if (M.removed.length) await run(db().from('gm_exam_items').delete().in('id', M.removed));
+      // Дугаар солигдох үед давхардал гарахаас сэргийлж түр сөрөг биш том дугаар өгнө
+      const existing = M.items.filter(x => x.id);
+      if (existing.length) await run(db().from('gm_exam_items').upsert(existing.map((x, i) => ({ id: x.id, school_id: M.exam.school_id, exam_id: M.exam.id, no: 100000 + i, kind: x.kind, max_points: x.max_points }))));
+      const rows = M.items.map(x => ({ ...(x.id ? { id: x.id } : {}), school_id: M.exam.school_id, exam_id: M.exam.id, no: x.no, kind: x.kind, prompt: x.prompt || null, options: x.kind === 'choice' ? (x.optText || '').split('|').map(s => s.trim()).filter(Boolean) : [], correct_key: x.kind === 'choice' ? ((x.correct_key || '').trim().toUpperCase() || null) : null, max_points: x.max_points, skill: (x.skill || '').trim() || null }));
+      const withId = rows.filter(r => r.id), noId = rows.filter(r => !r.id);
+      if (withId.length) await run(db().from('gm_exam_items').upsert(withId));
+      if (noId.length) await run(db().from('gm_exam_items').insert(noId));
+      await openExam(M.exam.id); say('examEdMsg', 'Даалгавар хадгалагдлаа. Хариултууд түлхүүрээр дахин шалгагдсан.', true);
+    } catch (er) { say('examEdMsg', er.message); }
+  }
+  function drawAnswers() {
+    const st = classStudents();
+    if (!M.items.length) { $('examBody').innerHTML = '<p class="muted">Эхлээд даалгавар нэмнэ үү.</p>'; return; }
+    if (!st.length) { $('examBody').innerHTML = needClass; return; }
+    const sc = {}; M.scores.forEach(s => sc[s.student_id + ':' + s.item_id] = s);
+    $('examBody').innerHTML = `<p class="muted">Сонгох даалгаварт үсэг, нээлттэй даалгаварт оноо бичнэ. Бүх нүд хоосон сурагч «үнэлэгдээгүй» гэж тооцогдож, 0 оноотой андуурагдахгүй.</p>
+      <div class="scroll"><table class="matrix"><thead><tr><th>Сурагч</th>${M.items.map(it => `<th title="${esc(it.skill || '')}">${it.no}${it.kind === 'open' ? '*' : ''}</th>`).join('')}<th>Нийт</th></tr></thead><tbody>${st.map(s => {
+        let got = 0, any = false;
+        const cells = M.items.map(it => { const r = sc[s.id + ':' + it.id]; if (r) { any = true; got += Number(r.points || 0); }
+          const cls = r && it.kind === 'choice' && r.points !== null ? (Number(r.points) > 0 ? 'good' : 'low') : '';
+          return `<td class="${cls}"><input class="cell" data-ans="${s.id}:${it.id}" ${it.kind === 'open' ? `type="number" min="0" max="${it.max_points}" step="0.5" value="${r && r.points !== null ? r.points : ''}"` : `maxlength="2" value="${esc(r ? (r.answer || '') : '')}"`}></td>`; }).join('');
+        return `<tr><td>${esc(nm(s))}<br><small>${esc(s.code)}</small></td>${cells}<td>${any ? +got.toFixed(2) : '—'}</td></tr>`; }).join('')}</tbody></table></div>
+      <details style="margin-top:12px"><summary>Excel-ээс буулгах</summary><p class="muted">Мөр бүр: код, дараа нь даалгаврын дарааллаар хариулт (Tab эсвэл таслалаар). Сонгох хариултыг «BCAD» гэж нийлүүлж бичиж болно.</p><textarea id="ansPaste"></textarea><div class="actions"><button id="fillPaste">Хүснэгтэд буулгах</button></div></details>
+      <div class="actions"><button class="primary" id="saveAnswers">Хадгалах ба шалгах</button></div>`;
+  }
+  function fillFromPaste() {
+    const byCode = Object.fromEntries(classStudents().map(s => [s.code, s]));
+    const lines = ($('ansPaste').value || '').trim().split(/\r?\n/).filter(l => l.trim()); let bad = [];
+    lines.forEach((l, i) => {
+      let a = l.split(l.includes('\t') ? '\t' : ',').map(x => x.trim()); const s = byCode[a[0]]; if (!s) { bad.push(i + 1); return; }
+      a = a.slice(1); const choiceN = M.items.filter(x => x.kind === 'choice').length;
+      if (a.length === 1 && a[0].length === choiceN && choiceN > 1) { const ch = a[0].split(''); let k = 0; a = M.items.map(it => it.kind === 'choice' ? ch[k++] : ''); }
+      M.items.forEach((it, j) => { const inp = document.querySelector(`[data-ans="${s.id}:${it.id}"]`); if (inp && a[j] !== undefined) inp.value = a[j] === '-' ? '' : a[j]; });
+    });
+    say('examEdMsg', bad.length ? `Код олдоогүй мөр: ${bad.join(', ')}` : 'Буулгалаа. «Хадгалах ба шалгах» дарна уу.', !bad.length);
+  }
+  async function saveAnswers() {
+    if (!canWrite('examEdMsg')) return;
+    const st = classStudents(), up = [], clear = [];
+    for (const s of st) {
+      const cells = M.items.map(it => [it, document.querySelector(`[data-ans="${s.id}:${it.id}"]`).value.trim()]);
+      if (cells.every(([, v]) => v === '')) { if (M.scores.some(x => x.student_id === s.id)) clear.push(s.id); continue; }
+      for (const [it, v] of cells) {
+        if (it.kind === 'open') { if (v !== '' && !(Number(v) >= 0 && Number(v) <= it.max_points)) return say('examEdMsg', `${s.code}: ${it.no}-р даалгаврын оноо 0–${it.max_points}.`); up.push({ school_id: M.exam.school_id, exam_id: M.exam.id, item_id: it.id, student_id: s.id, answer: null, points: v === '' ? null : Number(v) }); }
+        else up.push({ school_id: M.exam.school_id, exam_id: M.exam.id, item_id: it.id, student_id: s.id, answer: v.toUpperCase(), points: null });
+      }
+    }
+    try {
+      if (clear.length) await run(db().from('gm_exam_scores').delete().eq('exam_id', M.exam.id).in('student_id', clear));
+      for (let i = 0; i < up.length; i += 500) await run(db().from('gm_exam_scores').upsert(up.slice(i, i + 500), { onConflict: 'item_id,student_id' }));
+      M.scores = await all(() => db().from('gm_exam_scores').select('*').eq('exam_id', M.exam.id));
+      drawAnswers(); say('examEdMsg', 'Хадгалж, сонгох даалгаврыг сервер дээр шалгалаа.', true);
+    } catch (er) { say('examEdMsg', er.message); }
+  }
+  function examAnalysis() {
+    const e = M.exam, st = classStudents(), byStu = {}, maxAll = M.items.reduce((s, x) => s + Number(x.max_points), 0);
+    M.scores.forEach(r => { const b = (byStu[r.student_id] ||= { got: 0, scored: 0, by: {} }); b.by[r.item_id] = r; if (r.points !== null) { b.got += Number(r.points); b.scored++; } });
+    const rows = st.map(s => { const b = byStu[s.id]; return { s, b, pct: b && b.scored ? b.got / maxAll * 100 : null, complete: b ? b.scored === M.items.length : false }; });
+    const assessed = rows.filter(r => r.pct !== null).sort((a, b) => b.pct - a.pct);
+    const k = Math.max(1, Math.round(assessed.length * .27)), top = assessed.slice(0, k), low = assessed.slice(-k);
+    const itemP = (grp, it) => { const v = grp.map(r => r.b.by[it.id]).filter(x => x && x.points !== null); return v.length ? v.reduce((s, x) => s + Number(x.points), 0) / (v.length * it.max_points) : NaN; };
+    const items = M.items.map(it => {
+      const p = itemP(assessed, it), D = assessed.length >= 4 ? itemP(top, it) - itemP(low, it) : NaN;
+      const wrong = {}; if (it.kind === 'choice') assessed.forEach(r => { const x = r.b.by[it.id]; if (x && x.answer && Number(x.points) === 0) wrong[x.answer] = (wrong[x.answer] || 0) + 1; });
+      const w = Object.entries(wrong).sort((a, b) => b[1] - a[1])[0];
+      return { it, p, D, wrong: w ? `${w[0]} (${w[1]})` : '—' };
+    });
+    const skills = {}; M.items.forEach(it => { const key = it.skill || 'Чадвар заагаагүй'; const g = (skills[key] ||= { got: 0, max: 0 }); assessed.forEach(r => { const x = r.b.by[it.id]; if (x && x.points !== null) { g.got += Number(x.points); g.max += Number(it.max_points); } }); });
+    return { e, rows, assessed, items, skills, st: stats(assessed.map(r => r.pct), e.pass_pct, e.quality_pct), maxAll };
+  }
+  function drawAnalysis() {
+    if (!M.items.length) { $('examBody').innerHTML = '<p class="muted">Эхлээд даалгавар нэмнэ үү.</p>'; return; }
+    const A = examAnalysis(), s = A.st;
+    const lvl = p => !Number.isFinite(p) ? '—' : p >= .7 ? 'Хялбар' : p >= .3 ? 'Дунд' : 'Хүнд';
+    const dl = D => !Number.isFinite(D) ? '—' : D >= .4 ? 'Сайн' : D >= .2 ? 'Хангалттай' : 'Сул';
+    $('examBody').innerHTML = !s.n ? '<p class="muted">Хариулт оруулаагүй байна.</p>' : `<div class="metrics">${metricCards([['Дундаж гүйцэтгэл', pct1(s.mean)], ['Чанарын хувь', pct1(s.quality)], ['Амжилтын хувь', pct1(s.pass)], ['Үнэлэгдсэн', `${s.n} / ${A.rows.length}`]])}</div>
+      <p class="muted" style="margin-top:10px">Медиан ${pct1(s.median)} · Хамгийн өндөр ${pct1(s.max)} · Хамгийн бага ${pct1(s.min)} · Стандарт хазайлт ${s.sd.toFixed(2)}. Үнэлэгдээгүй ${A.rows.length - s.n} сурагч дундажид орохгүй.</p>
+      <p class="muted">Хичээлийн багш: ${esc(memberName((classSubjects(A.e.class_id).find(x => x.subject === A.e.subject) || {}).teacher_id))}</p><h3 style="margin-top:14px">Даалгаврын анализ</h3><div class="scroll"><table><thead><tr><th>№</th><th>Чадвар</th><th>Түлхүүр</th><th>Гүйцэтгэл</th><th>Хүндрэл</th><th>Ялгах чадвар</th><th>Түгээмэл буруу</th></tr></thead><tbody>${A.items.map(x => `<tr><td>${x.it.no}</td><td>${esc(x.it.skill || '—')}</td><td>${esc(x.it.correct_key || (x.it.kind === 'open' ? 'нээлттэй' : '—'))}</td><td>${pct1(x.p * 100)}</td><td>${lvl(x.p)}</td><td>${Number.isFinite(x.D) ? x.D.toFixed(2) + ' · ' + dl(x.D) : '—'}</td><td>${esc(x.wrong)}</td></tr>`).join('')}</tbody></table></div>
+      <h3 style="margin-top:14px">Чадварын эзэмшилт</h3>${Object.entries(A.skills).map(([k, g]) => barRow(k, pct1(g.max ? g.got / g.max * 100 : NaN), g.max ? g.got / g.max * 100 : 0)).join('')}
+      <div class="actions"><button class="primary" id="toOrbit">Class Orbit / Skill Bloom-д харуулах</button><button id="examXlsx">Excel татах</button></div>`;
+  }
+  function toOrbit() {
+    const A = examAnalysis(); if (!A.assessed.length) return;
+    records = A.assessed.map(r => ({ id: r.s.code, v: +r.b.got.toFixed(2), max: A.maxAll, p: r.pct }));
+    items = [];
+    A.assessed.forEach(r => { const g = {}; M.items.forEach(it => { const x = r.b.by[it.id]; if (!x || x.points === null) return; const k = it.skill || 'Чадвар заагаагүй'; (g[k] ||= { v: 0, max: 0 }); g[k].v += Number(x.points); g[k].max += Number(it.max_points); }); Object.entries(g).forEach(([name, t]) => items.push({ id: r.s.code, name, v: t.v, max: t.max })); });
+    pass = Number(A.e.pass_pct); quality = Number(A.e.quality_pct); isDemo = false;
+    $('pass').value = pass; $('quality').value = quality; $('className').value = className(A.e.class_id); $('subject').value = A.e.subject;
+    const opt = [...$('assessment').options].find(o => o.text.startsWith(A.e.kind)); if (opt) $('assessment').value = opt.value;
+    $('raw').value = records.map(r => [r.id, r.v, r.max].join('\t')).join('\n'); $('itemRaw').value = items.map(r => [r.id, r.name, r.v, r.max].join('\t')).join('\n');
+    render(); if (C().saveData) C().saveData(); go('home');
+  }
+  async function examExcel() {
+    const A = examAnalysis();
+    try {
+      await toExcel('smart-exam-' + A.e.exam_date, [
+        ['Дүн', [['Код', 'Овог нэр', 'Авсан оноо', 'Нийт оноо', 'Гүйцэтгэл %', 'Төлөв'], ...A.rows.map(r => [r.s.code, full(r.s), r.b ? +r.b.got.toFixed(2) : '', A.maxAll, r.pct === null ? '' : +r.pct.toFixed(2), r.pct === null ? 'Үнэлэгдээгүй' : r.complete ? 'Бүрэн' : 'Дутуу'])]],
+        ['Даалгавар', [['№', 'Чадвар', 'Түлхүүр', 'Гүйцэтгэл %', 'Ялгах чадвар', 'Түгээмэл буруу'], ...A.items.map(x => [x.it.no, x.it.skill || '', x.it.correct_key || '', Number.isFinite(x.p) ? +(x.p * 100).toFixed(1) : '', Number.isFinite(x.D) ? +x.D.toFixed(2) : '', x.wrong])]],
+        ['Нэгтгэл', [['Үзүүлэлт', 'Утга'], ['Дундаж %', +(A.st.mean || 0).toFixed(2)], ['Амжилт %', +(A.st.pass || 0).toFixed(2)], ['Чанар %', +(A.st.quality || 0).toFixed(2)], ['Үнэлэгдсэн', A.st.n || 0], ['Нийт сурагч', A.rows.length]]]
+      ]);
+    } catch (er) { say('examEdMsg', er.message); }
+  }
+  function drawPaper() {
+    $('examBody').innerHTML = M.items.length ? `<div class="panel" style="background:#00000014">${paperHtml(false)}</div><div class="actions"><button class="primary" id="paperPdf">Хэвлэх / PDF</button><button id="paperWord">Word татах</button><button id="keyPdf">Хариултын түлхүүр</button></div>` : '<p class="muted">Эхлээд даалгавар нэмнэ үү.</p>';
+  }
+  function paperHtml(withKey) {
+    const e = M.exam, total = M.items.reduce((s, x) => s + Number(x.max_points), 0);
+    return `<h1>${esc(e.title)}${withKey ? ' — хариултын түлхүүр' : ''}</h1><p class="muted">${esc(className(e.class_id))} · ${esc(e.subject)} · ${esc(e.exam_date)} · Нийт ${total} оноо</p>
+      ${withKey ? tbl(['№', 'Төрөл', 'Түлхүүр', 'Оноо', 'Чадвар'], M.items.map(it => [it.no, it.kind === 'choice' ? 'Сонгох' : 'Нээлттэй', it.correct_key || '', it.max_points, it.skill || ''])) :
+      `<p>Овог нэр: <span class="line"></span> Код: <span class="line" style="min-width:80px"></span></p>${e.instructions ? `<p>${esc(e.instructions)}</p>` : ''}${M.items.map(it => `<div class="q"><strong>${it.no}.</strong> ${esc(it.prompt || '')} <span class="muted">(${it.max_points} оноо)</span>${it.kind === 'choice' ? (it.options || (it.optText || '').split('|')).map((o, j) => `<div class="opt">${String.fromCharCode(65 + j)}. ${esc(String(o).trim())}</div>`).join('') : '<div style="height:70px"></div>'}</div>`).join('')}`}`;
+  }
+
+  // ═════════ DAILY PULSE ═════════
+  function renderPulse() {
+    if (!signedIn()) { $('pulseList').innerHTML = needLogin; return; }
+    if (!$('pulseDate').value) $('pulseDate').value = today();
+    if (!$('pulseMonth').value) $('pulseMonth').value = today().slice(0, 7);
+    if (!M.classId) { $('pulseList').innerHTML = needClass; return; }
+    const opts = (isManager(M.classId) ? [['', 'Өдрийн ирц']] : []).concat(mySubjects(M.classId).map(x => [x, x]));
+    const cur = $('pulseSubject').value;
+    $('pulseSubject').innerHTML = opts.map(([v, t]) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(t)}</option>`).join('');
+    if (!opts.length) { $('pulseList').innerHTML = '<p class="notice">Танд энэ ангийн ирц бүртгэх эрх алга.</p>'; $('pulseSummary').innerHTML = ''; return; }
+    $('pulseRoleNote').textContent = isManager(M.classId) ? 'Анги даасан багш өдрийн ирцийг, хичээлийн багш өөрийн хичээлийн ирцийг бүртгэнэ.' : 'Та өөрийн хичээлийн ирцийг бүртгэнэ. Өдрийн ирцийг анги даасан багш бүртгэдэг.';
+    loadPulseDay(); pulseSummary();
+  }
+  async function loadPulseDay() {
+    const st = classStudents(), d = $('pulseDate').value, subj = $('pulseSubject').value.trim();
+    try {
+      const rows = st.length ? await all(() => db().from('gm_attendance').select('student_id,status,note').eq('att_date', d).eq('subject', subj).in('student_id', st.map(s => s.id))) : [];
+      M.pulse = Object.fromEntries(rows.map(r => [r.student_id, r.status]));
+      M.pulseSaved = rows.length; drawPulse();
+    } catch (er) { say('pulseMsg', er.message); }
+  }
+  function drawPulse() {
+    const st = classStudents(), cnt = {}; Object.values(M.pulse).forEach(v => cnt[v] = (cnt[v] || 0) + 1);
+    $('pulseCounts').innerHTML = Object.entries(ATT).map(([k, [t, c]]) => `<span><i class="dot" style="background:${c}"></i>${t} ${cnt[k] || 0}</span>`).join('') + `<span>Бүртгээгүй ${st.length - Object.keys(M.pulse).length}</span>`;
+    $('pulseList').innerHTML = st.length ? st.map(s => `<div class="li"><span><strong>${esc(nm(s))}</strong><br><small>${esc(s.code)}</small></span><span class="pills">${Object.entries(ATT).map(([k, [t, c]]) => `<button data-att="${s.id}:${k}" class="${M.pulse[s.id] === k ? 'on' : ''}"${M.pulse[s.id] === k ? ` style="background:${c}"` : ''}>${t}</button>`).join('')}</span></div>`).join('') : needClass;
+  }
+  $('pulseList').addEventListener('click', e => { const b = e.target.closest('[data-att]'); if (!b) return; const [id, k] = b.dataset.att.split(':'); M.pulse[id] = k; drawPulse(); });
+  $('pulseAll').onclick = () => { classStudents().forEach(s => { M.pulse[s.id] = 'present'; }); drawPulse(); };
+  $('pulseDate').onchange = loadPulseDay; $('pulseSubject').onchange = () => { loadPulseDay(); pulseSummary(); };
+  $('pulseSave').onclick = async () => {
+    if (!canWrite('pulseMsg')) return;
+    const d = $('pulseDate').value, subj = $('pulseSubject').value.trim();
+    const rows = Object.entries(M.pulse).map(([student_id, status]) => ({ school_id: schoolOf(M.classId), student_id, class_id: M.classId, att_date: d, subject: subj, status }));
+    if (!rows.length) return say('pulseMsg', 'Ирц тэмдэглээгүй байна.');
+    try { await run(db().from('gm_attendance').upsert(rows, { onConflict: 'student_id,att_date,subject' })); say('pulseMsg', `${d} — ${rows.length} сурагчийн ирц хадгалагдлаа.`, true); pulseSummary(); }
+    catch (er) { say('pulseMsg', er.message); }
+  };
+  function pulseRange() {
+    const mode = document.querySelector('[data-pmode].active').dataset.pmode;
+    if (mode === 'month') { const [y, m] = $('pulseMonth').value.split('-').map(Number); const last = new Date(y, m, 0).getDate(); return [`${$('pulseMonth').value}-01`, `${$('pulseMonth').value}-${String(last).padStart(2, '0')}`, $('pulseMonth').value + ' сар']; }
+    if (mode === 'term') return [$('pulseFrom').value, $('pulseTo').value, `${$('pulseFrom').value} – ${$('pulseTo').value}`];
+    const y = Number($('pulseYear').value); return [`${y}-09-01`, `${y + 1}-06-30`, `${y}–${y + 1} хичээлийн жил`];
+  }
+  document.querySelectorAll('[data-pmode]').forEach(b => b.onclick = () => { document.querySelectorAll('[data-pmode]').forEach(x => x.classList.toggle('active', x === b)); $('pulseTermBox').hidden = b.dataset.pmode !== 'term'; $('pulseMonthBox').hidden = b.dataset.pmode !== 'month'; $('pulseYearBox').hidden = b.dataset.pmode !== 'year'; pulseSummary(); });
+  ['pulseMonth', 'pulseFrom', 'pulseTo', 'pulseYear'].forEach(id => $(id).onchange = pulseSummary);
+  async function pulseSummary() {
+    if (!signedIn() || !M.classId) { $('pulseSummary').innerHTML = ''; return; }
+    const [from, to, label] = pulseRange(); if (!from || !to) { $('pulseSummary').innerHTML = '<p class="muted">Хугацаагаа сонгоно уу.</p>'; return; }
+    const st = classStudents(), subj = $('pulseSubject').value.trim();
+    try {
+      const rows = st.length ? await all(() => db().from('gm_attendance').select('student_id,status,att_date').eq('subject', subj).gte('att_date', from).lte('att_date', to).in('student_id', st.map(s => s.id))) : [];
+      const per = st.map(s => ({ s, ...attCounts(rows.filter(r => r.student_id === s.id)) })), tot = attCounts(rows);
+      M.pulseSum = { per, tot, label, subj };
+      const days = new Set(rows.map(r => r.att_date)).size;
+      $('pulseSummary').innerHTML = `<div class="metrics">${metricCards([['Ангийн ирц', pct1(tot.rate)], ['Бүртгэсэн өдөр', days], ['Тасалсан', tot.c.absent], ['Өвчтэй', tot.c.sick]])}</div>
+        <div style="margin-top:12px">${Object.entries(ATT).map(([k, [t, c]]) => barRow(t, tot.c[k], tot.n ? tot.c[k] / tot.n * 100 : 0, c)).join('')}</div>
+        <div class="scroll" style="margin-top:12px"><table><thead><tr><th>Сурагч</th>${Object.values(ATT).map(([t]) => `<th>${t}</th>`).join('')}<th>Нийт</th><th>Ирц %</th></tr></thead><tbody>${per.map(p => `<tr><td>${esc(nm(p.s))}</td>${Object.keys(ATT).map(k => `<td>${p.c[k]}</td>`).join('')}<td>${p.n}</td><td>${pct1(p.rate)}</td></tr>`).join('')}</tbody></table></div>
+        <div class="actions"><button id="pulseXlsx">Excel татах</button><button id="pulsePdf">PDF</button></div>`;
+    } catch (er) { say('pulseMsg', er.message); }
+  }
+  $('pulseSummary').addEventListener('click', async e => {
+    const S = M.pulseSum; if (!S) return;
+    const head = ['Код', 'Овог нэр', ...Object.values(ATT).map(x => x[0]), 'Нийт', 'Ирц %'];
+    const rows = S.per.map(p => [p.s.code, full(p.s), ...Object.keys(ATT).map(k => p.c[k]), p.n, Number.isFinite(p.rate) ? +p.rate.toFixed(1) : '']);
+    const title = `Ирцийн нэгтгэл — ${className(M.classId)} — ${S.label}${S.subj ? ' — ' + S.subj : ''}`;
+    if (e.target.id === 'pulseXlsx') { try { await toExcel('daily-pulse', [['Ирц', [[title], head, ...rows]]]); } catch (er) { say('pulseMsg', er.message); } }
+    if (e.target.id === 'pulsePdf') toPdf(title, `<h1>${esc(title)}</h1>` + tbl(head, rows));
+  });
+
+  // ═════════ TERM REPORT ═════════
+  async function renderTerm() {
+    if (!signedIn()) { $('termBody').innerHTML = needLogin; return; }
+    if (!M.classId) { $('termBody').innerHTML = needClass; return; }
+    const subs = [...new Set(M.exams.filter(e => e.class_id === M.classId).map(e => e.subject))];
+    const cur = $('termSubject').value;
+    $('termSubject').innerHTML = subs.length ? subs.map(s => `<option${s === cur ? ' selected' : ''}>${esc(s)}</option>`).join('') : '<option value="">Шалгалт алга</option>';
+    if (!subs.length) { $('termBody').innerHTML = '<p class="muted">Энэ ангид SMART EXAM-ийн шалгалт алга.</p>'; $('termWeights').innerHTML = ''; return; }
+    try {
+      const W = await run(db().from('gm_term_weights').select('*').eq('class_id', M.classId));
+      M.termW = W; drawTermWeights(); await computeTerm();
+    } catch (er) { say('termMsg', er.message); }
+  }
+  function weightsFor(subject, term) {
+    const w = (M.termW || []).find(x => x.subject === subject && x.term === term);
+    const kinds = [...new Set(M.exams.filter(e => e.class_id === M.classId && e.subject === subject && e.term === term).map(e => e.kind))];
+    const saved = w ? w.weights : null;
+    return { kinds, weights: Object.fromEntries(kinds.map(k => [k, saved && saved[k] !== undefined ? Number(saved[k]) : 100 / (kinds.length || 1)])), pass: w ? Number(w.pass_pct) : 60, quality: w ? Number(w.quality_pct) : 80, saved: !!w };
+  }
+  function drawTermWeights() {
+    const subj = $('termSubject').value, term = Number($('termTerm').value), w = weightsFor(subj, term);
+    const canW = canWriteSubject(M.classId, subj);
+    $('termWeights').innerHTML = w.kinds.length ? `<p class="muted">${w.saved ? 'Хадгалсан жин' : 'Жин тохируулаагүй тул тэнцүү хуваасан'}. Жин 0 бол тооцоонд орохгүй.${canW ? '' : ' Жинг тухайн хичээлийн багш тохируулна; та туршиж харж болох ч хадгалах эрхгүй.'}</p><div class="filters">${w.kinds.map(k => `<label>${esc(k)} %<input type="number" min="0" max="100" step="1" data-wk="${esc(k)}" value="${+w.weights[k].toFixed(1)}"></label>`).join('')}<label>Амжилтын босго %<input type="number" id="termPass" min="0" max="100" value="${w.pass}"></label><label>Чанарын босго %<input type="number" id="termQuality" min="0" max="100" value="${w.quality}"></label></div>${canW ? '<div class="actions"><button class="primary" id="termSaveW">Жин хадгалах</button></div>' : ''}` : '<p class="muted">Энэ улиралд шалгалт алга.</p>';
+  }
+  ['termSubject', 'termTerm'].forEach(id => $(id).onchange = () => { drawTermWeights(); computeTerm(); });
+  let termT; $('termWeights').addEventListener('input', () => { clearTimeout(termT); termT = setTimeout(() => computeTerm(true), 450); });
+  $('termWeights').addEventListener('click', async e => {
+    if (e.target.id !== 'termSaveW') return; if (!canWrite('termMsg')) return;
+    const weights = {}; document.querySelectorAll('[data-wk]').forEach(i => weights[i.dataset.wk] = Number(i.value) || 0);
+    const p = Number($('termPass').value), q = Number($('termQuality').value);
+    if (!(p <= q)) return say('termMsg', 'Амжилтын босго чанарын босгоос их байж болохгүй.');
+    try { await run(db().from('gm_term_weights').upsert({ school_id: schoolOf(M.classId), class_id: M.classId, subject: $('termSubject').value, term: Number($('termTerm').value), weights, pass_pct: p, quality_pct: q }, { onConflict: 'class_id,subject,term' })); M.termW = await run(db().from('gm_term_weights').select('*').eq('class_id', M.classId)); say('termMsg', 'Жин хадгалагдлаа.', true); drawTermWeights(); computeTerm(); }
+    catch (er) { say('termMsg', er.message); }
+  });
+  function liveWeights(w) {
+    const inputs = document.querySelectorAll('[data-wk]'); if (!inputs.length) return w;
+    const weights = {}; inputs.forEach(i => weights[i.dataset.wk] = Number(i.value) || 0);
+    return { ...w, weights, pass: Number(($('termPass') || {}).value) || w.pass, quality: Number(($('termQuality') || {}).value) || w.quality };
+  }
+  async function termScores(subject, term, w) {
+    const exams = M.exams.filter(e => e.class_id === M.classId && e.subject === subject && e.term === term);
+    const { res } = await examResults(exams);
+    return classStudents().map(s => {
+      const byKind = {};
+      exams.forEach(e => { const r = (res[e.id] || {})[s.id]; if (r && r.pct !== null) (byKind[e.kind] ||= []).push(r.pct); });
+      const used = Object.keys(w.weights).filter(k => w.weights[k] > 0);
+      const have = used.filter(k => byKind[k]);
+      const wsum = have.reduce((t, k) => t + w.weights[k], 0);
+      const score = wsum ? have.reduce((t, k) => t + w.weights[k] * avg(byKind[k]), 0) / wsum : null;
+      return { s, byKind, score, status: !have.length ? 'Үнэлэгдээгүй' : have.length === used.length ? 'Бүрэн' : 'Дутуу' };
+    });
+  }
+  async function computeTerm(live) {
+    const subj = $('termSubject').value, term = Number($('termTerm').value); if (!subj) return;
+    let w = weightsFor(subj, term); if (live) w = liveWeights(w);
+    try {
+      const rows = await termScores(subj, term, w);
+      const prev = term > 1 ? await termScores(subj, term - 1, weightsFor(subj, term - 1)) : [];
+      const prevBy = Object.fromEntries(prev.map(r => [r.s.id, r.score]));
+      const s = stats(rows.map(r => r.score).filter(x => x !== null), w.pass, w.quality);
+      M.termRes = { subj, term, w, rows, prevBy, s };
+      const kinds = w.kinds;
+      $('termBody').innerHTML = `<div class="metrics">${metricCards([['Улирлын дундаж', pct1(s.mean)], ['Чанарын хувь', pct1(s.quality)], ['Амжилтын хувь', pct1(s.pass)], ['Үнэлэгдсэн', `${s.n || 0} / ${rows.length}`]])}</div>
+        <p class="muted" style="margin-top:10px">Үнэлэгдээгүй сурагч «—» гэж харагдах бөгөөд 0 оноо гэж тооцогдохгүй, дундажид орохгүй. «Дутуу» нь зарим төрлийн үнэлгээ байхгүй, байгаа үнэлгээний жингээр тооцсон гэсэн үг.</p>
+        <div class="scroll"><table><thead><tr><th>Сурагч</th>${kinds.map(k => `<th>${esc(k)}</th>`).join('')}<th>Улирлын дүн</th><th>Төлөв</th><th>Өмнөх улирал</th><th>Ахиц</th></tr></thead><tbody>${rows.map(r => { const pv = prevBy[r.s.id], d = r.score !== null && Number.isFinite(pv) && pv !== null ? r.score - pv : null;
+          return `<tr><td>${esc(nm(r.s))}<br><small>${esc(r.s.code)}</small></td>${kinds.map(k => `<td>${r.byKind[k] ? pct1(avg(r.byKind[k])) : '—'}</td>`).join('')}<td><strong>${pct1(r.score ?? NaN)}</strong></td><td><span class="tag">${r.status}</span></td><td>${pv !== null && pv !== undefined ? pct1(pv) : '—'}</td><td class="${d === null ? '' : d >= 0 ? '' : 'rose'}">${d === null ? '—' : (d >= 0 ? '+' : '') + d.toFixed(1)}</td></tr>`; }).join('')}</tbody></table></div>
+        <div class="actions"><button id="termXlsx">Excel татах</button><button id="termWord">Word</button><button id="termPdf">PDF</button></div>
+        <h3 style="margin-top:16px">Хичээл тус бүрийн нэгтгэл (${term}-р улирал)${isManager(M.classId) ? '' : ' — таны харах эрхтэй хичээлүүд'}</h3><div id="termSubjects"><p class="muted">Тооцож байна…</p></div>`;
+      subjectSummary(term);
+    } catch (er) { say('termMsg', er.message); }
+  }
+  async function subjectSummary(term) {
+    const subs = [...new Set(M.exams.filter(e => e.class_id === M.classId && e.term === term).map(e => e.subject))], out = [];
+    for (const sb of subs) { const w = weightsFor(sb, term), r = await termScores(sb, term, w), s = stats(r.map(x => x.score).filter(x => x !== null), w.pass, w.quality); out.push([sb, s, r.length - (s.n || 0)]); }
+    M.termSubs = out;
+    $('termSubjects').innerHTML = out.length ? `<div class="scroll"><table><thead><tr><th>Хичээл</th><th>Дундаж</th><th>Амжилт</th><th>Чанар</th><th>Үнэлэгдсэн</th><th>Үнэлэгдээгүй</th></tr></thead><tbody>${out.map(([sb, s, miss]) => `<tr><td>${esc(sb)}<br><small>${esc(memberName((classSubjects(M.classId).find(x => x.subject === sb) || {}).teacher_id))}</small></td><td>${pct1(s.mean)}</td><td>${pct1(s.pass)}</td><td>${pct1(s.quality)}</td><td>${s.n || 0}</td><td>${miss}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">Алга.</p>';
+  }
+  $('termBody').addEventListener('click', async e => {
+    const T = M.termRes; if (!T) return;
+    const head = ['Код', 'Овог нэр', ...T.w.kinds, 'Улирлын дүн %', 'Төлөв', 'Өмнөх улирал %', 'Ахиц'];
+    const rows = T.rows.map(r => { const pv = T.prevBy[r.s.id]; return [r.s.code, full(r.s), ...T.w.kinds.map(k => r.byKind[k] ? +avg(r.byKind[k]).toFixed(1) : ''), r.score === null ? '' : +r.score.toFixed(1), r.status, pv == null ? '' : +pv.toFixed(1), r.score !== null && pv != null ? +(r.score - pv).toFixed(1) : '']; });
+    const title = `Улирлын дүн — ${className(M.classId)} — ${T.subj} — ${T.term}-р улирал`;
+    const subsRows = (M.termSubs || []).map(([sb, s, miss]) => [sb, s.n ? +s.mean.toFixed(1) : '', s.n ? +s.pass.toFixed(1) : '', s.n ? +s.quality.toFixed(1) : '', s.n || 0, miss]);
+    const subsHead = ['Хичээл', 'Дундаж %', 'Амжилт %', 'Чанар %', 'Үнэлэгдсэн', 'Үнэлэгдээгүй'];
+    const weightsLine = 'Жин: ' + T.w.kinds.map(k => `${k} ${+T.w.weights[k].toFixed(1)}%`).join(', ') + ` · Амжилтын босго ${T.w.pass}% · Чанарын босго ${T.w.quality}%`;
+    if (e.target.id === 'termXlsx') { try { await toExcel('term-report', [['Улирлын дүн', [[title], [weightsLine], head, ...rows]], ['Хичээлийн нэгтгэл', [subsHead, ...subsRows]]]); } catch (er) { say('termMsg', er.message); } }
+    const body = `<h1>${esc(title)}</h1><p class="muted">${esc(weightsLine)}</p>${tbl(head, rows)}<h2>Хичээл тус бүрийн нэгтгэл</h2>${tbl(subsHead, subsRows)}<p class="muted">Үнэлэгдээгүй сурагчийг 0 оноогоор тооцоогүй.</p>`;
+    if (e.target.id === 'termWord') toWord('term-report', title, body);
+    if (e.target.id === 'termPdf') toPdf(title, body);
+  });
+
+  // ═════════ СУРГУУЛЬ БА ЭРХ ═════════
+  const ROLE = { admin: 'Админ (захирал, менежер)', teacher: 'Багш', specialist: 'Мэргэжилтэн' };
+  function renderSchool() {
+    const box = $('schoolBody');
+    if (!signedIn()) { box.innerHTML = needLogin; return; }
+    if (!M.ready) { box.innerHTML = '<p class="muted">Ачаалж байна…</p>'; return; }
+    const sc = M.schools.find(x => x.school_id === M.schoolId) || {}, adm = isSchoolAdmin();
+    const pick = M.schools.length > 1 ? `<label>Сургууль<select id="schoolPick">${M.schools.map(x => `<option value="${x.school_id}"${x.school_id === M.schoolId ? ' selected' : ''}>${esc(x.school_name)} · ${esc(ROLE[x.role])}</option>`).join('')}</select></label>` : '';
+    const memberOpts = sel => `<option value="">— сонгох —</option>` + M.members.map(m => `<option value="${m.user_id}"${m.user_id === sel ? ' selected' : ''}>${esc(m.full_name || m.email)}</option>`).join('');
+    const mine = M.classes.map(c => { const r = []; if (c.homeroom_teacher === me()) r.push('анги даасан багш'); classSubjects(c.id).filter(x => x.teacher_id === me()).forEach(x => r.push(x.subject)); return r.length ? `<div class="li"><span><strong>${esc(c.name)}</strong> · ${esc(c.school_year)}</span><span class="muted">${esc(r.join(', '))}</span></div>` : ''; }).join('');
+    const SUBJ = ['Математик', 'Монгол хэл', 'Уран зохиол', 'Англи хэл', 'Физик', 'Хими', 'Биологи', 'Түүх', 'Нийгмийн ухаан', 'Газарзүй', 'Мэдээлэл зүй', 'Биеийн тамир', 'Дүрслэх урлаг', 'Хөгжим', 'Технологи'];
+    box.innerHTML = `<section class="panel"><div class="row"><h2>${esc(sc.school_name || 'Сургууль')}</h2><span class="tag">${esc(ROLE[myRole()] || '')}</span></div>${pick}
+      ${adm ? `<form id="schoolRename" class="filters" style="margin-top:10px"><label style="flex:2">Сургуулийн нэр<input name="name" value="${esc(sc.school_name || '')}" required></label></form><div class="actions"><button form="schoolRename" class="primary">Нэр хадгалах</button></div>` : ''}
+      <h3 style="margin-top:14px">Миний үүрэг</h3><div class="list">${mine || '<p class="muted">Танд анги, хичээл оноогоогүй байна.</p>'}</div></section>
+      ${adm ? `<section class="panel" style="margin-top:16px"><h2>Багш нар ба эрх</h2><div class="scroll"><table><thead><tr><th>Нэр</th><th>И-мэйл</th><th>Эрх</th><th></th></tr></thead><tbody>${M.members.map(m => `<tr><td><input data-mname="${m.user_id}" value="${esc(m.full_name || '')}" placeholder="Нэр"></td><td>${esc(m.email || '')}</td><td><select data-mrole="${m.user_id}">${Object.entries(ROLE).map(([k, t]) => `<option value="${k}"${m.role === k ? ' selected' : ''}>${t}</option>`).join('')}</select></td><td>${m.user_id === me() ? '<span class="tag">та</span>' : `<button data-mdel="${m.user_id}" aria-label="Хасах">×</button>`}</td></tr>`).join('')}</tbody></table></div>
+        <div class="actions"><button id="saveMembers">Нэр, эрх хадгалах</button></div>
+        <h3 style="margin-top:14px">Багш урих</h3><p class="muted">Урьсан и-мэйлээрээ GradeMind-д бүртгүүлж нэвтрэхэд тухайн багш энэ сургуульд автоматаар нэгдэнэ.</p>
+        <form id="inviteForm"><div class="filters"><label>И-мэйл<input type="email" name="email" required></label><label>Нэр<input name="name" placeholder="Б. Болормаа"></label><label>Эрх<select name="role">${Object.entries(ROLE).map(([k, t]) => `<option value="${k}"${k === 'teacher' ? ' selected' : ''}>${t}</option>`).join('')}</select></label></div><div class="actions"><button class="primary">Урих</button></div></form>
+        ${M.invites.length ? `<div class="list">${M.invites.map(i => `<div class="li"><span><strong>${esc(i.full_name || i.email)}</strong><br><small>${esc(i.email)} · ${esc(ROLE[i.role])} · хүлээгдэж буй</small></span><button data-idel="${i.id}" aria-label="Цуцлах">×</button></div>`).join('')}</div>` : ''}</section>
+      <section class="panel" style="margin-top:16px"><h2>Анги, анги даасан багш, хичээлийн багш</h2>
+        ${M.classes.map(c => `<div class="panel" style="margin-top:12px;background:#00000012"><div class="row"><h3 style="margin:0">${esc(c.name)} <small>${esc(c.school_year)}</small></h3><button data-cdel="${c.id}">Устгах</button></div>
+          <div class="filters" style="margin-top:10px"><label style="flex:1">Анги даасан багш<select data-home="${c.id}">${memberOpts(c.homeroom_teacher)}</select></label></div>
+          <div class="list">${classSubjects(c.id).map(x => `<div class="li"><span><strong>${esc(x.subject)}</strong></span><span><select data-subt="${x.id}">${memberOpts(x.teacher_id)}</select> <button data-sdel="${x.id}" aria-label="Хасах">×</button></span></div>`).join('') || '<p class="muted">Хичээлийн багш оноогоогүй.</p>'}</div>
+          <form data-subform="${c.id}" class="filters" style="margin-top:10px"><label>Хичээл<input name="subject" required list="allSubjects" placeholder="Математик"></label><label>Багш<select name="teacher" required>${memberOpts('')}</select></label><button class="primary" style="align-self:end">Нэмэх</button></form></div>`).join('') || '<p class="muted">Анги алга.</p>'}
+        <datalist id="allSubjects">${[...new Set(M.subjects.map(x => x.subject).concat(SUBJ))].map(x => `<option value="${esc(x)}">`).join('')}</datalist>
+        <h3 style="margin-top:16px">Анги нэмэх</h3><form id="classForm"><div class="filters"><label>Анги<input name="name" required placeholder="9А"></label><label>Хичээлийн жил<input name="year" value="2026-2027"></label><label>Анги даасан багш<select name="home">${memberOpts(me())}</select></label></div><div class="actions"><button class="primary">Анги нэмэх</button></div></form></section>` : '<p class="notice" style="margin-top:16px">Анги, багшийн хуваарийг сургуулийн админ тохируулна.</p>'}
+      <p id="schoolMsg" class="error" role="alert"></p>`;
+  }
+  $('schoolBody').addEventListener('change', async e => {
+    if (e.target.id === 'schoolPick') { setSchool(e.target.value); M.ready = false; M.classId = ''; M.sel = null; M.exam = null; await loadSchoolData(); renderSchool(); return; }
+    const h = e.target.dataset.home, t = e.target.dataset.subt;
+    if (!h && !t) return;
+    if (!canWrite('schoolMsg')) return;
+    try {
+      if (h) await run(db().from('gm_classes').update({ homeroom_teacher: e.target.value || null }).eq('id', h));
+      if (t) { if (!e.target.value) return say('schoolMsg', 'Багш сонгоно уу.'); await run(db().from('gm_class_subjects').update({ teacher_id: e.target.value }).eq('id', t)); }
+      await loadSchoolData(); say('schoolMsg', 'Хадгалагдлаа.', true);
+    } catch (er) { say('schoolMsg', er.message); }
+  });
+  $('schoolBody').addEventListener('click', async e => {
+    const t = e.target, ds = t.dataset || {};
+    if (!(ds.mdel || ds.idel || ds.cdel || ds.sdel || t.id === 'saveMembers')) return;
+    if (!canWrite('schoolMsg')) return;
+    try {
+      if (ds.mdel) {
+        if (!confirm('Энэ багшийг сургуулиас хасах уу? Түүний анги, хичээлийн оноолт хасагдана.')) return;
+        await run(db().from('gm_class_subjects').delete().eq('school_id', M.schoolId).eq('teacher_id', ds.mdel));
+        await run(db().from('gm_classes').update({ homeroom_teacher: null }).eq('school_id', M.schoolId).eq('homeroom_teacher', ds.mdel));
+        await run(db().from('gm_school_members').delete().eq('school_id', M.schoolId).eq('user_id', ds.mdel));
+      }
+      if (ds.idel) await run(db().from('gm_school_invites').delete().eq('id', ds.idel));
+      if (ds.sdel) await run(db().from('gm_class_subjects').delete().eq('id', ds.sdel));
+      if (ds.cdel) { if (!confirm('Ангийг устгах уу? Шалгалт, ирц бүртгэгдсэн ангийг устгах боломжгүй; сурагчид ангигүй болж хадгалагдана.')) return; await run(db().from('gm_classes').delete().eq('id', ds.cdel)); }
+      if (t.id === 'saveMembers') {
+        for (const m of M.members) {
+          const name = (document.querySelector(`[data-mname="${m.user_id}"]`) || {}).value, role = (document.querySelector(`[data-mrole="${m.user_id}"]`) || {}).value;
+          if ((name || '') !== (m.full_name || '') || role !== m.role) await run(db().from('gm_school_members').update({ full_name: (name || '').trim() || null, role }).eq('school_id', M.schoolId).eq('user_id', m.user_id));
+        }
+        M.schools = await run(db().rpc('gm_bootstrap'));
+      }
+      await loadSchoolData(); renderSchool(); say('schoolMsg', 'Хадгалагдлаа.', true);
+    } catch (er) { say('schoolMsg', /restrict|foreign key/.test(er.message) ? 'Энэ ангид шалгалт эсвэл ирц бүртгэгдсэн тул устгах боломжгүй.' : er.message); }
+  });
+  $('schoolBody').addEventListener('submit', async e => {
+    e.preventDefault(); if (!canWrite('schoolMsg')) return;
+    const f = e.target;
+    try {
+      if (f.id === 'schoolRename') { await run(db().from('gm_schools').update({ name: f.name.value.trim() }).eq('id', M.schoolId)); M.schools = await run(db().rpc('gm_bootstrap')); }
+      if (f.id === 'inviteForm') {
+        const email = f.email.value.trim().toLowerCase();
+        if (M.members.some(m => (m.email || '').toLowerCase() === email)) return say('schoolMsg', 'Энэ багш аль хэдийн гишүүн.');
+        await run(db().from('gm_school_invites').insert({ school_id: M.schoolId, email, full_name: f.name.value.trim() || null, role: f.role.value }));
+      }
+      if (f.id === 'classForm') { const [c] = await run(db().from('gm_classes').insert({ school_id: M.schoolId, name: f.name.value.trim(), school_year: f.year.value.trim() || '2026-2027', homeroom_teacher: f.home.value || null }).select()); setClass(c.id); }
+      if (f.dataset.subform) await run(db().from('gm_class_subjects').insert({ school_id: M.schoolId, class_id: f.dataset.subform, subject: f.subject.value.trim(), teacher_id: f.teacher.value }));
+      await loadSchoolData(); renderSchool(); say('schoolMsg', 'Хадгалагдлаа.', true);
+    } catch (er) { say('schoolMsg', /duplicate/.test(er.message) ? 'Давхардсан байна (ижил анги, хичээл эсвэл и-мэйл).' : er.message); }
+  });
+
+  // ═════════ Модулийн төв ═════════
+  function renderHub() { syncClassSelects(); }
+
+  // 2-р шат: modules.js-ийн дотоод scope-д нэгтгэнэ.
+  const careViews=['surveys','shield','timeline','parents'];
+  const careNames={surveys:'Судалгаа',shield:'Care Shield — Хүүхэд хамгаалал',timeline:'Care Timeline — Ажилласан түүх',parents:'Parent Connect — Эцэг эхтэй харилцах'};
+  const careState={}; let careSeq=0;
+  const opt=(v,t)=>`<option value="${esc(v)}">${esc(t)}</option>`;
+  const input=(n,t,type='text',value='')=>`<label>${esc(t)}<input name="${n}" type="${type}" value="${esc(value)}"></label>`;
+  const area=(n,t)=>`<label>${esc(t)}<textarea name="${n}" style="min-height:75px"></textarea></label>`;
+  const select=(n,t,opts)=>`<label>${esc(t)}<select name="${n}">${opts.map(x=>opt(...x)).join('')}</select></label>`;
+  const submit=t=>`<button class="primary" type="submit">${esc(t)}</button>`;
+  const studentOpts=()=>classStudents().map(s=>[s.id,full(s)+' · '+s.code]);
+  const studentName=id=>full(M.students.find(s=>s.id===id));
+  const careNow=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Ulaanbaatar',dateStyle:'short',timeStyle:'short'}).format(new Date()).replace(' ','T');
+  const dateTime=v=>v?new Date(v+'+08:00').toISOString():new Date().toISOString();
+  const careDate=v=>v?new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Ulaanbaatar',dateStyle:'short',timeStyle:'short'}).format(new Date(v)):'—';
+  const formData=f=>Object.fromEntries(new FormData(f));
+  const fetchCare=(table,order)=>all(()=>db().from(table).select('*').eq('school_id',M.schoolId).order(order||'created_at',{ascending:false}).order('id'));
+  const ins=(table,data)=>run(db().from(table).insert({...data,school_id:M.schoolId}).select().single());
+  const wr=()=>{if(!C().session?.()||!C().hasAccess?.())throw Error('Бичих эрх идэвхгүй байна.');};
+  const qTypes=[['text','Текст'],['choice','Нэг сонголт'],['multi','Олон сонголт'],['scale','Шатлал 1–5'],['yesno','Тийм / Үгүй']];
+  const levels=[['','Сонгох'],['бага','Бага'],['дунд','Дунд'],['өндөр','Өндөр']];
+  const report=(title,head,rows)=>({title,head,rows});
+  function reportButtons(){return '<div class="actions"><button data-care-export="word">Word</button><button data-care-export="pdf">PDF / Хэвлэх</button><button data-care-export="excel">Excel</button></div>';}
+  function bindCare(root,refresh){root.addEventListener('submit',async e=>{let f=e.target;if(!f.dataset.careForm)return;e.preventDefault();let b=f.querySelector('[type=submit]');if(b)b.disabled=true;try{wr();await f._save(formData(f),f);await refresh();}catch(err){root.querySelector('.careMsg').textContent=err.message;}finally{if(b)b.disabled=false;} });root.addEventListener('click',async e=>{let b=e.target.closest('[data-care-export],[data-care-file]');if(!b)return;try{if(b.dataset.careFile){let file=root._files.find(f=>f.id===b.dataset.careFile);if(!file)throw Error('Файл олдсонгүй');let d=await run(db().storage.from('gm-private').createSignedUrl(file.path,300));let a=document.createElement('a');a.href=d.signedUrl;a.target='_blank';a.rel='noopener noreferrer';a.click();return;}let r=root._report;if(!r)return;let html=`<h1>${esc(r.title)}</h1>${tbl(r.head,r.rows)}`;if(b.dataset.careExport==='excel')await toExcel('grademind-care',[['Тайлан',[r.head,...r.rows]]]);else if(b.dataset.careExport==='word')toWord('grademind-care',r.title,html);else toPdf(r.title,html);}catch(err){root.querySelector('.careMsg').textContent=err.message;}});}
+  function attachForm(root,id,fn){root.querySelector('#'+id)._save=fn;}
+  async function uploadCare(file,entity,row){if(!file||!file.size)return;wr();if(file.size>10485760)throw Error('Хавсралт 10 MB-аас их байна.');let name=file.name.replace(/[^\p{L}\p{N}._-]/gu,'_');let path=`${M.schoolId}/${entity}/${row.id}/${crypto.randomUUID()}-${name}`;await run(db().storage.from('gm-private').upload(path,file,{upsert:false}));try{await ins('gm_files',{entity,entity_id:row.id,student_id:row.student_id,path,name:file.name,size_bytes:file.size,mime:file.type});}catch(e){throw Error('Үндсэн бүртгэл хадгалагдсан, харин хавсралтын бүртгэл амжилтгүй: '+e.message);}}
+  function fileList(root,entity,id){return (root._files||[]).filter(f=>f.entity===entity&&f.entity_id===id).map(f=>`<button data-care-file="${esc(f.id)}">${esc(f.name)}</button>`).join('');}
+  function questionHTML(q){let n='q_'+q.id;let o=(q.options||[]).map(v=>[v,v]);if(q.type==='choice')return select(n,q.text,[['','Сонгох'],...o]);if(q.type==='yesno')return select(n,q.text,[['','Сонгох'],['Тийм','Тийм'],['Үгүй','Үгүй']]);if(q.type==='scale')return select(n,q.text,[['','Сонгох'],...[1,2,3,4,5].map(v=>[v,v])]);if(q.type==='multi')return `<fieldset><legend>${esc(q.text)}</legend>${o.map(([v])=>`<label><input type="checkbox" name="${esc(n)}" value="${esc(v)}"> ${esc(v)}</label>`).join('')}</fieldset>`;return area(n,q.text);}
+  function answersFor(f,qs){let d=new FormData(f);return Object.fromEntries(qs.map(q=>[q.id,q.type==='multi'?d.getAll('q_'+q.id):d.get('q_'+q.id)||'']));}
+  function answerText(a){return Array.isArray(a)?a.join(', '):String(a??'');}
+  async function drawSurveys(root,studentId){let surveys=await fetchCare('gm_surveys'), responses=await fetchCare('gm_survey_responses','responded_on');let state=careState.surveys||={};let available=surveys.filter(s=>s.kind!=='risk'&&s.active);let chosen=available.find(s=>s.id===state.id)||available[0];let kids=studentOpts();if(studentId)kids=kids.filter(x=>x[0]===studentId);let ids=new Set(kids.map(x=>x[0]));let rows=responses.filter(r=>r.survey_id===chosen?.id&&ids.has(r.student_id));let qs=chosen?.questions||[];root.innerHTML=`<section class="panel"><h2>Судалгааны загвар</h2><details><summary>Шинэ асуулга үүсгэх</summary><form data-care-form id="surveyCreate">${input('title','Нэр')}${select('kind','Төрөл',[['family','Гэр бүлийн'],['custom','Тохируулдаг'],...(['admin','specialist'].includes(myRole())?[['risk','Эрсдэлийн']]:[])])}${area('description','Тайлбар')}${area('method_note','Албан ёсны аргачлал, эх сурвалж (эрсдэлийн загварт заавал)')}<div id="careQuestions"></div><div class="actions"><button type="button" id="careAddQuestion">Асуулт нэмэх</button>${submit('Загвар хадгалах')}</div></form></details><label>Судалгаа<select id="careSurveyPick">${available.map(s=>opt(s.id,s.title)).join('')}</select></label>${chosen?`<form data-care-form id="surveyAnswer">${select('student_id','Сурагч',kids)}${input('respondent','Хариулсан хүн')}${input('responded_on','Огноо','date',today())}${qs.map(questionHTML).join('')}${submit('Хариулт хадгалах')}</form>`:'<p class="muted">Идэвхтэй судалгаа байхгүй.</p>'}</section><section class="panel"><h2>Ангийн нэгтгэл</h2><p>${rows.length} хариулт · ${new Set(rows.map(r=>r.student_id)).size} сурагч</p>${qs.map(q=>{let counts={};rows.forEach(r=>{let v=r.answers?.[q.id];(Array.isArray(v)?v:[v]).filter(x=>x!==undefined&&x!==null&&x!=='').forEach(x=>counts[x]=(counts[x]||0)+1)});return `<h3>${esc(q.text)}</h3>${q.type==='text'?`<p>${Object.values(counts).reduce((a,b)=>a+b,0)} бөглөсөн</p>`:Object.entries(counts).map(([k,v])=>`<div class="row"><span>${esc(k)}</span><b>${v}</b></div>`).join('')}`}).join('')}${reportButtons()}<div class="scroll">${tbl(['Сурагч','Огноо',...qs.map(q=>q.text)],rows.map(r=>[studentName(r.student_id),r.responded_on,...qs.map(q=>answerText(r.answers?.[q.id]))]))}</div></section><p class="careMsg error"></p>`;root._report=report(chosen?.title||'Судалгаа',['Сурагч','Огноо',...qs.map(q=>q.text)],rows.map(r=>[studentName(r.student_id),r.responded_on,...qs.map(q=>answerText(r.answers?.[q.id]))]));let refresh=()=>drawSurveys(root,studentId);let pick=root.querySelector('#careSurveyPick');if(chosen)pick.value=chosen.id;pick.onchange=()=>{state.id=pick.value;refresh().catch(e=>root.querySelector('.careMsg').textContent=e.message)};let add=()=>{let d=document.createElement('div');d.className='panel';d.innerHTML=`${input('question','Асуулт')}${select('qtype','Төрөл',qTypes)}${input('options','Сонголтууд (| тэмдгээр тусгаарлах)')}${input('points','Оноо (сонголтын дарааллаар | тэмдгээр)')}<button type="button">Хасах</button>`;d.querySelector('button').onclick=()=>d.remove();root.querySelector('#careQuestions').append(d)};root.querySelector('#careAddQuestion').onclick=add;add();attachForm(root,'surveyCreate',async(d,f)=>{let questions=[...f.querySelectorAll('#careQuestions > div')].map(x=>{let t=x.querySelector('[name=qtype]').value,options=x.querySelector('[name=options]').value.split('|').map(s=>s.trim()).filter(Boolean),p=x.querySelector('[name=points]').value.split('|').map(s=>s.trim());let text=x.querySelector('[name=question]').value.trim();if(!text)throw Error('Асуултаа бичнэ үү.');if(['choice','multi'].includes(t)&&options.length<2)throw Error('Хоёроос дээш сонголт оруулна уу.');let keys=t==='yesno'?['Тийм','Үгүй']:t==='scale'?['1','2','3','4','5']:options;return {id:crypto.randomUUID(),text,type:t,options,points:Object.fromEntries(keys.flatMap((k,i)=>p[i]&&Number.isFinite(Number(p[i]))?[[k,Number(p[i])]]:[]))}});if(!d.title.trim()||!questions.length||d.kind==='risk'&&!d.method_note.trim())throw Error('Нэр, асуулт, шаардлагатай аргачлалыг бөглөнө үү.');await ins('gm_surveys',{title:d.title,kind:d.kind,description:d.description,method_note:d.method_note,questions});});if(chosen)attachForm(root,'surveyAnswer',async(d,f)=>{if(!d.student_id)throw Error('Сурагч сонгоно уу.');await ins('gm_survey_responses',{survey_id:chosen.id,student_id:d.student_id,respondent:d.respondent,responded_on:d.responded_on||today(),answers:answersFor(f,qs)});});}
+  async function drawJournal(root,view){let parent=view==='parents',table=parent?'gm_parent_contacts':'gm_care_timeline',entity=parent?'parent_contact':'care_timeline',dateKey=parent?'contact_at':'entry_at';let allRows=await fetchCare(table,dateKey);root._files=await fetchCare('gm_files');let state=careState[view]||={};let kids=studentOpts(),ids=new Set(kids.map(x=>x[0]));let rows=allRows.filter(r=>ids.has(r.student_id)&&(!state.student||r.student_id===state.student)&&(!state.from||careDate(r[dateKey]).slice(0,10)>=state.from)&&(!state.to||careDate(r[dateKey]).slice(0,10)<=state.to));let head=parent?['Сурагч','Огноо','Хэлбэр','Асран хамгаалагч','Асуудал','Зөвлөгөө','Тохиролцоо','Үр дүн','Дараагийн уулзалт']:['Сурагч','Огноо','Асуудал','Хэлбэр','Арга хэмжээ','Үр дүн','Төлөв','Дахин ажиллах'];let cells=r=>parent?[studentName(r.student_id),careDate(r[dateKey]),r.channel,r.guardian_name,r.issues,r.advice,r.agreements,r.outcome,r.next_meeting]:[studentName(r.student_id),careDate(r[dateKey]),r.issue,r.work_form,r.action,r.result,r.status,r.follow_up];let counts=kids.map(([id,n])=>[n,rows.filter(r=>r.student_id===id).length]).filter(x=>x[1]);let groups=Object.entries(rows.reduce((a,r)=>{let k=parent?r.channel:r.status;a[k]=(a[k]||0)+1;return a},{}));root._report=report(careNames[view],head,rows.map(cells));root.innerHTML=`<div class="dash"><section class="panel"><h2>Шинэ тэмдэглэл</h2><form data-care-form id="journalForm">${select('student_id','Сурагч',kids)}${input(dateKey,'Огноо, цаг','datetime-local',careNow())}${parent?input('guardian_name','Асран хамгаалагч')+select('channel','Хэлбэр',['уулзалт','утас','онлайн','бусад'].map(x=>[x,x]))+area('issues','Хэлэлцсэн асуудал')+area('advice','Зөвлөгөө')+area('agreements','Тохиролцсон ажил')+area('outcome','Хэрэгжилтийн үр дүн')+input('next_meeting','Дараагийн уулзалт','date'):area('issue','Тулгарсан асуудал')+select('work_form','Ажилласан хэлбэр',['Ярилцлага','Зөвлөгөө','Сургалтын дэмжлэг','Гэрээр зочилсон','Хамтарсан ажил','Бусад'].map(x=>[x,x]))+area('action','Арга хэмжээ')+area('result','Үр дүн')+select('status','Төлөв',['хийгдэж байна','шийдэгдээгүй','шийдэгдсэн'].map(x=>[x,x]))+input('follow_up','Дахин ажиллах огноо','date')}<label>Хавсралт (10 MB хүртэл)<input name="file" type="file"></label>${submit('Хадгалах')}</form></section><section class="panel"><h2>Нэгдсэн тайлан</h2><div class="filters">${select('filterStudent','Сурагч',[['','Бүгд'],...kids])}${input('from','Эхлэх','date',state.from||'')}${input('to','Дуусах','date',state.to||'')}</div><div class="actions"><button data-period="day">Өнөөдөр</button><button data-period="month">Сар</button><button data-period="term">3 сар</button><button data-period="year">Хичээлийн жил</button><button data-period="all">Бүгд</button></div><div class="metrics"><div class="panel"><small>Нийт тэмдэглэл</small><div class="num">${rows.length}</div></div><div class="panel"><small>Хамрагдсан сурагч</small><div class="num rose">${counts.length}</div></div></div><svg viewBox="0 0 320 ${Math.max(40,groups.length*35)}" width="100%" role="img" aria-label="Тэмдэглэлийн тархалт">${groups.map(([k,v],i)=>`<text x="0" y="${i*35+12}" font-size="11" fill="currentColor">${esc(k)} · ${v}</text><rect x="0" y="${i*35+17}" width="${v/Math.max(1,rows.length)*310}" height="8" rx="4" fill="${['#8be8cb','#c3a6ff','#f3b9d9'][i%3]}"/>`).join('')}</svg>${counts.map(([n,c])=>`<div class="row"><span>${esc(n)}</span><b>${c} удаа</b></div>`).join('')}${reportButtons()}</section></div><section class="panel"><h2>Тэмдэглэлийн түүх</h2>${rows.map(r=>`<div class="panel"><small>${esc(careDate(r[dateKey]))} · ${esc(studentName(r.student_id))}</small>${cells(r).slice(2).map((v,i)=>`<p><b>${esc(head[i+2])}:</b> ${esc(v??'—')}</p>`).join('')}${fileList(root,entity,r.id)}</div>`).join('')||'<p class="muted">Бүртгэл байхгүй.</p>'}</section><p class="careMsg error"></p>`;let refresh=()=>drawJournal(root,view);let filter=root.querySelector('[name=filterStudent]');filter.value=state.student||'';filter.onchange=()=>{state.student=filter.value;refresh().catch(e=>root.querySelector('.careMsg').textContent=e.message)};for(let k of ['from','to'])root.querySelector(`[name=${k}]`).onchange=e=>{state[k]=e.target.value;refresh().catch(e=>root.querySelector('.careMsg').textContent=e.message)};root.querySelectorAll('[data-period]').forEach(b=>b.onclick=()=>{let t=today(),y=+t.slice(0,4),m=+t.slice(5,7);state.to=t;state.from=b.dataset.period==='day'?t:b.dataset.period==='month'?t.slice(0,7)+'-01':b.dataset.period==='term'?`${m<=2?y-1:y}-${String((m+9)%12+1).padStart(2,'0')}-01`:b.dataset.period==='year'?`${m>=9?y:y-1}-09-01`:'';if(b.dataset.period==='all')state.to='';refresh().catch(e=>root.querySelector('.careMsg').textContent=e.message)});attachForm(root,'journalForm',async(d,f)=>{let file=f.elements.file.files[0];delete d.file;if(!d.student_id||!(parent?d.issues:d.issue).trim())throw Error('Сурагч, асуудлаа бөглөнө үү.');d[dateKey]=dateTime(d[dateKey]);let key=parent?'next_meeting':'follow_up';d[key]=d[key]||null;let r=await ins(table,d);await uploadCare(file,entity,r);});}
+  async function drawShield(root){let [cases,surveys,assess,actions,files]=await Promise.all(['gm_care_cases','gm_surveys','gm_care_assessments','gm_care_actions','gm_files'].map(t=>fetchCare(t)));root._files=files;let state=careState.shield||={};let ids=new Set(classStudents().map(s=>s.id));cases=cases.filter(c=>ids.has(c.student_id));let c=cases.find(c=>c.id===state.caseId)||cases[0];let risk=surveys.filter(s=>s.kind==='risk'&&s.active);let s=risk.find(x=>x.id===state.risk)||risk[0];let qs=s?.questions||[];let as=assess.filter(a=>a.case_id===c?.id),acts=actions.filter(a=>a.case_id===c?.id);let members=c?await all(()=>db().from('gm_care_members').select('*').eq('case_id',c.id).order('user_id')):[];let specialist=myRole()==='specialist', teacher=c&&((cls(M.students.find(x=>x.id===c.student_id)?.class_id)||{}).homeroom_teacher===me()||members.some(x=>x.user_id===me()))&&!specialist;root.innerHTML=`<div class="dash"><section class="panel"><h2>Кейс нээх</h2><form data-care-form id="caseCreate">${select('student_id','Сурагч',studentOpts())}${area('summary','Товч нөхцөл байдал')}${submit('Кейс нээх')}</form><h2>Кейсийн жагсаалт</h2>${cases.map(x=>`<button class="li ${x.id===c?.id?'sel':''}" data-case="${x.id}">${esc(studentName(x.student_id))} · ${esc(({open:'Нээлттэй',monitoring:'Хяналтад',closed:'Хаасан'})[x.status])}</button>`).join('')}<h3>Ойртож буй үнэлгээ</h3>${[...assess,...actions].filter(a=>cases.some(k=>k.id===a.case_id)&&a.next_review&&a.next_review<=new Date(Date.now()+7*864e5).toISOString().slice(0,10)).map(a=>`<p>${esc(studentName(a.student_id))} · ${esc(a.next_review)}</p>`).join('')}</section><section class="panel">${c?`<h2>${esc(studentName(c.student_id))}</h2><p>${esc(c.summary||'')}</p><form data-care-form id="caseStatus">${select('status','Кейсийн төлөв',[['open','Нээлттэй'],['monitoring','Хяналтад'],['closed','Хаасан']])}${submit('Төлөв хадгалах')}</form><form data-care-form id="caseMember">${select('user_id','Гишүүн нэмэх',M.members.filter(m=>!members.some(x=>x.user_id===m.user_id)).map(m=>[m.user_id,memberName(m.user_id)]))}${submit('Нэмэх')}</form><p>${members.map(m=>esc(memberName(m.user_id))).join(' · ')}</p><form data-care-form id="caseFile"><label>Кейсийн хавсралт<input name="file" type="file" required></label>${submit('Файл нэмэх')}</form>${fileList(root,'care_case',c.id)}<h3>Эрсдэлийн үнэлгээ</h3><p class="notice">Оноо нь зөвхөн мэдээлэл. Түвшинг автоматаар тогтоохгүй.</p><label>Аргачлал<select id="riskPick">${risk.map(x=>opt(x.id,x.title)).join('')}</select></label>${s?`<p>${esc(s.method_note||'')}</p><form data-care-form id="riskAnswer">${input('assessed_on','Огноо','date',today())}${qs.map(questionHTML).join('')}${input('next_review','Дахин үнэлэх','date')}${submit('Үнэлгээ хадгалах')}</form>`:'<p>Эрсдэлийн загварыг Судалгаа хэсэгт үүсгэнэ.</p>'}${as.map(a=>`<div class="panel"><p>${esc(a.assessed_on)} · Мэдээллийн оноо: ${esc(a.raw_score??'—')}</p><p>Багш: ${esc(a.teacher_level||'Баталгаажаагүй')} · ${esc(careDate(a.teacher_confirmed_at))}</p><p>Мэргэжилтэн: ${esc(a.specialist_level||'Баталгаажаагүй')} · ${esc(careDate(a.specialist_confirmed_at))}</p>${teacher||specialist?`<form data-care-form id="confirm_${a.id}">${select('level','Гараар түвшин сонгох',levels)}${area('note','Үндэслэл')}${submit('Баталгаажуулах')}</form>`:''}</div>`).join('')}<h3>Авсан арга хэмжээ</h3><form data-care-form id="caseAction">${input('action_date','Огноо','date',today())}${area('action','Арга хэмжээ')}${input('responsible','Хариуцах хүн')}${area('result','Үр дүн')}${input('next_review','Дахин үнэлэх','date')}${submit('Хадгалах')}</form>${acts.map(a=>`<div class="panel"><small>${esc(a.action_date)}</small><p>${esc(a.action)}</p><p>${esc(a.result||'')}</p><small>Дахин үнэлэх: ${esc(a.next_review||'—')}</small></div>`).join('')}`:'<p>Хандах эрхтэй кейс сонгоно уу.</p>'}</section></div><p class="careMsg error"></p>`;let refresh=()=>drawShield(root);root.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>{state.caseId=b.dataset.case;refresh().catch(e=>root.querySelector('.careMsg').textContent=e.message)});attachForm(root,'caseCreate',async d=>{if(!d.student_id||!d.summary.trim())throw Error('Сурагч, нөхцөл байдлаа бөглөнө үү.');let r=await ins('gm_care_cases',d);state.caseId=r.id;});if(!c)return;root.querySelector('[name=status]').value=c.status;attachForm(root,'caseStatus',async d=>{await run(db().from('gm_care_cases').update(d).eq('id',c.id).select().single())});attachForm(root,'caseMember',async d=>{if(!d.user_id)throw Error('Гишүүн сонгоно уу.');await run(db().from('gm_care_members').insert({...d,case_id:c.id,school_id:M.schoolId}));});attachForm(root,'caseFile',async(d,f)=>uploadCare(f.elements.file.files[0],'care_case',c));let pick=root.querySelector('#riskPick');if(s)pick.value=s.id;pick.onchange=()=>{state.risk=pick.value;refresh().catch(e=>root.querySelector('.careMsg').textContent=e.message)};if(s)attachForm(root,'riskAnswer',async(d,f)=>{let answers=answersFor(f,qs),points=qs.flatMap(q=>(Array.isArray(answers[q.id])?answers[q.id]:[answers[q.id]]).map(v=>q.points?.[v]).filter(v=>typeof v==='number'&&Number.isFinite(v)));await ins('gm_care_assessments',{case_id:c.id,student_id:c.student_id,survey_id:s.id,assessed_on:d.assessed_on||today(),answers,raw_score:points.length?points.reduce((a,b)=>a+b,0):null,next_review:d.next_review||null});});as.forEach(a=>{if(teacher||specialist)attachForm(root,'confirm_'+a.id,async d=>{if(!d.level||!d.note.trim())throw Error('Түвшин, үндэслэлийг гараар оруулна уу.');let k=specialist?'specialist':'teacher';await run(db().from('gm_care_assessments').update({[k+'_level']:d.level,[k+'_note']:d.note}).eq('id',a.id).select().single());});});attachForm(root,'caseAction',async d=>{if(!d.action.trim())throw Error('Арга хэмжээ бичнэ үү.');await ins('gm_care_actions',{...d,case_id:c.id,student_id:c.student_id,next_review:d.next_review||null});});}
+  async function renderCare(view,studentId){let host=studentId?$('s360Body'):$('careBody_'+view);if(!host)return;let seq=++careSeq;host.replaceChildren();let root=document.createElement('div');host.append(root);root.textContent='Ачаалж байна…';if(!signedIn()||!M.ready){root.textContent='Сургуулийн мэдээлэл ачаалагдаагүй байна.';return;}try{let refresh=()=>view==='surveys'?drawSurveys(root,studentId):view==='shield'?drawShield(root):drawJournal(root,view);bindCare(root,refresh);await refresh();if(seq!==careSeq||!signedIn())root.remove();}catch(e){root.textContent='Өгөгдөл ачаалахад алдаа: '+e.message;}}
+  window.addEventListener('gm:signout',()=>{careSeq++;for(let v of careViews){let b=$('careBody_'+v);if(b)b.replaceChildren();}if($('s360Body'))$('s360Body').replaceChildren();Object.keys(careState).forEach(k=>delete careState[k]);});
+
+  const VIEWS = { surveys:()=>renderCare("surveys"), shield:()=>renderCare("shield"), timeline:()=>renderCare("timeline"), parents:()=>renderCare("parents"), school: renderSchool, modules: renderHub, s360: renderS360, exam: renderExamList, pulse: renderPulse, term: renderTerm };
+  const prevGo = window.go;
+  window.go = v => { prevGo(v); const now = current(); if (VIEWS[now]) { if (signedIn() && !M.ready) loadBase(); else VIEWS[now](); } };
+  window.addEventListener('gm:account', () => { if (!M.ready) loadBase(); });
+  window.addEventListener('gm:signout', () => { Object.assign(M, { schools: [], members: [], subjects: [], invites: [], classes: [], students: [], exams: [], sel: null, exam: null, ready: false }); syncClassSelects(); });
+  $('pulseYear').value = String(new Date().getMonth() >= 8 ? new Date().getFullYear() : new Date().getFullYear() - 1);
+  syncClassSelects();
+})();
+
+</script></body></html>

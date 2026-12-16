@@ -389,45 +389,7 @@ $('export').onclick=()=>{let safe=s=>'"'+(/^[=+\-@\t\r]/.test(s)?"'"+s:s).replac
   }
   const docCss = 'body{font-family:Arial,sans-serif;font-size:12pt;color:#111}h1{font-size:18pt;margin:0 0 4px}h2{font-size:14pt;margin:18px 0 6px}table{border-collapse:collapse;width:100%;margin:6px 0}th,td{border:1px solid #999;padding:4px 6px;text-align:left;font-size:10.5pt}th{background:#eee}.q{margin:10px 0}.opt{margin-left:18px}.muted{color:#555}.line{border-bottom:1px solid #333;display:inline-block;min-width:180px}';
   function docHtml(title, body) { return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>${docCss}</style></head><body>${body}
-<script>
-(()=>{
-const $=id=>document.getElementById(id), core=()=>window.GMCore, root=$('developmentBody');
-const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const date=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ulaanbaatar'}).format(new Date());
-let rows=[], seq=0, editId=null, from='',to='';
-function clear(){seq++;rows=[];editId=null;from='';to='';root.replaceChildren();}
-async function load(){
-const n=++seq, c=core(), user=c?.session()?.user?.id;
-if(!user){root.textContent='Бүртгэлээрээ нэвтэрнэ үү.';return;}
-root.textContent='Ачаалж байна…';
-const {data,error}=await c.sb.from('gm_teacher_development').select('*').eq('user_id',user).order('event_date',{ascending:false}).limit(1000);
-if(n!==seq||core()?.session()?.user?.id!==user)return;
-if(error){root.textContent='Бүртгэл ачаалахад алдаа: '+error.message;return;}
-rows=data||[];render();
-}
-function render(){
-const c=core(), can=c?.hasAccess(), item=rows.find(x=>x.id===editId)||{};
-const f=(key,label,type='text',required=false)=>'<label>'+label+'<input name="'+key+'" type="'+type+'" value="'+esc(item[key]??(key==='event_date'?date():key==='hours'?0:''))+'" '+(required?'required ':'')+(key==='hours'?'min="0" max="999999" step="0.25"':'')+'></label>';
-const area=(k,l)=>'<label>'+l+'<textarea name="'+k+'" rows="3">'+esc(item[k])+'</textarea></label>';
-const select=(k,l,a)=>'<label>'+l+'<select name="'+k+'">'+a.map(v=>'<option '+(item[k]===v?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label>';
-const list=rows.filter(x=>(!from||x.event_date>=from)&&(!to||x.event_date<=to));
-const hours=list.reduce((n,x)=>n+Number(x.hours||0),0);
-root.innerHTML='<div class="metrics">'+[['Нийт сургалт, үйл ажиллагаа',list.length],['Нийт цаг',hours.toLocaleString('mn-MN')],['Гэрчилгээний бүртгэл',list.filter(x=>x.certificate_no).length],['Хичээлд хэрэгжүүлсэн',list.filter(x=>x.applied?.trim()).length]].map(([k,v])=>'<div class="panel"><small>'+k+'</small><div class="num">'+v+'</div></div>').join('')+'</div><section class="panel" style="margin-top:16px"><h2>'+ (editId?'Бүртгэл засах':'Сургалт, семинар бүртгэх')+'</h2>'+(!can?'<p class="notice">Ашиглах эрхээ сунгасны дараа бүртгэл нэмэх боломжтой.</p>':'')+'<form id="tdForm"><fieldset '+(!can?'disabled':'')+' style="border:0;padding:0;margin:0;min-width:0"><div class="filters">'+f('title','Үйл ажиллагааны нэр','text',true)+select('kind','Төрөл',['Сургалт','Семинар','Вебинар','Судалгаа','Туршлага түгээх','Бусад'])+f('event_date','Огноо','date',true)+f('organizer','Зохион байгуулагч')+select('format','Хэлбэр',['Танхим','Цахим','Хосолсон'])+f('hours','Сургалтын цаг','number',true)+f('certificate_no','Гэрчилгээний дугаар')+'</div>'+area('learned','Шинээр сурсан мэдлэг, чадвар')+area('applied','Хичээлдээ хэрэгжүүлсэн арга зүй')+area('outcome','Гарсан үр дүн')+area('shared_experience','Бусад багшид түгээсэн туршлага')+'<div class="actions"><button class="primary" type="submit">Хадгалах</button><button id="tdCancel" type="button">Цэвэрлэх</button></div></fieldset></form></section><section class="panel" style="margin-top:16px"><h2>Сарын, улирлын, жилийн тайлан</h2><div class="filters"><label>Эхлэх огноо<input id="tdFrom" type="date" value="'+esc(from)+'"></label><label>Дуусах огноо<input id="tdTo" type="date" value="'+esc(to)+'"></label></div><div class="actions"><button data-period="month">Энэ сар</button><button data-period="quarter">Энэ улирал</button><button data-period="year">Энэ жил</button><button data-period="all">Бүгд</button><button id="tdExport">CSV татах</button><button id="tdPrint">Хэвлэх / PDF</button></div><p id="tdMsg" role="alert" class="error"></p><div class="scroll"><table><thead><tr><th>Огноо</th><th>Нэр</th><th>Төрөл</th><th>Цаг</th><th>Гэрчилгээ</th><th>Үйлдэл</th></tr></thead><tbody>'+list.map(x=>'<tr><td>'+esc(x.event_date)+'</td><td>'+esc(x.title)+'</td><td>'+esc(x.kind)+'</td><td>'+esc(x.hours)+'</td><td>'+esc(x.certificate_no||'—')+'</td><td><button data-edit="'+x.id+'" '+(!can?'disabled':'')+'>Засах</button> <button data-del="'+x.id+'" '+(!can?'disabled':'')+'>Устгах</button></td></tr>').join('')+'</tbody></table></div>'+(!list.length?'<p class="muted">Бүртгэл байхгүй.</p>':'')+(rows.length===1000?'<p class="notice">Эхний 1000 бүртгэлийг харуулж байна.</p>':'')+'</section>';
-const msg=v=>{const el=$('tdMsg');if(el)el.textContent=v;};
-$('tdCancel').onclick=()=>{editId=null;render()};
-$('tdFrom').onchange=e=>{from=e.target.value;render()};$('tdTo').onchange=e=>{to=e.target.value;render()};
-root.querySelectorAll('[data-period]').forEach(b=>b.onclick=()=>{const d=date(),y=d.slice(0,4),m=Number(d.slice(5,7));from=b.dataset.period==='month'?d.slice(0,7)+'-01':b.dataset.period==='quarter'?y+'-'+String(Math.floor((m-1)/3)*3+1).padStart(2,'0')+'-01':b.dataset.period==='year'?y+'-01-01':'';to=from?d:'';render()});
-$('tdForm').onsubmit=async e=>{e.preventDefault();if(!core()?.hasAccess())return;const button=e.target.querySelector('[type=submit]');button.disabled=true;try{const d=Object.fromEntries(new FormData(e.target));d.title=d.title.trim();d.hours=Number(d.hours);if(!d.title||!d.event_date||!Number.isFinite(d.hours)||d.hours<0)throw Error('Нэр, огноо, цагийг шалгана уу.');const user=core().session().user.id;const q=editId?c.sb.from('gm_teacher_development').update(d).eq('id',editId).eq('user_id',user):c.sb.from('gm_teacher_development').insert({...d,user_id:user});const {error}=await q.select('id').single();if(error)throw error;editId=null;await load();}catch(err){msg(err.message);button.disabled=false;}};
-root.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{editId=b.dataset.edit;render();$('tdForm').scrollIntoView({behavior:'smooth'})});
-root.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(!core()?.hasAccess()||!confirm('Энэ бүртгэлийг устгах уу?'))return;b.disabled=true;try{const {error}=await c.sb.from('gm_teacher_development').delete().eq('id',b.dataset.del).eq('user_id',c.session().user.id).select('id').single();if(error)throw error;editId=null;await load()}catch(e){msg(e.message);b.disabled=false}});
-const keys=['event_date','title','kind','organizer','format','hours','certificate_no','learned','applied','outcome','shared_experience'];const heads=['Огноо','Нэр','Төрөл','Зохион байгуулагч','Хэлбэр','Цаг','Гэрчилгээ','Сурсан мэдлэг','Хэрэгжилт','Үр дүн','Туршлага түгээсэн'];
-$('tdExport').onclick=()=>{const safe=v=>{let t=String(v??'');if(/^[=+\-@\t\r]/.test(t))t="'"+t;return '"'+t.replaceAll('"','""')+'"'};const blob=new Blob(['\ufeff'+[heads,...list.map(x=>keys.map(k=>x[k]))].map(a=>a.map(safe).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='bagsh-hugjil.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
-$('tdPrint').onclick=()=>{const w=window.open('','_blank');if(!w){msg('Хэвлэх цонхыг нээхийг зөвшөөрнө үү.');return;}w.document.write('<!doctype html><html lang="mn"><meta charset="utf-8"><title>Багшийн мэргэжлийн хөгжлийн тайлан</title><style>body{font:14px system-ui;padding:24px}h2{font-size:18px}article{border-bottom:1px solid #ccc;padding:12px 0;break-inside:avoid}p{white-space:pre-wrap}</style><h1>Багшийн мэргэжлийн хөгжлийн тайлан</h1><p>'+esc(from||'Бүх хугацаа')+' — '+esc(to||'Өнөөдрийг хүртэл')+'</p><p>Нийт '+list.length+' бүртгэл · '+hours+' цаг</p>'+list.map(x=>'<article><h2>'+esc(x.title)+'</h2>'+keys.filter(k=>k!=='title').map(k=>'<p><b>'+heads[keys.indexOf(k)]+':</b> '+esc(x[k]??'—')+'</p>').join('')+'</article>').join('')+'</html>');w.document.close();w.focus();w.print();};
-}
-const previous=window.go;window.go=v=>{previous(v);if(document.querySelector('.view.show')?.id==='development')load()};
-window.addEventListener('gm:signout',clear);
-})();
-</script></body></html>`; }
+</body></html>`; }
   function toWord(name, title, body) {
     const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>${esc(title)}</title><style>${docCss}</style></head><body>${body}</body></html>`;
     const u = URL.createObjectURL(new Blob(['﻿', html], { type: 'application/msword' }));
@@ -1167,4 +1129,78 @@ window.addEventListener('gm:signout',clear);
   syncClassSelects();
 })();
 
-</script></body></html>
+</script><script>
+(()=>{
+const $=id=>document.getElementById(id), core=()=>window.GMCore, root=$('developmentBody');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const date=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ulaanbaatar'}).format(new Date());
+let rows=[], seq=0, editId=null, from='',to='', evidenceId=null, evidenceSeq=0;
+function clear(){seq++;evidenceSeq++;rows=[];editId=null;evidenceId=null;from='';to='';root.replaceChildren();}
+async function load(){
+const n=++seq, c=core(), user=c?.session()?.user?.id;
+if(!user){root.textContent='Бүртгэлээрээ нэвтэрнэ үү.';return;}
+root.textContent='Ачаалж байна…';
+const {data,error}=await c.sb.from('gm_teacher_development').select('*').eq('user_id',user).order('event_date',{ascending:false}).limit(1000);
+if(n!==seq||core()?.session()?.user?.id!==user)return;
+if(error){root.textContent='Бүртгэл ачаалахад алдаа: '+error.message;return;}
+rows=data||[];render();
+}
+function render(){
+const c=core(), can=c?.hasAccess(), item=rows.find(x=>x.id===editId)||{};
+const f=(key,label,type='text',required=false)=>'<label>'+label+'<input name="'+key+'" type="'+type+'" value="'+esc(item[key]??(key==='event_date'?date():key==='hours'?0:''))+'" '+(required?'required ':'')+(key==='hours'?'min="0" max="999999" step="0.25"':'')+'></label>';
+const area=(k,l)=>'<label>'+l+'<textarea name="'+k+'" rows="3">'+esc(item[k])+'</textarea></label>';
+const select=(k,l,a)=>'<label>'+l+'<select name="'+k+'">'+a.map(v=>'<option '+(item[k]===v?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label>';
+const list=rows.filter(x=>(!from||x.event_date>=from)&&(!to||x.event_date<=to));
+const hours=list.reduce((n,x)=>n+Number(x.hours||0),0);
+root.innerHTML='<div class="metrics">'+[['Нийт сургалт, үйл ажиллагаа',list.length],['Нийт цаг',hours.toLocaleString('mn-MN')],['Гэрчилгээний бүртгэл',list.filter(x=>x.certificate_no).length],['Хичээлд хэрэгжүүлсэн',list.filter(x=>x.applied?.trim()).length]].map(([k,v])=>'<div class="panel"><small>'+k+'</small><div class="num">'+v+'</div></div>').join('')+'</div><section class="panel" style="margin-top:16px"><h2>'+ (editId?'Бүртгэл засах':'Сургалт, семинар бүртгэх')+'</h2>'+(!can?'<p class="notice">Ашиглах эрхээ сунгасны дараа бүртгэл нэмэх боломжтой.</p>':'')+'<form id="tdForm"><fieldset '+(!can?'disabled':'')+' style="border:0;padding:0;margin:0;min-width:0"><div class="filters">'+f('title','Үйл ажиллагааны нэр','text',true)+select('kind','Төрөл',['Сургалт','Семинар','Вебинар','Судалгаа','Туршлага түгээх','Бусад'])+f('event_date','Огноо','date',true)+f('organizer','Зохион байгуулагч')+select('format','Хэлбэр',['Танхим','Цахим','Хосолсон'])+f('hours','Сургалтын цаг','number',true)+f('certificate_no','Гэрчилгээний дугаар')+'</div>'+area('learned','Шинээр сурсан мэдлэг, чадвар')+area('applied','Хичээлдээ хэрэгжүүлсэн арга зүй')+area('outcome','Гарсан үр дүн')+area('shared_experience','Бусад багшид түгээсэн туршлага')+'<div class="actions"><button class="primary" type="submit">Хадгалах</button><button id="tdCancel" type="button">Цэвэрлэх</button></div></fieldset></form></section><section class="panel" style="margin-top:16px"><h2>Сарын, улирлын, жилийн тайлан</h2><div class="filters"><label>Эхлэх огноо<input id="tdFrom" type="date" value="'+esc(from)+'"></label><label>Дуусах огноо<input id="tdTo" type="date" value="'+esc(to)+'"></label></div><div class="actions"><button data-period="month">Энэ сар</button><button data-period="quarter">Энэ улирал</button><button data-period="year">Энэ жил</button><button data-period="all">Бүгд</button><button id="tdExport">CSV татах</button><button id="tdPrint">Хэвлэх / PDF</button></div><p id="tdMsg" role="alert" class="error"></p><div class="scroll"><table><thead><tr><th>Огноо</th><th>Нэр</th><th>Төрөл</th><th>Цаг</th><th>Гэрчилгээ</th><th>Үйлдэл</th></tr></thead><tbody>'+list.map(x=>'<tr><td>'+esc(x.event_date)+'</td><td>'+esc(x.title)+'</td><td>'+esc(x.kind)+'</td><td>'+esc(x.hours)+'</td><td>'+esc(x.certificate_no||'—')+'</td><td><button data-edit="'+x.id+'" '+(!can?'disabled':'')+'>Засах</button> <button data-evidence="'+x.id+'">Гэрчилгээ, файл</button> <button data-del="'+x.id+'" '+(!can?'disabled':'')+'>Устгах</button></td></tr>').join('')+'</tbody></table></div>'+(!list.length?'<p class="muted">Бүртгэл байхгүй.</p>':'')+(rows.length===1000?'<p class="notice">Эхний 1000 бүртгэлийг харуулж байна.</p>':'')+'</section><section class="panel" id="tdEvidence" style="margin-top:16px" hidden></section>';
+const msg=v=>{const el=$('tdMsg');if(el)el.textContent=v;};
+$('tdCancel').onclick=()=>{editId=null;render()};
+$('tdFrom').onchange=e=>{from=e.target.value;render()};$('tdTo').onchange=e=>{to=e.target.value;render()};
+root.querySelectorAll('[data-period]').forEach(b=>b.onclick=()=>{const d=date(),y=d.slice(0,4),m=Number(d.slice(5,7));from=b.dataset.period==='month'?d.slice(0,7)+'-01':b.dataset.period==='quarter'?y+'-'+String(Math.floor((m-1)/3)*3+1).padStart(2,'0')+'-01':b.dataset.period==='year'?y+'-01-01':'';to=from?d:'';render()});
+$('tdForm').onsubmit=async e=>{e.preventDefault();if(!core()?.hasAccess())return;const button=e.target.querySelector('[type=submit]');button.disabled=true;try{const d=Object.fromEntries(new FormData(e.target));d.title=d.title.trim();d.hours=Number(d.hours);if(!d.title||!d.event_date||!Number.isFinite(d.hours)||d.hours<0)throw Error('Нэр, огноо, цагийг шалгана уу.');const user=core().session().user.id;const q=editId?c.sb.from('gm_teacher_development').update(d).eq('id',editId).eq('user_id',user):c.sb.from('gm_teacher_development').insert({...d,user_id:user});const {error}=await q.select('id').single();if(error)throw error;editId=null;await load();}catch(err){msg(err.message);button.disabled=false;}};
+root.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{editId=b.dataset.edit;render();$('tdForm').scrollIntoView({behavior:'smooth'})});
+root.querySelectorAll('[data-evidence]').forEach(b=>b.onclick=()=>{evidenceId=b.dataset.evidence;showEvidence();$('tdEvidence').scrollIntoView({behavior:'smooth'})});
+if(evidenceId&&rows.some(x=>x.id===evidenceId))showEvidence();
+root.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(!core()?.hasAccess()||!confirm('Энэ бүртгэлийг устгах уу?'))return;b.disabled=true;try{const stored=await evidenceList(c,b.dataset.del);if(stored.length)throw Error('Эхлээд гэрчилгээ, файл хэсгээс хавсралтуудаа устгана уу.');const {error}=await c.sb.from('gm_teacher_development').delete().eq('id',b.dataset.del).eq('user_id',c.session().user.id).select('id').single();if(error)throw error;editId=null;if(evidenceId===b.dataset.del)evidenceId=null;await load()}catch(e){msg(e.message);b.disabled=false}});
+const keys=['event_date','title','kind','organizer','format','hours','certificate_no','learned','applied','outcome','shared_experience'];const heads=['Огноо','Нэр','Төрөл','Зохион байгуулагч','Хэлбэр','Цаг','Гэрчилгээ','Сурсан мэдлэг','Хэрэгжилт','Үр дүн','Туршлага түгээсэн'];
+$('tdExport').onclick=()=>{const safe=v=>{let t=String(v??'');if(/^[=+\-@\t\r]/.test(t))t="'"+t;return '"'+t.replaceAll('"','""')+'"'};const blob=new Blob(['\ufeff'+[heads,...list.map(x=>keys.map(k=>x[k]))].map(a=>a.map(safe).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='bagsh-hugjil.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+$('tdPrint').onclick=()=>{const w=window.open('','_blank');if(!w){msg('Хэвлэх цонхыг нээхийг зөвшөөрнө үү.');return;}w.document.write('<!doctype html><html lang="mn"><meta charset="utf-8"><title>Багшийн мэргэжлийн хөгжлийн тайлан</title><style>body{font:14px system-ui;padding:24px}h2{font-size:18px}article{border-bottom:1px solid #ccc;padding:12px 0;break-inside:avoid}p{white-space:pre-wrap}</style><h1>Багшийн мэргэжлийн хөгжлийн тайлан</h1><p>'+esc(from||'Бүх хугацаа')+' — '+esc(to||'Өнөөдрийг хүртэл')+'</p><p>Нийт '+list.length+' бүртгэл · '+hours+' цаг</p>'+list.map(x=>'<article><h2>'+esc(x.title)+'</h2>'+keys.filter(k=>k!=='title').map(k=>'<p><b>'+heads[keys.indexOf(k)]+':</b> '+esc(x[k]??'—')+'</p>').join('')+'</article>').join('')+'</html>');w.document.close();w.focus();w.print();};
+}
+const bucket='gm-teacher-evidence';
+const mimeExt={'application/pdf':'pdf','image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/heic':'heic','image/heif':'heif'};
+const prefix=(c,id)=>c.session().user.id+'/'+id;
+async function evidenceList(c,id){
+const store=c.sb.storage.from(bucket), path=prefix(c,id), files=[];
+for(let offset=0;;offset+=100){const {data,error}=await store.list(path,{limit:100,offset,sortBy:{column:'name',order:'asc'}});if(error)throw error;const page=data||[];files.push(...page.filter(x=>x.id));if(page.length<100)break;}
+return files;
+}
+async function showEvidence(){
+const panel=$('tdEvidence'), c=core(), id=evidenceId, record=rows.find(x=>x.id===id), uid=c?.session()?.user?.id, n=++evidenceSeq;
+if(!panel||!record||!uid)return;
+panel.hidden=false;panel.textContent='Файлын жагсаалт ачаалж байна…';
+const store=c.sb.storage.from(bucket), path=prefix(c,id);
+const alive=()=>n===evidenceSeq&&panel.isConnected&&core()?.session()?.user?.id===uid&&evidenceId===id;
+try{
+const files=await evidenceList(c,id);if(!alive())return;
+const can=c.hasAccess();
+panel.innerHTML='<div class="row"><h2>Гэрчилгээ, нотлох баримт</h2><button id="tdEvidenceClose">Хаах</button></div><p>'+esc(record.title)+'</p><p class="muted">PDF эсвэл зураг · нэг файл 10 MB хүртэл · зөвхөн таны бүртгэлд харагдана.</p>'+ (can?'<label>Файл сонгох<input id="tdEvidenceInput" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,.heif" multiple></label><button class="primary" id="tdEvidenceUpload">Хавсаргах</button>':'<p>Ашиглах эрх дууссан: файлаа үзэх, татах боломжтой.</p>')+'<p id="tdEvidenceMsg" role="alert"></p><div id="tdEvidenceRows"></div>';
+$('tdEvidenceClose').onclick=()=>{evidenceSeq++;evidenceId=null;panel.hidden=true;panel.replaceChildren()};
+const note=v=>{if(alive())$('tdEvidenceMsg').textContent=v;};
+const list=$('tdEvidenceRows');
+for(const f of files){
+const line=document.createElement('div');line.className='panel';
+const title=document.createElement('p');title.textContent=f.name.replace(/^[0-9a-f-]{36}-/i,'');line.append(title);
+const download=document.createElement('button');download.textContent='Үзэх / татах';line.append(download);
+download.onclick=async()=>{download.disabled=true;try{const {data,error}=await store.download(path+'/'+f.name);if(error)throw error;if(!alive())return;const url=URL.createObjectURL(data),a=document.createElement('a');a.href=url;a.download=title.textContent;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)}catch(e){note(e.message)}finally{download.disabled=false}};
+if(can){const del=document.createElement('button');del.textContent='Устгах';line.append(del);del.onclick=async()=>{if(!core()?.hasAccess()||!confirm('Энэ файлыг устгах уу?'))return;del.disabled=true;try{const {error}=await store.remove([path+'/'+f.name]);if(error)throw error;if(alive())await showEvidence()}catch(e){note(e.message);del.disabled=false}}}
+list.append(line);
+}
+if(!files.length)list.textContent='Хавсаргасан файл байхгүй.';
+if(can)$('tdEvidenceUpload').onclick=async()=>{const button=$('tdEvidenceUpload'), input=$('tdEvidenceInput'), selected=Array.from(input.files||[]);if(!selected.length){note('Файл сонгоно уу.');return}button.disabled=true;let done=0;try{for(const file of selected){if(!alive()||!core()?.hasAccess())return;const ext=file.name.split('.').pop()?.toLowerCase();const fallback=Object.entries(mimeExt).find(([m,e])=>e===(ext==='jpeg'?'jpg':ext))?.[0];const mime=file.type||fallback;if(!mimeExt[mime]||!file.size||file.size>10485760)throw Error(file.name+': PDF эсвэл зураг, 10 MB хүртэл байх ёстой.');const safe=file.name.normalize('NFKD').replace(/[^a-zA-Z0-9._-]/g,'_').slice(0,110)||('file.'+mimeExt[mime]);note((done+1)+' / '+selected.length+' файл байршуулж байна…');const {error}=await store.upload(path+'/'+crypto.randomUUID()+'-'+safe,file,{contentType:mime,upsert:false});if(error)throw error;done++;}if(alive())await showEvidence()}catch(e){if(alive()){await showEvidence();const m=$('tdEvidenceMsg');if(m)m.textContent=done+' файл хадгалагдсан. '+e.message;}}finally{button.disabled=false;}};
+}catch(e){if(alive())panel.textContent='Файл ачаалахад алдаа: '+e.message;}
+}
+const previous=window.go;window.go=v=>{previous(v);if(document.querySelector('.view.show')?.id==='development')load()};
+window.addEventListener('gm:signout',clear);
+})();
+</script>
+</body></html>

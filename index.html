@@ -341,14 +341,14 @@ $('export').onclick=()=>{let safe=s=>'"'+(/^[=+\-@\t\r]/.test(s)?"'"+s:s).replac
   }
 
   function renderNotifs() {
-    const list = $('notifList');const b=$('gmHomeNotifs');const unread=state.notifs.filter(n=>!n.read_at).length;b.hidden=!hasSession();b.textContent=unread?'Мэдэгдэл · '+unread:'Мэдэгдэл';
+    const list = $('notifList');const b=$('gmHomeNotifs');const unread=state.unreadCount??state.notifs.filter(n=>!n.read_at).length;b.hidden=!hasSession();b.textContent=unread?'Мэдэгдэл · '+unread:'Мэдэгдэл';
     if (!state.notifs.length) { list.innerHTML = '<p class="muted">Мэдэгдэл алга.</p>'; return; }
     list.innerHTML = state.notifs.map(n => `<div class="row" style="padding:10px 0;border-bottom:1px solid var(--line)"><div><strong>${esc(n.title)}</strong><div class="muted">${esc(n.body)}</div><small>${ub(n.created_at)}</small></div>${n.read_at ? '' : `<button data-read="${n.id}">Уншсан</button>`}</div>`).join('');
   }
   $('notifList').addEventListener('click', async e => {
     const b = e.target.closest('[data-read]'); if (!b || !sb) return;
-    await sb.from('gm_notifications').update({ read_at: new Date().toISOString() }).eq('id', b.dataset.read);
-    await loadNotifs(); renderNotifs();
+    const uid=state.session?.user?.id;if(!uid)return;b.disabled=true;
+    try{const {error}=await sb.from('gm_notifications').update({read_at:new Date().toISOString()}).eq('id',b.dataset.read).eq('user_id',uid).select('id').single();if(error)throw error;if(state.session?.user?.id!==uid)return;await loadNotifs();if(state.session?.user?.id===uid)renderNotifs();}catch(err){if(state.session?.user?.id===uid){b.disabled=false;b.textContent='Дахин оролдох';b.title=err.message||'Хадгалахад алдаа гарлаа.';}}
   });
   $('notifPermit').onclick = async () => {
     if (!('Notification' in window)) { $('notifPermit').textContent = 'Энэ браузер дэмжихгүй'; return; }
@@ -369,8 +369,10 @@ $('export').onclick=()=>{let safe=s=>'"'+(/^[=+\-@\t\r]/.test(s)?"'"+s:s).replac
 
   // ── Серверээс ачаалах ──
   async function loadNotifs() {
-    const uid=state.session?.user?.id;if(!uid)return;const { data,error } = await sb.from('gm_notifications').select('*').eq('user_id',uid).order('created_at', { ascending: false }).limit(20);
-    if(state.session?.user?.id===uid&&!error)state.notifs = data || [];
+    const uid=state.session?.user?.id,epoch=sessionEpoch;if(!uid)return;
+    const [recent,unread]=await Promise.all([sb.from('gm_notifications').select('*').eq('user_id',uid).order('created_at',{ascending:false}).limit(20),sb.from('gm_notifications').select('id',{count:'exact',head:true}).eq('user_id',uid).is('read_at',null)]);
+    if(state.session?.user?.id!==uid||epoch!==sessionEpoch)return;
+    if(!recent.error)state.notifs=recent.data||[];state.unreadCount=unread.error?null:unread.count;
   }
   let accountSeq=0,sessionEpoch=0;
   async function loadAccount() {
@@ -518,7 +520,7 @@ $('export').onclick=()=>{let safe=s=>'"'+(/^[=+\-@\t\r]/.test(s)?"'"+s:s).replac
     const old=state.session?.user?.id,next=session?.user?.id;
     if(old===next){state.session=session;return;}
     sessionEpoch++;accountSeq++;adminSeq++;
-    state.session=null;state.ent=null;state.endMs=0;state.notifs=[];state.pending=null;state.admin=[];
+    state.session=null;state.ent=null;state.endMs=0;state.notifs=[];state.unreadCount=null;state.pending=null;state.admin=[];
     $('gmAdminBusiness').replaceChildren();$('gmAdminMonth').textContent='';$('gmAdminBusinessMsg').textContent='';$('adminRows').replaceChildren();$('adminMetrics').replaceChildren();
     $('className').value='';$('subject').value='';$('assessment').selectedIndex=0;$('authPass').value='';$('search').value='';
     if($('studentDialog').open)$('studentDialog').close();$('studentDetail').replaceChildren();$('studentTitle').textContent='';
@@ -604,24 +606,31 @@ $('export').onclick=()=>{let safe=s=>'"'+(/^[=+\-@\t\r]/.test(s)?"'"+s:s).replac
   const tbl = (head, rows) => `<table><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${esc(c ?? '')}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 
   // ───────── Үндсэн өгөгдөл ─────────
+  let baseSeq=0,schoolSeq=0;
   async function loadBase() {
     if (!signedIn()) return;
+    const uid=me(),seq=++baseSeq;
     try {
-      M.schools = await run(db().rpc('gm_bootstrap'));
+      const schools=await run(db().rpc('gm_bootstrap'));
+      if(seq!==baseSeq||me()!==uid)return;
+      M.schools=schools;
       if (!M.schools.some(x => x.school_id === M.schoolId)) setSchool(M.schools[0] ? M.schools[0].school_id : '');
       await loadSchoolData();
     } catch (e) { say('modulesMsg', 'Өгөгдөл ачаалахад алдаа: ' + e.message); }
   }
   async function loadSchoolData() {
-    const sid = M.schoolId;
-    [M.members, M.classes, M.subjects, M.students, M.exams] = await Promise.all([
+    const sid = M.schoolId,uid=me(),seq=++schoolSeq;
+    const [members,classes,subjects,students,exams] = await Promise.all([
       all(() => db().from('gm_school_members').select('*').eq('school_id', sid).order('created_at')),
       all(() => db().from('gm_classes').select('*').eq('school_id', sid).order('name')),
       all(() => db().from('gm_class_subjects').select('*').eq('school_id', sid).order('subject')),
       all(() => db().from('gm_students').select('*').eq('school_id', sid).order('code')),
       all(() => db().from('gm_exams').select('*').eq('school_id', sid).order('exam_date', { ascending: false }))
     ]);
-    M.invites = isSchoolAdmin() ? await all(() => db().from('gm_school_invites').select('*').eq('school_id', sid).is('accepted_at', null).order('created_at')) : [];
+    if(seq!==schoolSeq||me()!==uid||M.schoolId!==sid)return;
+    const invites=isSchoolAdmin() ? await all(() => db().from('gm_school_invites').select('*').eq('school_id', sid).is('accepted_at', null).order('created_at')) : [];
+    if(seq!==schoolSeq||me()!==uid||M.schoolId!==sid)return;
+    Object.assign(M,{members,classes,subjects,students,exams,invites});
     if (!M.classes.some(c => c.id === M.classId)) setClass(M.classes[0] ? M.classes[0].id : '');
     M.ready = true; syncClassSelects(); refreshCurrent();
   }
@@ -968,8 +977,9 @@ $('export').onclick=()=>{let safe=s=>'"'+(/^[=+\-@\t\r]/.test(s)?"'"+s:s).replac
     });
     say('examEdMsg', bad.length ? `Код олдоогүй мөр: ${bad.join(', ')}` : 'Буулгалаа. «Хадгалах ба шалгах» дарна уу.', !bad.length);
   }
+  let savingAnswers=false;
   async function saveAnswers() {
-    if (!canWrite('examEdMsg')) return;
+    if (savingAnswers||!canWrite('examEdMsg')) return;
     const st = classStudents(), up = [], clear = [];
     for (const s of st) {
       const cells = M.items.map(it => [it, document.querySelector(`[data-ans="${s.id}:${it.id}"]`).value.trim()]);
@@ -982,12 +992,13 @@ $('export').onclick=()=>{let safe=s=>'"'+(/^[=+\-@\t\r]/.test(s)?"'"+s:s).replac
     try {
       const examId=M.exam.id,uid=C().session()?.user?.id;
       if(clear.length&&!confirm(clear.length+' сурагчийн бүх хариултыг арилгах уу?'))return;
+      savingAnswers=true;const btn=$('saveAnswers');if(btn)btn.disabled=true;
       await run(db().rpc('gm_save_exam_scores',{p_exam:examId,p_rows:up,p_clear:clear}));
       if(C().session()?.user?.id!==uid||M.exam?.id!==examId)return;
       const saved=await all(() => db().from('gm_exam_scores').select('*').eq('exam_id',examId));
       if(C().session()?.user?.id!==uid||M.exam?.id!==examId)return;
       M.scores=saved;drawAnswers();say('examEdMsg','Бүх дүнг нэг гүйлгээгээр хадгаллаа.',true);
-    } catch (er) { say('examEdMsg', er.message); }
+    } catch (er) { say('examEdMsg', er.message); }finally{savingAnswers=false;const btn=$('saveAnswers');if(btn)btn.disabled=false;}
   }
   function examAnalysis() {
     const e = M.exam, st = classStudents(), byStu = {}, maxAll = M.items.reduce((s, x) => s + Number(x.max_points), 0);
@@ -1328,7 +1339,7 @@ $('export').onclick=()=>{let safe=s=>'"'+(/^[=+\-@\t\r]/.test(s)?"'"+s:s).replac
   const prevGo = window.go;
   window.go = v => { prevGo(v); const now = current(); if (VIEWS[now]) { if (signedIn() && !M.ready) loadBase(); else VIEWS[now](); } };
   window.addEventListener('gm:account', () => { if (!M.ready) loadBase(); });
-  window.addEventListener('gm:signout', () => { Object.assign(M, { schools: [], schoolId:'', members: [], subjects: [], invites: [], classes: [], classId:'', students: [], exams: [], sel: null, exam: null, items:[],scores:[],removed:[],pulse:{},ready: false }); syncClassSelects(); });
+  window.addEventListener('gm:signout', () => { baseSeq++;schoolSeq++;Object.assign(M, { schools: [], schoolId:'', members: [], subjects: [], invites: [], classes: [], classId:'', students: [], exams: [], sel: null, exam: null, items:[],scores:[],removed:[],pulse:{},ready: false }); syncClassSelects(); });
   $('pulseYear').value = String(new Date().getMonth() >= 8 ? new Date().getFullYear() : new Date().getFullYear() - 1);
   syncClassSelects();
 })();

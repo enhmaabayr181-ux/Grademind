@@ -808,10 +808,13 @@ $('export').onclick=()=>{let safe=s=>'"'+(/^[=+\-@\t\r]/.test(s)?"'"+s:s).replac
       }
     }
     try {
-      if (clear.length) await run(db().from('gm_exam_scores').delete().eq('exam_id', M.exam.id).in('student_id', clear));
-      for (let i = 0; i < up.length; i += 500) await run(db().from('gm_exam_scores').upsert(up.slice(i, i + 500), { onConflict: 'item_id,student_id' }));
-      M.scores = await all(() => db().from('gm_exam_scores').select('*').eq('exam_id', M.exam.id));
-      drawAnswers(); say('examEdMsg', 'Хадгалж, сонгох даалгаврыг сервер дээр шалгалаа.', true);
+      const examId=M.exam.id,uid=C().session()?.user?.id;
+      if(clear.length&&!confirm(clear.length+' сурагчийн бүх хариултыг арилгах уу?'))return;
+      await run(db().rpc('gm_save_exam_scores',{p_exam:examId,p_rows:up,p_clear:clear}));
+      if(C().session()?.user?.id!==uid||M.exam?.id!==examId)return;
+      const saved=await all(() => db().from('gm_exam_scores').select('*').eq('exam_id',examId));
+      if(C().session()?.user?.id!==uid||M.exam?.id!==examId)return;
+      M.scores=saved;drawAnswers();say('examEdMsg','Бүх дүнг нэг гүйлгээгээр хадгаллаа.',true);
     } catch (er) { say('examEdMsg', er.message); }
   }
   function examAnalysis() {

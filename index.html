@@ -1449,7 +1449,7 @@ const groups=[
 async function load(){
 const n=++seq,c=C(),uid=c?.session()?.user?.id;if(!uid){root.textContent='Нэвтэрнэ үү.';return;}
 if(!from||!to)period('schoolyear');const start=from,end=to;
-root.innerHTML='<section class="panel"><h2>Тайлангийн хугацаа</h2><div class="filters"><label>Эхлэх огноо<input id="wrFrom" type="date" value="'+esc(start)+'"></label><label>Дуусах огноо<input id="wrTo" type="date" value="'+esc(end)+'"></label></div><div class="actions"><button data-wperiod="month">Энэ сар</button><button data-wperiod="quarter">Энэ улирал</button><button data-wperiod="schoolyear">Хичээлийн жил</button><button data-wperiod="year">Хуанлийн жил</button><button class="primary" id="wrRun">Тайлан гаргах</button></div><p class="muted">Зөвхөн өөрийн бүртгэсэн, одоо хандах эрхтэй мэдээллийг бүх сургуулиар нэгтгэнэ. Сурагчийн нэр, эмзэг тэмдэглэл тайланд орохгүй.</p></section><div id="wrResult" style="margin-top:16px">Ачаалж байна…</div>';
+root.innerHTML='<section class="panel"><h2>Тайлангийн хугацаа</h2><div class="filters"><label>Эхлэх огноо<input id="wrFrom" type="date" value="'+esc(start)+'"></label><label>Дуусах огноо<input id="wrTo" type="date" value="'+esc(end)+'"></label></div><div class="actions"><button data-wperiod="month">Энэ сар</button><button data-wperiod="quarter">Энэ улирал</button><button data-wperiod="schoolyear">Хичээлийн жил</button><button data-wperiod="year">Хуанлийн жил</button><button class="primary" id="wrRun">Тайлан гаргах</button></div><p class="muted">Зөвхөн өөрийн бүртгэсэн, одоо хандах эрхтэй мэдээллийг бүх сургуулиар нэгтгэнэ. Сурагчийн нэр, эмзэг тэмдэглэл тайланд орохгүй. Хичээл, ирц, шалгалт, тэмдэглэл, төлөвлөгөөг эх бүртгэлээс автоматаар нэгтгэнэ; дахин шивэх шаардлагагүй.</p></section><div id="wrResult" style="margin-top:16px">Ачаалж байна…</div>';
 const $=id=>document.getElementById(id);
 $('wrRun').onclick=()=>{const a=$('wrFrom').value,b=$('wrTo').value;if(!a||!b||a>b){$('wrResult').textContent='Огнооны хязгаараа зөв сонгоно уу.';return}from=a;to=b;load()};
 root.querySelectorAll('[data-wperiod]').forEach(b=>b.onclick=()=>{period(b.dataset.wperiod);load()});
@@ -1544,6 +1544,7 @@ $('wpCSV').onclick=()=>{const safe=v=>{let a=String(v??'');if(/^[=+\-@\t\r]/.tes
 $('wpPrint').onclick=()=>{const w=window.open('','_blank');if(!w){msg('Хэвлэх цонхыг зөвшөөрнө үү.');return;}w.document.write('<!doctype html><html lang="mn"><meta charset="utf-8"><title>Ажлын төлөвлөгөө, биелэлт</title><style>@page{size:landscape}body{font:12px system-ui;padding:20px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #aaa;padding:6px;text-align:left;white-space:pre-wrap}tr{break-inside:avoid}</style><h1>Ажлын төлөвлөгөө, биелэлт</h1><p>'+esc(from||'Бүх хугацаа')+' — '+esc(to||'Бүх хугацаа')+'</p><p>Нийт '+selected.length+' · Биелсэн '+done+' · '+(pct===null?'—':pct+'%')+'</p><table><thead><tr>'+head.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+body.map(a=>'<tr>'+a.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></html>');w.document.close();w.focus();w.print()};
 }
 const previous=window.go;window.go=v=>{previous(v);if(document.querySelector('.view.show')?.id==='workplan')load()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-wp-open]');if(!b||!C()?.session()?.user?.id)return;edit=b.dataset.wpOpen;kind='all';filter='all';from='';to='';window.go('workplan')});
 window.addEventListener('gm:signout',reset);
 })();
 </script>
@@ -1556,7 +1557,7 @@ const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ulaanbaatar'}).f
 const fmt=d=>d.toISOString().slice(0,10);
 const shift=(t,n)=>{const d=new Date(t+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return fmt(d)};
 const types={
-lesson:{name:'Хичээл',color:'var(--mint)',view:'timetable'},
+lesson:{name:'Хичээл',color:'var(--mint)',view:'lessonplan'},
 plan:{name:'Төлөвлөгөөт ажил',color:'var(--mint)',view:'workplan'},
 exam:{name:'Шалгалт',color:'var(--lilac)',view:'exam'},
 parent:{name:'Эцэг эхийн уулзалт',color:'var(--rose)',view:'parents'},
@@ -1585,11 +1586,23 @@ const [type,table,,key]=sources[i];
 if(r.status==='rejected'){errors.push(types[type].name);return;}
 for(const row of r.value){const day=String(row[key]||'').slice(0,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(day))continue;items.push({id:table+':'+row.id,type,day,title:type==='plan'?row.title:type==='exam'?[row.title,row.subject].filter(Boolean).join(' · '):types[type].name,status:type==='plan'?row.status:''});}
 });
-if(!overdue){try{const lessons=await all(()=>c.sb.from('gm_teacher_timetable').select('id,weekday,subject,class_name,start_time,end_time,valid_from,valid_to').eq('user_id',uid).lte('valid_from',to).gte('valid_to',from));for(let day=from;day<=to;day=shift(day,1)){const weekday=new Date(day+'T12:00:00Z').getUTCDay();for(const l of lessons){if(l.weekday===weekday&&l.valid_from<=day&&l.valid_to>=day)items.push({id:l.id+':'+day,type:'lesson',day,title:l.start_time.slice(0,5)+'–'+l.end_time.slice(0,5)+' · '+l.class_name+' · '+l.subject,status:''});}}}catch(e){errors.push('Хичээлийн хуваарь');}}
+if(!overdue){
+const [tt,lp]=await Promise.allSettled([
+all(()=>c.sb.from('gm_teacher_timetable').select('id,weekday,subject,class_name,start_time,end_time,valid_from,valid_to').eq('user_id',uid).lte('valid_from',to).gte('valid_to',from)),
+all(()=>c.sb.from('gm_teacher_lesson_plans').select('id,timetable_id,lesson_date,class_name,subject,start_time,end_time,topic,status').eq('user_id',uid).gte('lesson_date',from).lte('lesson_date',to))
+]);
+const saved=lp.status==='fulfilled'?lp.value:[],slots=tt.status==='fulfilled'?tt.value:[];
+if(tt.status==='rejected')errors.push('Хичээлийн хуваарь');if(lp.status==='rejected')errors.push('Хичээлийн төлөвлөлт');
+const matched=new Set();
+const key=(x,d)=>[d,x.class_name,x.subject,String(x.start_time).slice(0,5),String(x.end_time).slice(0,5)].join('|');
+const addLesson=(l,day,p)=>{if(p)matched.add(p.id);const x=p||l;items.push({id:p?p.id:l.id+':'+day,type:'lesson',day,title:String(x.start_time).slice(0,5)+'–'+String(x.end_time).slice(0,5)+' · '+x.class_name+' · '+x.subject+(p?.topic?' · '+p.topic:''),status:p?.status||'',slotId:l?.id||p?.timetable_id||'',lessonId:p?.id||''});};
+for(let day=from;day<=to;day=shift(day,1)){const weekday=new Date(day+'T12:00:00Z').getUTCDay();for(const l of slots){if(l.weekday!==weekday||l.valid_from>day||l.valid_to<day)continue;const p=saved.find(x=>!matched.has(x.id)&&x.lesson_date===day&&x.timetable_id===l.id)||saved.find(x=>!matched.has(x.id)&&!x.timetable_id&&key(x,day)===key(l,day));addLesson(l,day,p);}}
+for(const p of saved)if(!matched.has(p.id))addLesson(null,p.lesson_date,p);
+}
 return {items:items.sort((a,b)=>a.day.localeCompare(b.day)||a.title.localeCompare(b.title)),errors:[...new Set(errors)]};
 }
 function list(items,empty='Энэ өдөр бүртгэлтэй ажил байхгүй.'){
-return items.length?items.map(x=>'<article class="panel" style="margin:8px 0;border-left:3px solid '+types[x.type].color+'"><small style="color:'+types[x.type].color+'">'+esc(types[x.type].name)+' · '+esc(x.day)+'</small><h3 style="margin:6px 0">'+esc(x.title)+'</h3>'+(x.type==='plan'?'<small>'+esc(({done:'Биелсэн',doing:'Хийгдэж байгаа',pending:'Хийгдээгүй'})[x.status]||'')+'</small>':'')+'<div class="actions"><button data-go="'+types[x.type].view+'">Бүртгэл рүү очих</button></div></article>').join(''):'<p class="muted">'+esc(empty)+'</p>';
+return items.length?items.map(x=>'<article class="panel" style="margin:8px 0;border-left:3px solid '+types[x.type].color+'"><small style="color:'+types[x.type].color+'">'+esc(types[x.type].name)+' · '+esc(x.day)+'</small><h3 style="margin:6px 0">'+esc(x.title)+'</h3>'+(x.type==='plan'||x.type==='lesson'?'<small>'+esc(({done:'Биелсэн',doing:'Хийгдэж байгаа',pending:'Хийгдээгүй',planned:'Төлөвлөсөн',taught:'Заасан',postponed:'Хойшлуулсан'})[x.status]||(x.type==='lesson'?'Төлөвлөгөө бүртгээгүй':''))+'</small>':'')+'<div class="actions">'+(x.type==='lesson'?'<button data-lp-open="'+esc(x.slotId||'')+'" data-lp-date="'+esc(x.day)+'" data-lp-id="'+esc(x.lessonId||'')+'">Хичээлийн бүртгэл нээх</button>':x.type==='plan'?'<button data-wp-open="'+esc(x.id.split(':').pop())+'">Ажлын бүртгэл нээх</button>':'<button data-go="'+types[x.type].view+'">Бүртгэл рүү очих</button>')+'</div></article>').join(''):'<p class="muted">'+esc(empty)+'</p>';
 }
 async function loadHome(){
 const c=C(),uid=c?.session()?.user?.id,n=++homeSeq;if(!uid){home.textContent='Нэвтэрсний дараа харагдана.';return}
@@ -1598,7 +1611,7 @@ const [near,late]=await Promise.all([collect(c,uid,t,shift(t,7)),collect(c,uid,t
 if(n!==homeSeq||C()?.session()?.user?.id!==uid)return;
 const active=near.items.filter(x=>x.status!=='done'&&x.type!=='lesson'),now=active.filter(x=>x.day===t),next=active.filter(x=>x.day>t);
 const missed=late.items.filter(x=>x.type==='plan');
-home.innerHTML='<div class="metrics">'+[['Өнөөдрийн бусад ажил',near.errors.length?'≥'+now.length:now.length],['Ойрын 7 хоног',near.errors.length?'≥'+next.length:next.length],['Хугацаа хэтэрсэн',late.errors.includes(types.plan.name)?'Ачаалсангүй':missed.length]].map(([a,b])=>'<div class="panel"><small>'+a+'</small><div class="num">'+b+'</div></div>').join('')+'</div>'+([...near.errors,...late.errors].length?'<p class="error">Зарим бүртгэл ачаалагдсангүй.</p>':'')+list(now,'Өнөөдөр хийхээр бүртгэсэн ажил байхгүй.')+(missed.length?'<h3>Хугацаа хэтэрсэн ажил</h3>'+list(missed.slice(0,3)):'')+(next.length?'<h3>Ойрын ажлууд</h3>'+list(next.slice(0,3)):'')+'<button data-go="calendar">Бүх ажлыг календарьт харах</button>';
+home.innerHTML='<div class="metrics">'+[['Өнөөдрийн бусад ажил',near.errors.length?'≥'+now.length:now.length],['Ойрын 7 хоног',near.errors.length?'≥'+next.length:next.length],['Хугацаа хэтэрсэн',late.errors.includes(types.plan.name)?'Ачаалсангүй':missed.length]].map(([a,b])=>'<div class="panel"><small>'+a+'</small><div class="num">'+b+'</div></div>').join('')+'</div>'+([...near.errors,...late.errors].length?'<p class="error">Зарим бүртгэл ачаалагдсангүй.</p>':'')+list(now,'Өнөөдөр хийхээр бүртгэсэн ажил байхгүй.')+(missed.length?'<h3>Хугацаа хэтэрсэн ажил</h3>'+list(missed.slice(0,3)):'')+(next.length?'<h3>Ойрын ажлууд</h3>'+list(next.slice(0,3)):'')+'';
 }
 async function load(){
 const c=C(),uid=c?.session()?.user?.id,n=++seq;if(!uid){root.textContent='Нэвтэрнэ үү.';return;}
@@ -1733,7 +1746,7 @@ $('lpCSV').onclick=()=>{const safe=v=>{let t=String(v??'');if(/^[=+\-@\t\r]/.tes
 $('lpPrint').onclick=()=>{const w=window.open('','_blank');if(!w){msg('Хэвлэх цонхыг зөвшөөрнө үү.');return}w.document.write('<!doctype html><html lang="mn"><meta charset="utf-8"><title>Хичээлийн төлөвлөлт, хэрэгжилт</title><style>body{font:13px system-ui;padding:24px}article{border-bottom:1px solid #aaa;padding:12px 0;break-inside:avoid}p{white-space:pre-wrap}</style><h1>Хичээлийн төлөвлөлт, хэрэгжилт</h1><p>'+esc(from||'Бүх хугацаа')+' — '+esc(to||'Бүх хугацаа')+'</p>'+body.map(a=>'<article>'+a.map((v,i)=>'<p><b>'+esc(head[i])+':</b> '+esc(v)+'</p>').join('')+'</article>').join('')+'</html>');w.document.close();w.focus();w.print()};
 }
 const previous=window.go;window.go=v=>{previous(v);if(document.querySelector('.view.show')?.id==='lessonplan')load()};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-lp-open]');if(!b)return;date=b.dataset.lpDate||today();choice=b.dataset.lpOpen;edit=null;from='';to='';window.go('lessonplan')});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lp-open]');if(!b)return;date=b.dataset.lpDate||today();choice=b.dataset.lpOpen||'';edit=b.dataset.lpId||null;from='';to='';window.go('lessonplan')});
 window.addEventListener('gm:ai-lesson-draft',e=>{if(!C()?.hasAccess()||e.detail.uid!==C()?.session()?.user?.id)return;pending=e.detail;edit=null;choice='';date=today();from='';to='';window.go('lessonplan')});
 window.addEventListener('gm:signout',reset);
 })();

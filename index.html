@@ -200,15 +200,18 @@ $('export').onclick=()=>{let safe=s=>'"'+(/^[=+\-@\t\r]/.test(s)?"'"+s:s).replac
     const uid=state.session?.user?.id;if(!uid)return;const { data,error } = await sb.from('gm_notifications').select('*').eq('user_id',uid).order('created_at', { ascending: false }).limit(20);
     if(state.session?.user?.id===uid&&!error)state.notifs = data || [];
   }
+  let accountSeq=0,sessionEpoch=0;
   async function loadAccount() {
+    const epoch=sessionEpoch,n=++accountSeq,uid=state.session?.user?.id;
     if (!configured || !hasSession()) { state.ent = null; state.notifs = []; state.pending = null; renderAccount(); return; }
-    await sb.rpc('gm_start_trial'); // GradeMind-д анх нэвтрэхэд 72 цагийн туршилт эхэлнэ (нэг удаа, давтан дуудахад өөрчлөгдөхгүй)
+    await sb.rpc('gm_start_trial');if(epoch!==sessionEpoch||n!==accountSeq||state.session?.user?.id!==uid)return; // GradeMind-д анх нэвтрэхэд 72 цагийн туршилт эхэлнэ (нэг удаа, давтан дуудахад өөрчлөгдөхгүй)
     const [ent, plans, pend] = await Promise.all([
       sb.rpc('gm_get_entitlement'),
       sb.from('gm_plans').select('*').order('sort'),
       sb.from('gm_payment_requests').select('*').eq('status', 'pending').order('created_at', { ascending: false }).limit(1),
       loadNotifs()
     ]);
+    if(epoch!==sessionEpoch||n!==accountSeq||state.session?.user?.id!==uid)return;
     state.ent = ent.data && ent.data[0] || null;
     state.endMs = state.ent ? Date.now() + state.ent.seconds_left * 1000 : 0; // серверийн үлдсэн хугацаа → клиент цагийн зөрөө нөлөөлөхгүй
     if (plans.data && plans.data.length) state.plans = plans.data;
@@ -217,11 +220,14 @@ $('export').onclick=()=>{let safe=s=>'"'+(/^[=+\-@\t\r]/.test(s)?"'"+s:s).replac
     window.dispatchEvent(new CustomEvent('gm:account'));
   }
   async function loadData() {
-    const { data } = await sb.from('gm_assessments').select('payload').maybeSingle();
+    const uid=state.session?.user?.id,epoch=sessionEpoch;if(!uid)return;
+    const { data,error } = await sb.from('gm_assessments').select('payload').eq('user_id',uid).maybeSingle();
+    if(epoch!==sessionEpoch||state.session?.user?.id!==uid)return;
+    if(error){$('error').textContent='Өмнөх дүн ачаалагдсангүй. Дахин нэвтэрч шалгана уу.';return;}
     const p = data && data.payload;
     if (!p || !Array.isArray(p.records) || !p.records.length) return;
     records = p.records; items = Array.isArray(p.items) ? p.items : [];
-    pass = Number(p.pass) || 60; quality = Number(p.quality) || 80; isDemo = false;
+    pass = p.pass!=null&&Number.isFinite(Number(p.pass))?Number(p.pass):60; quality = p.quality!=null&&Number.isFinite(Number(p.quality))?Number(p.quality):80; isDemo = false;
     $('pass').value = pass; $('quality').value = quality;
     if (p.className) $('className').value = p.className;
     if (p.subject) $('subject').value = p.subject;
@@ -233,7 +239,9 @@ $('export').onclick=()=>{let safe=s=>'"'+(/^[=+\-@\t\r]/.test(s)?"'"+s:s).replac
   async function saveData(errEl) {
     if (!configured || !hasSession()) return;
     const payload = { records, items, pass, quality, className: $('className').value, subject: $('subject').value, assessment: $('assessment').value };
-    const { error } = await sb.from('gm_assessments').upsert({ user_id: state.session.user.id, payload, updated_at: new Date().toISOString() });
+    const uid=state.session.user.id,epoch=sessionEpoch;
+    const { error } = await sb.from('gm_assessments').upsert({ user_id: uid, payload, updated_at: new Date().toISOString() });
+    if(epoch!==sessionEpoch||state.session?.user?.id!==uid)return;
     if (error) { errEl.textContent = 'Сервер хадгалахаас татгалзлаа: эрхийн хугацаа дууссан байж магадгүй. Өмнөх өгөгдөл тань хадгалагдсан.'; await loadAccount(); }
   }
   // Дүн оруулалтыг хадгалалттай холбох (анализ өмнөх шигээ ажиллана)
@@ -335,10 +343,18 @@ $('export').onclick=()=>{let safe=s=>'"'+(/^[=+\-@\t\r]/.test(s)?"'"+s:s).replac
 
   if (!configured) { renderAccount(); return; }
   sb.auth.onAuthStateChange((ev, session) => {
-    const was = hasSession();
-    state.session = session;
-    if (session && !was) setTimeout(async () => { await loadAccount(); await loadData(); go(isAdmin() ? 'admin' : 'home'); }, 0);
-    if (!session && was) { state.admin = []; adminSeq++; $('gmAdminBusiness').replaceChildren(); $('gmAdminMonth').textContent=''; $('gmAdminBusinessMsg').textContent=''; $('adminRows').replaceChildren(); $('adminMetrics').replaceChildren(); state.ent = null; seed(); renderAccount(); window.dispatchEvent(new CustomEvent('gm:signout')); go('auth'); }
+    const old=state.session?.user?.id,next=session?.user?.id;
+    if(old===next){state.session=session;return;}
+    sessionEpoch++;accountSeq++;adminSeq++;
+    state.session=null;state.ent=null;state.endMs=0;state.notifs=[];state.pending=null;state.admin=[];
+    $('gmAdminBusiness').replaceChildren();$('gmAdminMonth').textContent='';$('gmAdminBusinessMsg').textContent='';$('adminRows').replaceChildren();$('adminMetrics').replaceChildren();
+    $('className').value='';$('subject').value='';$('assessment').selectedIndex=0;$('authPass').value='';$('search').value='';
+    if($('studentDialog').open)$('studentDialog').close();$('studentDetail').replaceChildren();$('studentTitle').textContent='';
+    seed();$('error').textContent='';$('itemError').textContent='';renderAccount();
+    window.dispatchEvent(new CustomEvent('gm:signout'));go('auth');
+    state.session=session;
+    const epoch=sessionEpoch;
+    if(next)setTimeout(async()=>{try{if(epoch!==sessionEpoch)return;await loadAccount();if(epoch!==sessionEpoch)return;await loadData();if(epoch!==sessionEpoch)return;go(isAdmin()?'admin':'home');}catch(err){if(epoch===sessionEpoch){$('authMsg').textContent='Бүртгэл ачаалахад алдаа гарлаа. Дахин нэвтэрнэ үү.';go('profile')}}},0);
   });
   sb.auth.getSession().then(({ data }) => { if (!data.session) { renderAccount(); go('auth'); } });
 })();
@@ -801,7 +817,7 @@ $('export').onclick=()=>{let safe=s=>'"'+(/^[=+\-@\t\r]/.test(s)?"'"+s:s).replac
   function examAnalysis() {
     const e = M.exam, st = classStudents(), byStu = {}, maxAll = M.items.reduce((s, x) => s + Number(x.max_points), 0);
     M.scores.forEach(r => { const b = (byStu[r.student_id] ||= { got: 0, scored: 0, by: {} }); b.by[r.item_id] = r; if (r.points !== null) { b.got += Number(r.points); b.scored++; } });
-    const rows = st.map(s => { const b = byStu[s.id]; return { s, b, pct: b && b.scored ? b.got / maxAll * 100 : null, complete: b ? b.scored === M.items.length : false }; });
+    const rows = st.map(s => { const b = byStu[s.id]; return { s, b, pct: b && maxAll>0 && b.scored===M.items.length ? b.got / maxAll * 100 : null, complete: b ? M.items.length>0&&b.scored === M.items.length : false }; });
     const assessed = rows.filter(r => r.pct !== null).sort((a, b) => b.pct - a.pct);
     const k = Math.max(1, Math.round(assessed.length * .27)), top = assessed.slice(0, k), low = assessed.slice(-k);
     const itemP = (grp, it) => { const v = grp.map(r => r.b.by[it.id]).filter(x => x && x.points !== null); return v.length ? v.reduce((s, x) => s + Number(x.points), 0) / (v.length * it.max_points) : NaN; };
@@ -1137,7 +1153,7 @@ $('export').onclick=()=>{let safe=s=>'"'+(/^[=+\-@\t\r]/.test(s)?"'"+s:s).replac
   const prevGo = window.go;
   window.go = v => { prevGo(v); const now = current(); if (VIEWS[now]) { if (signedIn() && !M.ready) loadBase(); else VIEWS[now](); } };
   window.addEventListener('gm:account', () => { if (!M.ready) loadBase(); });
-  window.addEventListener('gm:signout', () => { Object.assign(M, { schools: [], members: [], subjects: [], invites: [], classes: [], students: [], exams: [], sel: null, exam: null, ready: false }); syncClassSelects(); });
+  window.addEventListener('gm:signout', () => { Object.assign(M, { schools: [], schoolId:'', members: [], subjects: [], invites: [], classes: [], classId:'', students: [], exams: [], sel: null, exam: null, items:[],scores:[],removed:[],pulse:{},ready: false }); syncClassSelects(); });
   $('pulseYear').value = String(new Date().getMonth() >= 8 ? new Date().getFullYear() : new Date().getFullYear() - 1);
   syncClassSelects();
 })();

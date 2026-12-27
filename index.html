@@ -693,7 +693,7 @@ $('export').onclick=()=>{let safe=s=>'"'+(/^[=+\-@\t\r]/.test(s)?"'"+s:s).replac
       const r = ((res[s.exam_id] ||= {})[s.student_id] ||= { got: 0, max: maxBy[s.exam_id] || 0, scored: 0, items: cntBy[s.exam_id] || 0 });
       if (s.points !== null && s.points !== undefined) { r.got += Number(s.points); r.scored++; }
     });
-    Object.values(res).forEach(m => Object.values(m).forEach(r => { r.pct = r.scored && r.max ? r.got / r.max * 100 : null; r.complete = r.scored === r.items; }));
+    Object.values(res).forEach(m => Object.values(m).forEach(r => { r.complete = r.items > 0 && r.scored === r.items; r.pct = r.complete && r.max > 0 ? r.got / r.max * 100 : null; }));
     return { res, items, scores };
   }
   function stats(vals, pass, quality) {

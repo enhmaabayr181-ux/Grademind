@@ -232,6 +232,21 @@
   .gm-file{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0}
   @media(min-width:851px) and (max-width:1100px){.layout{grid-template-columns:180px minmax(0,1fr)}main{padding:20px}}
   @media(min-width:600px) and (max-width:850px){main{padding:20px 22px 110px}.gm-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:850px){
+    #profile .gm-ptab-off{display:none!important}
+    #profile .gm-account-links button.active{background:var(--lilac);color:#211b40;font-weight:700}
+    #pulseList .li{display:grid;gap:8px;padding:10px 12px}
+    #pulseList .pills{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+    #pulseList .pills button{padding:9px 0;font-size:10.5px;letter-spacing:-.2px;min-width:0;white-space:nowrap;overflow:visible;border-radius:10px}
+  }
+  tr.gm-fold-row{display:none}
+  .gm-collapse>h3{cursor:pointer;margin:0;display:flex;justify-content:space-between;align-items:center}
+  .gm-collapse>h3::after{content:'▾';font-size:14px;color:var(--muted);transition:transform .2s}
+  .gm-collapse.closed>h3::after{transform:rotate(-90deg)}
+  .gm-collapse.closed>:not(h3){display:none!important}
+  .gm-collapse:not(.closed)>h3{margin-bottom:10px}
+  .gm-usage-note{margin-top:6px}.gm-usage-note summary{cursor:pointer;font-size:13px;color:var(--muted)}
+  .gm-fold{margin:10px 0 0;width:100%}
   `;
   document.head.append(css);
 
@@ -251,8 +266,57 @@
   const gs = $('gmGuideSteps'); if (gs) new MutationObserver(() => compactGuide()).observe(gs, { childList: true });
   document.addEventListener('change', e => { if (e.target && e.target.matches && e.target.matches('[data-guide-check]')) setTimeout(compactGuide, 0); });
 
+
+  /* ───────── 10. Утсанд богиносгох ───────── */
+  // Профайл: утас, таблет дээр хэсгүүдийг таб болгож нэг нэгээр нь харуулна
+  const PTABS = { gmAccountRights: ['gmAccountRights', 'gmAccountPlans'], gmPersonalPanel: ['gmPersonalPanel'], gmAccountNotifs: ['gmAccountNotifs'] };
+  function setProfileTab(id) {
+    const root = $('profile'); if (!root) return;
+    if (!PTABS[id] || ($(id) && $(id).hidden)) id = 'gmAccountRights';
+    root.dataset.gmPtab = id;
+    Object.entries(PTABS).forEach(([k, ids]) => ids.forEach(x => { const s = $(x); if (s) s.classList.toggle('gm-ptab-off', k !== id); }));
+    root.querySelectorAll('[data-gm-account-jump]').forEach(b => { const on = b.dataset.gmAccountJump === id; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('[data-gm-account-jump],[data-gm-account-open],#gmHomeNotifs'); if (!b) return;
+    setProfileTab(b.dataset.gmAccountJump || b.dataset.gmAccountOpen || 'gmAccountNotifs');
+  }, true);
+  window.addEventListener('gm:account', () => setProfileTab(($('profile') || {}).dataset ? $('profile').dataset.gmPtab : ''));
+
+  // Урт хүснэгт: эхний 10 мөрийг харуулж, үлдсэнийг товчоор нээнэ
+  const LONG = 10, openTables = new WeakSet();
+  function foldTables(scope) {
+    (scope || document).querySelectorAll('#matrix table, #pulseSummary table, #termBody table').forEach(t => {
+      const rows = [...t.querySelectorAll('tbody tr')]; const host = t.closest('.scroll') || t;
+      let btn = host.nextElementSibling && host.nextElementSibling.classList.contains('gm-fold') ? host.nextElementSibling : null;
+      if (rows.length <= LONG + 2) { rows.forEach(r => r.classList.remove('gm-fold-row')); if (btn) btn.remove(); return; }
+      const open = openTables.has(t);
+      rows.forEach((r, i) => r.classList.toggle('gm-fold-row', !open && i >= LONG));
+      if (!btn) { btn = document.createElement('button'); btn.type = 'button'; btn.className = 'gm-fold'; host.after(btn); }
+      btn.textContent = open ? 'Хураах' : `Бүх ${rows.length} мөрийг харах`;
+      btn.onclick = () => { if (openTables.has(t)) openTables.delete(t); else openTables.add(t); foldTables(); if (!openTables.has(t)) host.scrollIntoView({ block: 'nearest' }); };
+    });
+  }
+  let foldTimer = 0;
+  new MutationObserver(() => { clearTimeout(foldTimer); foldTimer = setTimeout(() => foldTables(), 60); }).observe(document.body, { subtree: true, childList: true });
+
+
+  // Хичээлийн төлөвлөлт: «AI-аар төлөвлөх» хэсгийг утсанд хураасан байдлаар
+  function foldPlannerAi() {
+    document.querySelectorAll('#lpBody .panel > h3').forEach(h => {
+      if (h.dataset.gmFold || !/AI-аар төлөвлөх/.test(h.textContent)) return;
+      const box = h.parentElement; h.dataset.gmFold = '1'; box.classList.add('gm-collapse');
+      if (matchMedia('(max-width:850px)').matches) box.classList.add('closed');
+      h.setAttribute('role', 'button'); h.tabIndex = 0;
+      const sync = () => h.setAttribute('aria-expanded', box.classList.contains('closed') ? 'false' : 'true');
+      const toggle = () => { box.classList.toggle('closed'); sync(); };
+      h.onclick = toggle; h.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } }; sync();
+    });
+  }
+  const lp = $('lpBody'); if (lp) new MutationObserver(foldPlannerAi).observe(lp, { childList: true, subtree: true });
+
   /* ───────── Эхлүүлэх ───────── */
-  buildMenu(); enhanceFiles(); compactGuide();
+  buildMenu(); enhanceFiles(); compactGuide(); setProfileTab('gmAccountRights'); foldTables();
   window.addEventListener('gm:account', () => { const v = (document.querySelector('.view.show') || {}).id; if (v === 'grades') renderHub(); fillHeader(); });
   const start = (document.querySelector('.view.show') || {}).id || 'home';
   document.body.dataset.gmView = start; markTabs(start); paintFlow(start);

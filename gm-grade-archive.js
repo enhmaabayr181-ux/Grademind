@@ -3,7 +3,7 @@
   'use strict';
   const $=id=>document.getElementById(id), C=()=>window.GMCore;
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const dt=v=>v?new Intl.DateTimeFormat('mn-MN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Ulaanbaatar'}).format(new Date(v)):'';
+  const dt=v=>v?(window.gmMnDate?window.gmMnDate(v):new Date(v).toISOString().slice(0,16).replace('T',' ')):'';
   const table=(head,rows)=>'<table><thead><tr>'+head.map(v=>'<th>'+esc(v)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
   const round=v=>Math.round(v*100)/100;
   const title='Ангийн дүн шинжилгээ';

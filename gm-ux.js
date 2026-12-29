@@ -240,6 +240,8 @@
     #pulseList .pills button{padding:9px 0;font-size:10.5px;letter-spacing:-.2px;min-width:0;white-space:nowrap;overflow:visible;border-radius:10px}
   }
   tr.gm-fold-row{display:none}
+  .gm-date-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
+  .gm-date-chips button{padding:5px 10px;font-size:12px;border-radius:999px}
   .gm-collapse>h3{cursor:pointer;margin:0;display:flex;justify-content:space-between;align-items:center}
   .gm-collapse>h3::after{content:'▾';font-size:14px;color:var(--muted);transition:transform .2s}
   .gm-collapse.closed>h3::after{transform:rotate(-90deg)}
@@ -298,7 +300,7 @@
     });
   }
   let foldTimer = 0;
-  new MutationObserver(() => { clearTimeout(foldTimer); foldTimer = setTimeout(() => foldTables(), 60); }).observe(document.body, { subtree: true, childList: true });
+  new MutationObserver(() => { if (foldTimer) return; foldTimer = setTimeout(() => { foldTimer = 0; foldTables(); }, 60); }).observe(document.body, { subtree: true, childList: true });
 
 
   // Хичээлийн төлөвлөлт: «AI-аар төлөвлөх» хэсгийг утсанд хураасан байдлаар
@@ -315,8 +317,51 @@
   }
   const lp = $('lpBody'); if (lp) new MutationObserver(foldPlannerAi).observe(lp, { childList: true, subtree: true });
 
+
+  /* ───────── 11. Өнгөрсөн хугацааг нөхөж бичих ───────── */
+  const ubDay = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ulaanbaatar' }).format(new Date());
+  const pad = n => String(n).padStart(2, '0');
+  const lastDay = (y, m) => new Date(Date.UTC(y, m, 0)).getUTCDate();
+  function shiftDay(day, kind) {
+    const [y, m, d] = day.split('-').map(Number);
+    if (kind === 'today') return ubDay();
+    if (kind === 'yesterday') { const x = new Date(Date.UTC(y, m - 1, d - 1)); return x.toISOString().slice(0, 10); }
+    const py = m === 1 ? y - 1 : y, pm = m === 1 ? 12 : m - 1; return `${py}-${pad(pm)}-${pad(Math.min(d, lastDay(py, pm)))}`;
+  }
+  function prevMonthRange() { const [y, m] = ubDay().split('-').map(Number); const py = m === 1 ? y - 1 : y, pm = m === 1 ? 12 : m - 1; return [`${py}-${pad(pm)}-01`, `${py}-${pad(pm)}-${pad(lastDay(py, pm))}`]; }
+  const fire = el => { el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); };
+  // Бүртгэлийн огнооны талбарууд: Өнөөдөр · Өчигдөр · Өнгөрсөн сар
+  const ENTRY = '#pulseDate,#lpDate,input[name="entry_at"],input[name="contact_at"],input[name="event_date"],input[name="assessed_on"],input[name="action_date"],input[name="responded_on"]';
+  function addDateChips(scope) {
+    (scope || document).querySelectorAll(ENTRY).forEach(inp => {
+      if (inp.dataset.gmChips) return; inp.dataset.gmChips = '1';
+      const box = document.createElement('span'); box.className = 'gm-date-chips';
+      box.innerHTML = '<button type="button" data-k="today">Өнөөдөр</button><button type="button" data-k="yesterday">Өчигдөр</button><button type="button" data-k="prev">Өнгөрсөн сар</button>';
+      box.addEventListener('click', e => {
+        const b = e.target.closest('button[data-k]'); if (!b) return;
+        const dt = inp.type === 'datetime-local', cur = (inp.value || ubDay()).slice(0, 10), time = dt ? (inp.value.slice(11, 16) || '12:00') : '';
+        const base = b.dataset.k === 'today' ? ubDay() : shiftDay(b.dataset.k === 'prev' ? cur : ubDay(), b.dataset.k);
+        inp.value = dt ? `${base}T${time}` : base; fire(inp);
+      });
+      inp.after(box);
+    });
+  }
+  // Тайлангийн хугацаа: «Өнгөрсөн сар» товч
+  const RANGES = [['wrFrom', 'wrTo', 'wrRun'], ['lpFrom', 'lpTo', null], ['wpFrom', 'wpTo', null]];
+  function addPrevMonthButtons() {
+    RANGES.forEach(([a, b, run]) => {
+      const A = $(a), B = $(b); if (!A || !B || A.dataset.gmPrev) return; A.dataset.gmPrev = '1';
+      const host = (A.closest('section,.panel') || A.parentElement).querySelector('.actions') || A.closest('.filters'); if (!host) return;
+      const btn = document.createElement('button'); btn.type = 'button'; btn.textContent = 'Өнгөрсөн сар';
+      btn.onclick = () => { const [f, t] = prevMonthRange(); A.value = f; B.value = t; fire(A); fire(B); if (run && $(run)) $(run).click(); };
+      const first = host.querySelector('button'); host.insertBefore(btn, first ? first.nextSibling : null);
+    });
+  }
+  let chipTimer = 0;
+  new MutationObserver(() => { if (chipTimer) return; chipTimer = setTimeout(() => { chipTimer = 0; addDateChips(); addPrevMonthButtons(); }, 80); }).observe(document.body, { subtree: true, childList: true });
+
   /* ───────── Эхлүүлэх ───────── */
-  buildMenu(); enhanceFiles(); compactGuide(); setProfileTab('gmAccountRights'); foldTables();
+  buildMenu(); enhanceFiles(); compactGuide(); setProfileTab('gmAccountRights'); foldTables(); addDateChips(); addPrevMonthButtons();
   window.addEventListener('gm:account', () => { const v = (document.querySelector('.view.show') || {}).id; if (v === 'grades') renderHub(); fillHeader(); });
   const start = (document.querySelector('.view.show') || {}).id || 'home';
   document.body.dataset.gmView = start; markTabs(start); paintFlow(start);
